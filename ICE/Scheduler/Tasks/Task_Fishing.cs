@@ -44,7 +44,7 @@ namespace ICE.Scheduler.Tasks
             string handle = "Fishing Task: State Check";
             if (Svc.Condition[ConditionFlag.Fishing])
             {
-                IceLogging.Info("We're currently in the middle of fishing, so we're going to wait for us to complete");
+                IceLogging.Info("正在钓鱼，等待当前操作结束。");
                 StartedFishing = 0;
                 P.TaskManager.Enqueue(() => FinishFishing(), "Waiting for fishing to complete");
                 SafetyThrottle = 0;
@@ -74,7 +74,7 @@ namespace ICE.Scheduler.Tasks
                 if (Svc.Condition[ConditionFlag.ExecutingGatheringAction])
                 {
                     if (EzThrottler.Throttle("Gathering Action Execution", 2000))
-                        IceLogging.Info("We're currently executing some gathering action, so waiting");
+                        IceLogging.Info("正在执行采集动作，请稍候。");
 
                     return false;
                 }
@@ -97,7 +97,7 @@ namespace ICE.Scheduler.Tasks
 
                 if (!hasBait)
                 {
-                    IceLogging.Info("We are reporting to be out of bait, proceeding to abandon/turnin mission");
+                    IceLogging.Info("钓饵已用完，准备放弃或交纳任务。");
                     SchedulerMain.State = IceState.AbandonMission;
                     SafetyThrottle = 0;
                     return true;
@@ -109,7 +109,7 @@ namespace ICE.Scheduler.Tasks
 
                     if (EzThrottler.Throttle("Collectable message"))
                     {
-                        IceLogging.Verbose("We might be missing collectors glove? Or it might still be being applied by autohook. Please give it time", handle);
+                        IceLogging.Verbose("尚未启用收藏品采集，AutoHook 可能正在处理，请稍候。", handle);
                     }
                     if (PlayerHelper.CanUseAction(fishCollectable))
                     {
@@ -136,7 +136,7 @@ namespace ICE.Scheduler.Tasks
                     IceLogging.Verbose("We apperently aren't facing toward the fishing hole... or not close enough to one that we can actually start. So going to attempt to fix it", handle);
                     if (_fishingDebug.FindFishableLocation(out var fishablePos, searchSteps: 64))
                     {
-                        IceLogging.Info("We're not in a fishable angle, so going to face one", handle);
+                        IceLogging.Info("当前朝向无法钓鱼，正在调整。", handle);
                         P.TaskManager.Enqueue(() => FacePosition(fishablePos.Value));
                         SafetyThrottle = 0;
                         return true;
@@ -151,7 +151,7 @@ namespace ICE.Scheduler.Tasks
                         var nextFishingSpot = GetNextFishingSpot(territoryId, flag, Player.Position);
                         if (nextFishingSpot != null)
                         {
-                            IceLogging.Info($"We found another fishing spot to move to! {nextFishingSpot.FishingSpot} | moving to it");
+                            IceLogging.Info($"找到其他钓鱼点！{nextFishingSpot.FishingSpot} | 正在前往");
                             P.TaskManager.Tasks.Clear();
                             P.TaskManager.Enqueue(() => InitiateMoving(nextFishingSpot.FishingSpot), "Vnav moving to fishing");
                             SafetyThrottle = 0;
@@ -203,7 +203,7 @@ namespace ICE.Scheduler.Tasks
                         }
                     }
 
-                    IceLogging.Info("If we've gotten here, that means we're out of bait. Proceeding to turnin/abandon the mission");
+                    IceLogging.Info("钓饵已用完，准备交纳或放弃任务。");
                     SchedulerMain.State = IceState.AbandonMission;
                     P.TaskManager.Tasks.Clear();
                     return true;
@@ -228,7 +228,7 @@ namespace ICE.Scheduler.Tasks
 
             if (!hasBait)
             {
-                IceLogging.Info("If we've gotten here, that means we're out of bait. Proceeding to turnin/abandon the mission");
+                IceLogging.Info("钓饵已用完，准备交纳或放弃任务。");
                 SchedulerMain.State = IceState.AbandonMission;
                 P.TaskManager.Tasks.Clear();
                 return true;
@@ -251,7 +251,7 @@ namespace ICE.Scheduler.Tasks
                 {
                     if (_fishingDebug.FindFishableLocation(out var fishablePos, searchSteps: 64))
                     {
-                        IceLogging.Info("We're not in a fishable angle, so going to face one", handle);
+                        IceLogging.Info("当前朝向无法钓鱼，正在调整。", handle);
                         P.TaskManager.Tasks.Clear();
                         P.TaskManager.Enqueue(() => FacePosition(fishablePos.Value));
                         return true;
@@ -266,7 +266,7 @@ namespace ICE.Scheduler.Tasks
                         var nextFishingSpot = GetNextFishingSpot(territoryId, flag, Player.Position);
                         if (nextFishingSpot != null)
                         {
-                            IceLogging.Info($"We found another fishing spot to move to! {nextFishingSpot.FishingSpot} | moving to it");
+                            IceLogging.Info($"找到其他钓鱼点！{nextFishingSpot.FishingSpot} | 正在前往");
                             P.TaskManager.Tasks.Clear();
                             P.TaskManager.Enqueue(() => InitiateMoving(nextFishingSpot.FishingSpot), "Vnav moving to fishing");
                             return true;
@@ -305,7 +305,7 @@ namespace ICE.Scheduler.Tasks
             {
                 // Means we are fishing, all we need to do is enable autohook then wait for us to get the amount of fish we need
                 P.AutoHook.Ah_State(true);
-                IceLogging.Info("We're starting to fish. So kicking it over to checking the fish items", handle);
+                IceLogging.Info("已开始钓鱼，准备检查渔获。", handle);
                 P.TaskManager.Insert(() => FinishFishing(), "Waiting till we actually start fishing", Utils.TaskConfig);
                 BaitCounter = 0;
                 return true;
@@ -317,7 +317,7 @@ namespace ICE.Scheduler.Tasks
         {
             if (!Svc.Condition[ConditionFlag.Fishing])
             {
-                IceLogging.Info("We're done fishing, time to go back to the score check", "[Fishing: Finished]");
+                IceLogging.Info("钓鱼结束，重新检查评价。", "[Fishing: Finished]");
                 return true;
             }
             else

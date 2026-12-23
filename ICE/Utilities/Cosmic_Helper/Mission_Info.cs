@@ -151,7 +151,7 @@ public static partial class CosmicHelper
             if (PlayerHelper.IsInCosmicZone())
             {
                 if (EzThrottler.Throttle("Throttling log message", 3000))
-                    IceLogging.Error("WKSManager returned null");
+                    IceLogging.Error("WKSManager 返回空值");
             }
             return cosmicClassInfo;
         }
@@ -162,7 +162,7 @@ public static partial class CosmicHelper
         if (researchModule == null || !researchModule->IsLoaded)
         {
             if (EzThrottler.Throttle("Throttling log message", 3000))
-                IceLogging.Error("Research Module has returned null");
+                IceLogging.Error("研究模块返回空值");
             return cosmicClassInfo;
         }
 
@@ -262,7 +262,7 @@ public static partial class CosmicHelper
             if (wksManagerPtr == null)
             {
                 if (EzThrottler.Throttle("Update Stats"))
-                    IceLogging.Verbose("Waiting for the wksManager to be loaded", tag);
+                    IceLogging.Verbose("正在等待 wksManager 加载", tag);
 
                 return false;
             }
@@ -275,7 +275,7 @@ public static partial class CosmicHelper
         }
         else
         {
-            IceLogging.Verbose("Waiting for screen to be ready...", tag);
+            IceLogging.Verbose("正在等待画面就绪...", tag);
             return false;
         }
     }

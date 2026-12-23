@@ -69,7 +69,7 @@ public static class MissionScoresGenerator
         var rows = GetMissingCsvRows(territoryId);
         if (rows.Count == 0)
         {
-            message = "No missing missions — every sheet mission has a CSV row or bronze score is 0.";
+            message = "无缺失记录，所有任务均已收录于 CSV 或铜星分值为 0。";
             return false;
         }
 
@@ -83,7 +83,7 @@ public static class MissionScoresGenerator
                 Directory.CreateDirectory(directory);
 
             File.WriteAllText(path, BuildCsvText(territoryId), Encoding.UTF8);
-            message = $"Exported {rows.Count} missing rows to {path}";
+            message = $"已将 {rows.Count} 条缺失记录导出至 {path}";
             return true;
         }
         catch (System.Exception ex)

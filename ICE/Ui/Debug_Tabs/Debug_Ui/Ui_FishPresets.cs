@@ -22,13 +22,13 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
         {
             if (ImGui.BeginTable("Fish Editor | Window Selector", 2, ImGuiTableFlags.Borders | ImGuiTableFlags.SizingFixedFit, ImGui.GetContentRegionAvail()))
             {
-                ImGui.TableSetupColumn("Mission Selector");
-                ImGui.TableSetupColumn("Mission Details", ImGuiTableColumnFlags.WidthStretch);
+                ImGui.TableSetupColumn("选择任务");
+                ImGui.TableSetupColumn("任务详情", ImGuiTableColumnFlags.WidthStretch);
 
                 ImGui.TableNextRow();
                 ImGui.TableSetColumnIndex(0);
-                ImGui.InputText("Search Name", ref search_MissionName, 100);
-                ImGui.InputText("Search ID", ref search_MissionId);
+                ImGui.InputText("搜索名称", ref search_MissionName, 100);
+                ImGui.InputText("搜索 ID", ref search_MissionId);
                 using (var missionSelection = ImRaii.Child("Mission Selection Child", new(300, ImGui.GetContentRegionAvail().Y)))
                 {
                     ImGui.Separator();
@@ -90,7 +90,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                         ImGui.SameLine();
                 }
 
-                if (ImGui.Button("Export All Presets"))
+                if (ImGui.Button("导出全部预设"))
                 {
                     var clipboard = ExportAllMissions();
                     ImGui.SetClipboardText(clipboard);
@@ -98,14 +98,14 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
                 ImGui.SameLine();
 
-                if (ImGui.Button("Export Selected Mission"))
+                if (ImGui.Button("导出所选任务"))
                 {
                     var clipboard = ExportSelected();
                     ImGui.SetClipboardText(clipboard);
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Button("Export for wiki"))
+                if (ImGui.Button("导出到维基"))
                 {
                     var clipboard = ExportWiki();
                     ImGui.SetClipboardText(clipboard);
@@ -114,11 +114,11 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                 ImGui.AlignTextToFramePadding();
                 ImGui.Text($"[{selectedMission}] {missionInfo.Name}");
                 ImGui.SameLine();
-                if (ImGui.Button("Copy Mission Name"))
+                if (ImGui.Button("复制任务名称"))
                 {
                     ImGui.SetClipboardText($"[{selectedMission}] {missionInfo.Name}");
                 }
-                if (ImGui.Button("Import New Preset"))
+                if (ImGui.Button("导入新预设"))
                 {
                     var clipboard = ImGui.GetClipboardText();
                     if (clipboard.StartsWith("AH"))
@@ -127,24 +127,24 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                     }
                     else
                     {
-                        IceLogging.Error("Not a valid autohook preset.\n" +
-                                         "Expected to start with: AH4_\n" +
-                                         $"Text: {clipboard}");
+                        IceLogging.Error("AutoHook 预设无效。\n" +
+                                         "应以以下前缀开头：AH4_\n" +
+                                         $"文本：{clipboard}");
                     }
                 }
                 ImGui.SameLine(0, 10);
-                if (ImGui.Button("Temp Set Presets"))
+                if (ImGui.Button("临时设置预设"))
                 {
                     P.AutoHook.DeleteAllAnonymousPresets();
                     var preset = missionInfo.Fish_Presets[0];
                     if (preset.StartsWith("AHFOLDER"))
                     {
-                        IceLogging.Verbose("We found a folder! We're going to import that", "AH Import");
+                        IceLogging.Verbose("已找到文件夹，将导入该文件夹。", "AH Import");
                         P.AutoHook.CreateAndSelectAnonymousFolder(preset);
                     }
                     else
                     {
-                        IceLogging.Verbose("Basic Fishing preset (bless) single import it is", "AH Import");
+                        IceLogging.Verbose("检测到单个钓鱼预设，正在导入。", "AH Import");
                         P.AutoHook.CreateAndSelectAnonymousPreset(preset);
                     }
                 }
@@ -173,7 +173,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
             }
             else
             {
-                ImGui.Text($"No mission selected currently. Woops [{selectedMission}]");
+                ImGui.Text($"当前未选择任务。[{selectedMission}]");
             }
         }
 

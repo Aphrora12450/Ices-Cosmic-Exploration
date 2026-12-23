@@ -31,9 +31,9 @@ namespace ICE.Ui.DebugWindowTabs
 
         public static void Draw()
         {
-            ImGui.Text($"Selected Food: [{SelectedFood.Id}] {SelectedFood.Name}");
+            ImGui.Text($"所选食物：[{SelectedFood.Id}] {SelectedFood.Name}");
             ImGui.SameLine();
-            if (ImGui.Button("Select Food"))
+            if (ImGui.Button("选择食物"))
             {
                 PotentialCrafterFood.Clear();
                 foreach (var food in ConsumableInfo.CrafterFood)
@@ -56,9 +56,9 @@ namespace ICE.Ui.DebugWindowTabs
                 ImGui.EndPopup();
             }
 
-            ImGui.Text($"Selected Pot: [{SelectedPot.Id}] {SelectedPot.Name}");
+            ImGui.Text($"所选药品：[{SelectedPot.Id}] {SelectedPot.Name}");
             ImGui.SameLine();
-            if (ImGui.Button("Select Pot"))
+            if (ImGui.Button("选择药品"))
             {
                 PotentialPots.Clear();
                 foreach (var pot in ConsumableInfo.Pots)
@@ -81,9 +81,9 @@ namespace ICE.Ui.DebugWindowTabs
                 ImGui.EndPopup();
             }
 
-            ImGui.Text($"Selected Manual: [{SelectedManual.Id}] {SelectedManual.Name}");
+            ImGui.Text($"所选指南：[{SelectedManual.Id}] {SelectedManual.Name}");
             ImGui.SameLine();
-            if (ImGui.Button("Select Manual"))
+            if (ImGui.Button("选择指南"))
             {
                 PotentialManuals.Clear();
                 foreach (var manual in ConsumableInfo.Manuals)
@@ -106,9 +106,9 @@ namespace ICE.Ui.DebugWindowTabs
                 ImGui.EndPopup();
             }
 
-            ImGui.Text($"Selected Squadron Manual: [{SelectedSquadronManual.Id}] {SelectedSquadronManual.Name}");
+            ImGui.Text($"所选小队指南：[{SelectedSquadronManual.Id}] {SelectedSquadronManual.Name}");
             ImGui.SameLine();
-            if (ImGui.Button("Select Squadron Manual"))
+            if (ImGui.Button("选择小队指南"))
             {
                 PotentialSquadronManuals.Clear();
                 foreach (var manual in ConsumableInfo.SquadronManuals)
@@ -132,9 +132,9 @@ namespace ICE.Ui.DebugWindowTabs
             }
 
             ImGui.Separator();
-            ImGui.InputUInt("Recipe Id", ref RecipeId);
+            ImGui.InputUInt("配方 ID", ref RecipeId);
 
-            if (ImGui.Button("Reset Temp"))
+            if (ImGui.Button("重置临时设置"))
             {
                 P.Artisan.SetTempFoodBackToNormal(RecipeId);
                 P.Artisan.SetTempPotionBackToNormal(RecipeId);
@@ -142,32 +142,32 @@ namespace ICE.Ui.DebugWindowTabs
                 P.Artisan.SetTempSquadronManualBackToNormal(RecipeId);
             }
 
-            if (ImGui.Button("Food [HQ]"))
+            if (ImGui.Button("食物 [HQ]"))
             {
                 P.Artisan.ChangeFood(RecipeId, SelectedFood.Id, true, true);
             }
             ImGui.SameLine();
-            if (ImGui.Button("Food [NQ]"))
+            if (ImGui.Button("食物 [NQ]"))
             {
                 P.Artisan.ChangeFood(RecipeId, SelectedFood.Id, false, true);
             }
 
-            if (ImGui.Button("Potion [HQ]"))
+            if (ImGui.Button("药品 [HQ]"))
             {
                 P.Artisan.ChangePotion(RecipeId, SelectedPot.Id, true, true);
             }
             ImGui.SameLine();
-            if (ImGui.Button("Potion [NQ]"))
+            if (ImGui.Button("药品 [NQ]"))
             {
                 P.Artisan.ChangePotion(RecipeId, SelectedPot.Id, false, true);
             }
 
-            if (ImGui.Button("Manual"))
+            if (ImGui.Button("指南"))
             {
                 P.Artisan.ChangeManual(RecipeId, SelectedManual.Id, true);
             }
             ImGui.SameLine();
-            if (ImGui.Button("Squad Manual"))
+            if (ImGui.Button("小队指南"))
             {
                 P.Artisan.ChangeSquadronManual(RecipeId, SelectedSquadronManual.Id, true);
             }
@@ -189,8 +189,8 @@ namespace ICE.Ui.DebugWindowTabs
                     ImGui.SameLine();
                     ImGui.Text($"{name}");
 
-                    ImGui.SliderUInt("Max Usage", ref MaxSkillUsage, 0, actionInfo.UseAmount);
-                    if (ImGui.Button("Apply Temp"))
+                    ImGui.SliderUInt("最多使用次数", ref MaxSkillUsage, 0, actionInfo.UseAmount);
+                    if (ImGui.Button("临时应用"))
                     {
                         if (sheetInfo.TemporaryAction.ActionId == 41269)
                         {
@@ -202,7 +202,7 @@ namespace ICE.Ui.DebugWindowTabs
 
             ImGui.Separator();
 
-            if (ImGui.Button("Update Macros"))
+            if (ImGui.Button("更新宏"))
             {
                 MacroList = P.Artisan.MacroList();
             }
@@ -216,7 +216,7 @@ namespace ICE.Ui.DebugWindowTabs
             }
             else
             {
-                ImGui.Text($"No macro's loaded");
+                ImGui.Text($"未加载任何宏");
             }
 
         }

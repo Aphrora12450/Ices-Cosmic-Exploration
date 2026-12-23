@@ -22,9 +22,9 @@ namespace ICE.Ui.MainUi.HelpFolder
         {
             return tipSelected switch
             {
-                Help_Selection.Welcome => "Welcome",
-                Help_Selection.ModeSelection => "Mode Selection",
-                Help_Selection.AgendaMode => "Cosmic Agenda",
+                Help_Selection.Welcome => "欢迎",
+                Help_Selection.ModeSelection => "选择模式",
+                Help_Selection.AgendaMode => "探索日程",
                 _ => tipSelected.ToString()
             };
         }
@@ -64,7 +64,7 @@ namespace ICE.Ui.MainUi.HelpFolder
                 }
                 else
                 {
-                    ImGui.Text("Unknown Tip View");
+                    ImGui.Text("未知的帮助页面");
                 }
             }
             ImGui.EndChild();
@@ -72,8 +72,8 @@ namespace ICE.Ui.MainUi.HelpFolder
 
         private static void ScoreMax()
         {
-            ImGui.TextWrapped("Each planet has a dedicated set of missions are deemed the most \"Optimal\" when it comes to farming score." +
-                "\nThere's certain missions that are worth grinding more than others. Weather/time also plays a part of it all. Below is what I would recommend on a per class basis.");
+            ImGui.TextWrapped("每颗星球都有一些刷技巧点的\"最佳\"任务。" +
+                "\n不同任务的收益受天气和时段影响。以下是各职业的推荐任务。");
             ImGui.TextWrapped("");
         }
     }

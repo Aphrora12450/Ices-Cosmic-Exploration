@@ -64,7 +64,7 @@ public static class GatheringRouteLoader
 
                 if (target.ContainsKey(route.RouteId))
                 {
-                    PluginLog.Warning($"Duplicate route_id {route.RouteId} in {resourceName}, skipping");
+                    PluginLog.Warning($"路线 ID {route.RouteId} 重复，已跳过 {resourceName} 中的记录");
                     continue;
                 }
 
@@ -73,7 +73,7 @@ public static class GatheringRouteLoader
             }
             catch (Exception ex)
             {
-                PluginLog.Error($"Failed to load embedded route {resourceName}: {ex.Message}");
+                PluginLog.Error($"加载内嵌路线 {resourceName} 失败：{ex.Message}");
             }
         }
     }
@@ -103,7 +103,7 @@ public static class GatheringRouteLoader
             }
             catch (Exception ex)
             {
-                PluginLog.Error($"Failed to load route {file}: {ex.Message}");
+                PluginLog.Error($"加载路线 {file} 失败：{ex.Message}");
             }
         }
 
@@ -116,7 +116,7 @@ public static class GatheringRouteLoader
     {
         if (!CosmicMoonRegistry.TryGetMoon(route.TerritoryId, out var moon))
         {
-            PluginLog.Error($"SaveRoute: unknown territory {route.TerritoryId} for route {route.RouteId}");
+            PluginLog.Error($"SaveRoute: 未知区域 {route.TerritoryId}，路线 {route.RouteId}");
             return;
         }
 
@@ -154,7 +154,7 @@ public static class GatheringRouteLoader
 
             uint jobId = info.Jobs.Contains(17) ? 17u : 16u;
 
-            IceLogging.Info($"Missing stub: route {info.Gather_MapKey}, territory {info.TerritoryId}, job {jobId}");
+            IceLogging.Info($"缺少占位记录：路线 {info.Gather_MapKey}，区域 {info.TerritoryId}，职业 {jobId}");
 
             var stub = new GatheringRoute
             {

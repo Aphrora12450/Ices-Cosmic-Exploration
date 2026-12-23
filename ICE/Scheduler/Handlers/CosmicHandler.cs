@@ -218,7 +218,7 @@ namespace ICE.Utilities
             }
             catch (Exception ex)
             {
-                IceLogging.Error($"EnsureCategoryTab threw: {ex.Message}");
+                IceLogging.Error($"EnsureCategoryTab 出现异常：{ex.Message}");
                 return false;
             }
         }

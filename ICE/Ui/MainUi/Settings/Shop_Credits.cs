@@ -26,7 +26,7 @@ namespace ICE.Ui.MainUi.Settings
 
             bool BuyItems = C.BuyItems;
 
-            if (ImGui.Checkbox("Buy Items", ref BuyItems))
+            if (ImGui.Checkbox("购买物品", ref BuyItems))
             {
                 C.BuyItems = BuyItems;
                 C.StopOnceHitCosmoCredits = false;
@@ -37,14 +37,14 @@ namespace ICE.Ui.MainUi.Settings
             if (ImGui.IsItemHovered())
             {
                 ImGui.BeginTooltip();
-                ImGui.Text("This is your personalized shopping list that you can create that it will run when you hit a certain amount of credits.");
-                ImGui.Text("Here's what each of the following does:");
-                ImGui.BulletText("Keep: Will buy up to that many items to make sure that you have in your inventory. This count doesn't go down between runs.\n" +
-                                 "Useful for things like cordials where you want to always have a certain amount on hand");
-                ImGui.BulletText("Buy: Will buy X amount of those items, as it buys it from the vendor, the number will decrease until it hits 0.\n" +
-                                 "Good for one off buys, or something that you only need a particular amount of");
-                ImGui.BulletText("Keep Buying: Once the other 2 have been met (Keep/Buy), it will constantly buy this item if it has the credits to do so.\n" +
-                                 "This can only be set to 1 item, and gererally used for things you want to just spend your credits on");
+                ImGui.Text("可在此设置购物清单，信用点达到指定数量时自动购买。");
+                ImGui.Text("各选项的作用如下：");
+                ImGui.BulletText("补足：购买至背包中有指定数量为止。每轮购买后，目标数量保持不变。\n" +
+                                 "适合强心剂等需要常备的物品。");
+                ImGui.BulletText("购买：买入指定数量。每次购买后，剩余数量会相应减少，直至为 0。\n" +
+                                 "适合一次性购买或只需要固定数量的物品。");
+                ImGui.BulletText("持续购买：满足前 2 项（补足/购买）后，只要信用点足够就会继续购买。\n" +
+                                 "只能为 1 种物品启用，适合消耗多余的信用点。");
                 ImGui.EndTooltip();
             }
             ImGui.NewLine();
@@ -53,14 +53,14 @@ namespace ICE.Ui.MainUi.Settings
             int CosmoKeepAmount = C.CosmoKeepAmount;
 
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("Go buy items when you reach", ref buyAtAmount, 0, 30000))
+            if (ImGui.SliderInt("开始购买的信用点数", ref buyAtAmount, 0, 30000))
             {
                 C.CosmoBuyAtAmount = buyAtAmount;
                 C.SaveDebounced();
             }
 
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("Keep this much Cosmocredits", ref CosmoKeepAmount, 0, buyAtAmount))
+            if (ImGui.SliderInt("保留宇宙信用点", ref CosmoKeepAmount, 0, buyAtAmount))
             {
                 C.CosmoKeepAmount = CosmoKeepAmount;
                 C.SaveDebounced();
@@ -69,28 +69,28 @@ namespace ICE.Ui.MainUi.Settings
             CheckConfigState();
             if (Task_BuyCosmoItems.CanPurchaseAnyItem())
             {
-                ImGui.Text("You can buy cosmocredit items from the list!");
+                ImGui.Text("当前可购买清单中的物品。");
             }
             else
             {
-                ImGui.Text("You can't buy any items with your current credit value/items (tis fine, this just a test)");
+                ImGui.Text("按当前信用点和持有量，暂无可购买物品（仅检查）。");
             }
 
-            if (ImGui.Button("Add Material/Dyes/Items"))
+            if (ImGui.Button("添加素材/染剂/物品"))
             {
                 ImGui.OpenPopup("CosmocreditMateriaPopup");
             }
 
             ImGui.SameLine();
 
-            if (ImGui.Button("Add Armor/Housing/Mounts"))
+            if (ImGui.Button("添加防具/家具/坐骑"))
             {
                 ImGui.OpenPopup("Cosmocredit_MountArmorPopup");
             }
 
             ImGui.SameLine();
             
-            if (ImGui.Button("Clear shopping list"))
+            if (ImGui.Button("清空购物清单"))
             {
                 C.CosmoShopping.Clear();
                 C.CosmoShoppingOrder.Clear();
@@ -104,13 +104,13 @@ namespace ICE.Ui.MainUi.Settings
             ImGui.Separator();
             ImGui.NewLine();
 
-            DrawShoppingTable("Armor/Housing/Mounts", Shop_Cosmocredits.Shop_MountsCards, C.CosmoShoppingOrder_Gear, GearDragDrop);
+            DrawShoppingTable("防具/家具/坐骑", Shop_Cosmocredits.Shop_MountsCards, C.CosmoShoppingOrder_Gear, GearDragDrop);
 
             // Draw separate tables for each shop type
 
             ImGui.NewLine();
 
-            DrawShoppingTable("Materials/Dyes/Items", Shop_Cosmocredits.Shop_MateriaDye, C.CosmoShoppingOrder, MaterialDragDrop);
+            DrawShoppingTable("素材/染剂/物品", Shop_Cosmocredits.Shop_MateriaDye, C.CosmoShoppingOrder, MaterialDragDrop);
         }
 
         private static void DrawAddItemPopups()
@@ -126,8 +126,8 @@ namespace ICE.Ui.MainUi.Settings
 
                 if (ImGui.BeginTable("Cosmo Materia Shop", 2, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.ScrollY | ImGuiTableFlags.RowBg, new Vector2(0, 250)))
                 {
-                    ImGui.TableSetupColumn("Icons", ImGuiTableColumnFlags.WidthFixed, 20);
-                    ImGui.TableSetupColumn("Names", ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn("图标", ImGuiTableColumnFlags.WidthFixed, 20);
+                    ImGui.TableSetupColumn("名称", ImGuiTableColumnFlags.WidthStretch);
 
                     foreach (var item in Shop_Cosmocredits.Shop_MateriaDye)
                     {
@@ -148,8 +148,8 @@ namespace ICE.Ui.MainUi.Settings
 
                 if (ImGui.BeginTable("Cosmo Gear Shop", 2, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.ScrollY | ImGuiTableFlags.RowBg, new Vector2(0, 250)))
                 {
-                    ImGui.TableSetupColumn("Icons", ImGuiTableColumnFlags.WidthFixed, 20);
-                    ImGui.TableSetupColumn("Names", ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn("图标", ImGuiTableColumnFlags.WidthFixed, 20);
+                    ImGui.TableSetupColumn("名称", ImGuiTableColumnFlags.WidthStretch);
 
                     foreach (var item in Shop_Cosmocredits.Shop_MountsCards)
                     {
@@ -199,25 +199,25 @@ namespace ICE.Ui.MainUi.Settings
         {
             if (orderList.Count == 0)
             {
-                ImGui.TextDisabled($"No items in {tableName} shopping list");
+                ImGui.TextDisabled($"{tableName}购物清单为空");
                 return;
             }
 
-            ImGui.Text($"{tableName} ({orderList.Count} items)");
+            ImGui.Text($"{tableName}（{orderList.Count} 件物品）");
 
             dragDrop.Begin();
 
             if (ImGui.BeginTable($"Shopping_{tableName}", 10, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders))
             {
-                ImGui.TableSetupColumn("Order", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Name");
-                ImGui.TableSetupColumn("Have", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Cost", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Kind", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Unlocked", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Keep", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Buy", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Keep Buying", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("顺序", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("名称");
+                ImGui.TableSetupColumn("持有", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("单价", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("类型", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("已解锁", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("补足", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("购买", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("持续购买", ImGuiTableColumnFlags.WidthFixed);
                 ImGui.TableSetupColumn("", ImGuiTableColumnFlags.WidthFixed);
 
                 ImGui.TableHeadersRow();
@@ -277,7 +277,7 @@ namespace ICE.Ui.MainUi.Settings
 
             // Unlocked (for consumable items like mounts, orchestrion rolls, cards, etc.)
             ImGui.TableNextColumn();
-            ImGui.TextUnformatted(UnlockState.IsItemUnlockable(itemInfo) ? UnlockState.IsItemUnlocked(itemInfo) ? "Yes" : "No" : "-");
+            ImGui.TextUnformatted(UnlockState.IsItemUnlockable(itemInfo) ? UnlockState.IsItemUnlocked(itemInfo) ? "是" : "否" : "-");
 
             // Keep Amount
             ImGui.TableNextColumn();

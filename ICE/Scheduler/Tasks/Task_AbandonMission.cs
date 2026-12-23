@@ -43,7 +43,7 @@ namespace ICE.Scheduler.Tasks
                 if (P.AutoHook.Installed)
                     P.AutoHook.DeleteAllAnonymousPresets();
 
-                IceLogging.Info("Current mission is 0, checking to see where we need to be now", tag);
+                IceLogging.Info("当前任务为 0，正在确认下一步操作。", tag);
                 return true;
             }
             else

@@ -23,7 +23,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
 
                 string ids = string.Join(",", entry.Value.BaseId);
 
-                ImGuiEx.IconWithText(mark, $"Aetheryte ID: {ids} | Name: {entry.Value.Name}");
+                ImGuiEx.IconWithText(mark, $"以太之光 ID：{ids} | 名称：{entry.Value.Name}");
             }
         }
 

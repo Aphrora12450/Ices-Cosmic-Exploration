@@ -152,7 +152,7 @@ namespace ICE.Scheduler.Tasks
             else
             {
                 if (EzThrottler.Throttle("Error message: NPC", 5000))
-                    IceLogging.Error("Hey! We don't have this npc coded yet, which means I forgot bout it, could you let me know\n" +
+                    IceLogging.Error("尚未配置此 NPC，请向作者反馈。\n" +
                                      $"Planet Territory ID: {Player.Territory.RowId}", handle);
             }
 
@@ -162,7 +162,7 @@ namespace ICE.Scheduler.Tasks
         {
             if (GenericHelpers.TryGetAddonMaster<SelectString>("SelectString", out var selectString) && selectString.IsAddonReady)
             {
-                IceLogging.Info("We've gotten to selecting the npc dialog (woo!). Selecting gamba");
+                IceLogging.Info("已进入 NPC 对话选项，正在选择宇宙好运道。");
                 return true;
             }
             else if (GenericHelpers.TryGetAddonMaster<Talk>("Talk", out var talk) && talk.IsAddonReady)
@@ -258,27 +258,27 @@ namespace ICE.Scheduler.Tasks
 
                     if (gamba.LeftWheelItems.Length == 0)
                     {
-                        IceLogging.Info($"Found a pure stellar mission gamba. Choosing left wheel", tag);
+                        IceLogging.Info($"发现全为探索任务奖励的转盘，选择左侧。", tag);
                         SelectWheelLeft(gamba);
                     }
                     else if (gamba.RightWheelItems.Length == 0)
                     {
-                        IceLogging.Info($"Found a pure stellar mission gamba. Choosing right wheel", tag);
+                        IceLogging.Info($"发现全为探索任务奖励的转盘，选择右侧。", tag);
                         SelectWheelRight(gamba);
                     }
                     else if (leftWeight > rightWeight)
                     {
-                        IceLogging.Info($"[Gamba] First wheel is better with total weight: {leftWeight}");
+                        IceLogging.Info($"[抽奖] 第一个转盘更优，总权重：{leftWeight}");
                         SelectWheelLeft(gamba);
                     }
                     else if (rightWeight > leftWeight)
                     {
-                        IceLogging.Info($"[Gamba] Second wheel is better with total weight: {rightWeight}");
+                        IceLogging.Info($"[抽奖] 第二个转盘更优，总权重：{rightWeight}");
                         SelectWheelRight(gamba);
                     }
                     else
                     {
-                        IceLogging.Info("[Gamba] Both wheels are equal in weight. Randomly selecting one.");
+                        IceLogging.Info("[抽奖] 两个转盘权重相同，随机选择。");
                         if (new Random().Next(2) == 0)
                             SelectWheelLeft(gamba);
                         else

@@ -63,7 +63,7 @@ namespace ICE.Scheduler.Tasks
             {
                 if (EzThrottler.Throttle("Opening the mission ui"))
                 {
-                    IceLogging.Info("Opening the moon mission selection hud", tag);
+                    IceLogging.Info("正在打开探索任务选择界面", tag);
                     moonHud.Mission();
                 }
             }
@@ -96,7 +96,7 @@ namespace ICE.Scheduler.Tasks
         {
             if (SchedulerMain.State != IceState.Waiting)
             {
-                IceLogging.Info("Gold completion grind: waiting for a timed, weather, or critical mission to appear on the board.", tag);
+                IceLogging.Info("补齐金星：等待任务板上出现限时、天气或紧急任务。", tag);
                 SchedulerMain.State = IceState.Waiting;
             }
 
@@ -117,7 +117,7 @@ namespace ICE.Scheduler.Tasks
                 return false;
 
             CosmicHandler.EnsureStandardMissionTab(Mission_Settings.SelectedJob);
-            IceLogging.Verbose("Rechecking mission board for timed/weather/critical missions", tag);
+            IceLogging.Verbose("重新检查任务板上的限时、天气和紧急任务", tag);
             SchedulerMain.State = IceState.GrabMission;
             return true;
         }
@@ -167,10 +167,10 @@ namespace ICE.Scheduler.Tasks
                 CosmicMoonRegistry.All.Select(m =>
                     $"{m.DisplayName} [{m.TerritoryId}] = [{CosmicMoonRegistry.CountEnabledMissions(m.TerritoryId)}]"));
 
-            IceLogging.Info("This is just general message to let me know WHAT planet you're on, and where you have things enabled\n" +
-                "If you're not running things that requires these to be enabled, you can ignore this if you're reading this.\n" +
+            IceLogging.Info("以下列出当前星球及各星球已启用的任务。\n" +
+                "若当前模式无需预先启用任务，可忽略此信息。\n" +
                 $"{enabledPerMoon}\n" +
-                $"Current TerritoryID: {playerTerritory}");
+                $"当前区域 ID：{playerTerritory}");
 
             var modeSelected = Mission_Settings.Mode;
             foreach (var mission in CosmicHelper.SheetMissionDict)
@@ -303,8 +303,8 @@ namespace ICE.Scheduler.Tasks
                 }
                 else
                 {
-                    IceLogging.Error("We're missing a mission from the config, please report back so I can fix this.\n" +
-                        $"MissionID: {mission.Key} | Job (First) {mission.Value.Jobs.First()} | Rank: {mission.Value.Rank}");
+                    IceLogging.Error("配置缺少一项任务，请向作者反馈。\n" +
+                        $"任务 ID：{mission.Key} | 第一职业：{mission.Value.Jobs.First()} | 类别：{mission.Value.Rank}");
                 }
             }
 
@@ -312,7 +312,7 @@ namespace ICE.Scheduler.Tasks
             {
                 if (modeSelected == ModeSelect.RelicMode && C.XPRelicOnlyEnabled)
                 {
-                    IceLogging.ChatInfo("\"Only selected missions\" is enabled for Relic Grind, but no selected missions match your current job. Please select missions for this job, switch jobs, or disable the option.", "[I.C.E.]");
+                    IceLogging.ChatInfo("工具强化已启用\"仅执行已启用的任务\"，但未选择当前职业的任务。请勾选任务、切换职业或关闭此项。", "[I.C.E.]");
                     if (C.PlaySoundAlert)
                     {
                         _ = SoundPlayer.PlaySoundAsync();
@@ -320,8 +320,8 @@ namespace ICE.Scheduler.Tasks
                 }
                 else
                 {
-                    IceLogging.Verbose("We currently have no viable missions... which is odd. Please make sure you have some enabled, or report back if this is incorrect\n" +
-                        $"Config Mode: {C.SelectedMode} | Mode going into this: {Mission_Settings.Mode}", tag);
+                    IceLogging.Verbose("目前没有可执行的任务。请确认已启用任务，若仍有问题请反馈。\n" +
+                        $"配置模式：{C.SelectedMode} | 本次执行模式：{Mission_Settings.Mode}", tag);
                 }
 
                 SchedulerMain.State = IceState.Idle;
@@ -330,12 +330,12 @@ namespace ICE.Scheduler.Tasks
             }
             else
             {
-                IceLogging.Verbose("We've reached the end of the mission sorter, going to report back what our current mission counts are at:", tag);
+                IceLogging.Verbose("任务排序已结束，正在统计当前任务数。", tag);
                 foreach (var key in MissionLibrary)
                 {
                     IceLogging.Verbose($"[{key.Key}] = {key.Value.Count()}", tag);
                 }
-                IceLogging.Verbose("Going to run the sorter one more time to make sure that the priority is set for all of these (it should but ya never know)", tag);
+                IceLogging.Verbose("再次排序，确认所有任务均已设置优先级。", tag);
                 foreach (var key in MissionLibrary.Keys.ToList())
                 {
                     MissionLibrary[key] = MissionLibrary[key]
@@ -365,7 +365,7 @@ namespace ICE.Scheduler.Tasks
             {
                 if (EzThrottler.Throttle("Closing the talk"))
                 {
-                    IceLogging.Info("Talk ui was visible, clicking through", tag);
+                    IceLogging.Info("已显示对话窗口，正在继续对话。", tag);
                     talkUi.Click();
                 }
 
@@ -385,7 +385,7 @@ namespace ICE.Scheduler.Tasks
 
             if (GenericHelpers.TryGetAddonMaster<WKSMission>("WKSMission", out var hud) && hud.IsAddonReady)
             {
-                IceLogging.Info("The Mission Selection Ui is visible! Continuing on", tag);
+                IceLogging.Info("已显示任务选择界面，继续执行。", tag);
                 return true;
             }
 
@@ -540,7 +540,7 @@ namespace ICE.Scheduler.Tasks
                 var redAlert = sheetInfo.IsCritical;
                 string jobs = string.Join(", ", sheetInfo.Jobs);
 
-                IceLogging.Info($"We found a mission! We're going to exit out of this task and grab the following: \n " +
+                IceLogging.Info($"已找到任务！结束当前操作后将接取以下任务：\n " +
                     $"[Id] = {missionId}\n" +
                     $"[Selected Job] = {Mission_Settings.SelectedJob}\n" +
                     $"[Mission Job] = {jobs}\n" +
@@ -565,12 +565,12 @@ namespace ICE.Scheduler.Tasks
                         var levelingMission = missionList.FirstOrDefault();
                         var levelingInfo = CosmicHelper.SheetMissionDict[levelingMission];
 
-                        IceLogging.Verbose($"Leveling Mission: Job: {Mission_Settings.SelectedJob} | Mission: {levelingMission} | Level: {levelingInfo.Level}");
+                        IceLogging.Verbose($"练级任务：职业：{Mission_Settings.SelectedJob} | 任务：{levelingMission} | 等级：{levelingInfo.Level}");
 
                         if (levelingInfo.Attributes.HasFlag(MissionAttributes.Collectables) && !QuestCheck.CollectablesUnlocked())
                         {
-                            string warningText = "We are missing the ability to do collectables... and we can't continue on without them. \n" +
-                                "Please go to Foundation and complete: Inscrutable Tastes";
+                            string warningText = "尚未解锁收藏品，无法继续。 \n" +
+                                "请前往伊修加德基础层完成“一流工匠的新工作”。";
 
                             IceLogging.Info(warningText, tag);
                             Svc.Chat.Print(new()
@@ -762,15 +762,15 @@ namespace ICE.Scheduler.Tasks
                         IceLogging.Verbose($"Relic Mode, Exp Requirements/Results", tag);
                         foreach (var exp in urgency)
                         {
-                            IceLogging.Verbose($"{exp.Key} : Value: {exp.Value:N2}", tag);
+                            IceLogging.Verbose($"{exp.Key}：数值：{exp.Value:N2}", tag);
                         }
 
                         var filteredList = missionList.Where(x => CosmicHelper.SheetMissionDict[x].RelicXpInfo.Any(kvp => urgency.ContainsKey(kvp.Key) && urgency[kvp.Key] > 0));
                         if (filteredList.Count() == 0)
                         {
                             if (EzThrottler.Throttle("No viable missions throttle"))
-                                IceLogging.Info("We've hit a point where somehow, there's no possible missions that could be grabbed to help you increase your exp to the point it's needed\n" +
-                                                "So... this is an interesting spot... check to make sure that you're on the right planet to ", tag);
+                                IceLogging.Info("当前没有可接取的任务能提供所需研究数据。\n" +
+                                                "请确认是否位于正确的星球。 ", tag);
 
                             return true;
                         }
@@ -787,13 +787,13 @@ namespace ICE.Scheduler.Tasks
                                     foreach (var classes in sheetInfo.Jobs)
                                     {
                                         var classLv = Player.GetLevel((Job)classes);
-                                        IceLogging.Verbose($"{classes}: Lv: {classLv}");
+                                        IceLogging.Verbose($"{classes}：等级 {classLv}");
                                         allLeveled &= classLv >= sheetInfo.Level;
                                     }
 
                                     if (!allLeveled)
                                     {
-                                        IceLogging.Verbose($"Skipping Mission: {missionId} due to not high enough lv [Player: {jobLv} | Mission: {sheetInfo.Level}].\n");
+                                        IceLogging.Verbose($"等级不足，跳过任务 {missionId} [玩家：{jobLv} | 任务：{sheetInfo.Level}]。\n");
                                         continue;
                                     }
 
@@ -826,9 +826,9 @@ namespace ICE.Scheduler.Tasks
                             }
                             else
                             {
-                                IceLogging.Info("We've searched through all the missions and none had the exp we needed, which means time to reoll WOOOO!\n" +
-                                    $"Best Score: {bestScore}\n" +
-                                    $"Best Mission (not): {bestMissionId}", tag);
+                                IceLogging.Info("已检查全部任务，没有所需的研究数据，正在刷新任务。\n" +
+                                    $"最高评价：{bestScore}\n" +
+                                    $"备选任务：{bestMissionId}", tag);
 
                                 return true;
                             }
@@ -838,9 +838,9 @@ namespace ICE.Scheduler.Tasks
                     {
                         if (type is MissionTypes.Standard)
                         {
-                            IceLogging.Verbose($"Checking Standard missions.\n" +
-                                $"Loaded mission Count: {missionList.Count()}\n" +
-                                $"Amount of viable missions: {basicMissionList.Count()}", tag);
+                            IceLogging.Verbose($"正在检查基础任务。\n" +
+                                $"已加载任务数：{missionList.Count()}\n" +
+                                $"可执行任务数：{basicMissionList.Count()}", tag);
 
                             foreach (var missionId in missionList)
                             {
@@ -852,7 +852,7 @@ namespace ICE.Scheduler.Tasks
                                 }
                             }
 
-                            IceLogging.Info("No missions were found for basic missions tab. Continuing on", tag);
+                            IceLogging.Info("基础任务选项卡中没有任务，继续执行。", tag);
                             return true;
                         }
                         else if (type is MissionTypes.Provisional)
@@ -860,7 +860,7 @@ namespace ICE.Scheduler.Tasks
                             IceLogging.Verbose($"Checking missions for the following mode:\n" +
                                 $"Mode: {type}\n" +
                                 $"Loaded mission count: {missionList.Count()}\n" +
-                                $"Amount of viable missions: {specialMissionList.Count()}", tag);
+                                $"可执行任务数：{specialMissionList.Count()}", tag);
 
                             foreach (var missionId in missionList)
                             {
@@ -892,7 +892,7 @@ namespace ICE.Scheduler.Tasks
                                 }
                             }
 
-                            IceLogging.Info("No missions were found for the critical missions, so continuing on", tag);
+                            IceLogging.Info("未发现紧急任务，继续执行。", tag);
                             return true;
                         }
                         else if (type is MissionTypes.ToolMastery)
@@ -938,7 +938,7 @@ namespace ICE.Scheduler.Tasks
             {
                 if (CosmicHelper.SheetMissionDict.TryGetValue(missionId, out var nextMission) && nextMission.Rank < 6)
                 {
-                    IceLogging.Info($"Next mission rank {nextMission.Rank} is below EX+, extracting materia first");
+                    IceLogging.Info($"下一任务类别 {nextMission.Rank} 低于 EX+，先精制魔晶石。");
                     P.TaskManager.Enqueue(() => Task_Spiritbond.ExtractMateria(), "Extracting materia before next mission");
                 }
             }
@@ -950,8 +950,8 @@ namespace ICE.Scheduler.Tasks
 
                 if (isCollectable && !QuestCheck.CollectablesUnlocked())
                 {
-                    string warningText = "We are missing the ability to do collectables... and we can't continue on without them. \n" +
-                        "Please go to Foundation and complete the quest: Inscrutable Tastes";
+                    string warningText = "尚未解锁收藏品，无法继续。 \n" +
+                        "请前往伊修加德基础层完成“一流工匠的新工作”。";
 
                     IceLogging.Info(warningText, tag);
                     Svc.Chat.Print(new()
@@ -965,8 +965,8 @@ namespace ICE.Scheduler.Tasks
 
                 if (isReducable && !QuestCheck.ReductionUnlocked())
                 {
-                    string warningText = "We are missing the ability to do Reducables... and we can't continue on without them. \n" +
-                        "Please go to Mor Dhona and complete the quest: No longer a collectable";
+                    string warningText = "尚未解锁精选，无法继续。 \n" +
+                        "请前往摩杜纳完成“生命、精选，另一个答案”。";
 
                     IceLogging.Info(warningText, tag);
                     Svc.Chat.Print(new()
@@ -1013,16 +1013,16 @@ namespace ICE.Scheduler.Tasks
             var sheetInfo = CosmicHelper.SheetMissionDict[missionId];
             var missionConfig = C.MissionConfig[missionId];
 
-            IceLogging.Info($"[MoveCheck] id={missionId} attrs=[{sheetInfo.Attributes}] gather={sheetInfo.IsGatherMission} fish={sheetInfo.IsFishMission} unsupported={UnsupportedMissions.Ids.Contains(missionId)} mapPos=({sheetInfo.MapPosition.X},{sheetInfo.MapPosition.Y})", tag);
+            IceLogging.Info($"[MoveCheck] id={missionId} 属性=[{sheetInfo.Attributes}] 采集={sheetInfo.IsGatherMission} 钓鱼={sheetInfo.IsFishMission} 不支持={UnsupportedMissions.Ids.Contains(missionId)} 地图位置=({sheetInfo.MapPosition.X},{sheetInfo.MapPosition.Y})", tag);
 
             if (UnsupportedMissions.Ids.Contains(missionId))
             {
-                IceLogging.Info("Mission is currently in manual mode, or not supported. So not going to pathfind to it.", tag);
+                IceLogging.Info("此任务处于手动模式或暂不支持，跳过自动寻路。", tag);
                 return true;
             }
             else if (!P.Navmesh.Installed)
             {
-                IceLogging.Error("HEY. YOU DIDN'T READ THE HELP ME PAGE. AND NOW YOU'RE MISSING NAVMESH. So... yeah... if things break this is why");
+                IceLogging.Error("缺少 vnavmesh，寻路可能无法正常工作。请查看插件要求。");
                 return true;
             }
             else if (sheetInfo.IsGatherMission)
@@ -1033,7 +1033,7 @@ namespace ICE.Scheduler.Tasks
 
                 if (gatherInfo == null || gatherInfo.Nodes.Count == 0)
                 {
-                    IceLogging.Error("Hey, so this is actually missing the information for it. So going to just actually add it to the unsupported mission list", tag);
+                    IceLogging.Error("任务信息不完整，已将其加入不支持的任务列表。", tag);
                     UnsupportedMissions.Ids.Add(missionId);
                     return true;
                 }
@@ -1045,7 +1045,7 @@ namespace ICE.Scheduler.Tasks
                     {
                         if (Player.DistanceTo(node.Position) < 5)
                         {
-                            IceLogging.Info("We're close enough to the node! So continuing onto grabbing the mission", tag);
+                            IceLogging.Info("已接近采集点，准备接取任务。", tag);
                             return true;
                         }
                     }
@@ -1065,7 +1065,7 @@ namespace ICE.Scheduler.Tasks
                     || !zoneFishing.TryGetValue(location, out var fishingHole)
                     || fishingHole.Count == 0)
                 {
-                    IceLogging.Error("We've seemed to have ran into a problem with the fishing hole... either it's missing spots, or it doesn't exist. Please report back to me on this with logs leading up to this\n" +
+                    IceLogging.Error("钓场不存在或缺少钓鱼点。请将此前的日志一并反馈给作者。\n" +
                         $"Mission ID: {missionId} | Map Position: {location} | Moon Territory: {territory}\n" +
                         $"Adding to the unsupported list so it's marked on your side for now", tag);
                     UnsupportedMissions.Ids.Add(missionId);
@@ -1081,7 +1081,7 @@ namespace ICE.Scheduler.Tasks
                     {
                         if (Player.DistanceTo(fishingLoc.Value) < 3)
                         {
-                            IceLogging.Info($"We have a custom fishing hole set, and we're close to it. {fishingLoc.Value}", tag);
+                            IceLogging.Info($"已设置自定义钓鱼点，且已到达附近。{fishingLoc.Value}", tag);
                             randomFishingHole = Vector3.Zero;
                             return true;
                         }
@@ -1099,7 +1099,7 @@ namespace ICE.Scheduler.Tasks
                 {
                     if (Player.DistanceTo(fishingSpot.FishingSpot) < 3)
                     {
-                        IceLogging.Info($"We've reached our fishing spot! We are current at: {fishingSpot.FishingSpot}", tag);
+                        IceLogging.Info($"已到达钓鱼点！当前位置：{fishingSpot.FishingSpot}", tag);
                         randomFishingHole = Vector3.Zero;
                         return true;
                     }
@@ -1127,7 +1127,7 @@ namespace ICE.Scheduler.Tasks
             {
                 if (sheetInfo.Attributes.HasFlag(MissionAttributes.Critical))
                 {
-                    IceLogging.Info($"We are currently aimed to do a critical mission, and we're on a crafter(?) so we're not going to move from our spot", tag);
+                    IceLogging.Info($"当前为制作职业，执行紧急任务时留在原地。", tag);
                     return true;
                 }
                 else
@@ -1148,7 +1148,7 @@ namespace ICE.Scheduler.Tasks
             }
             else
             {
-                IceLogging.Info("Mission was not a gathering or critical mission. Navmesh moving was not necessary. Moving onto next step", tag);
+                IceLogging.Info("此任务无需采集或紧急移动，跳过自动寻路。", tag);
                 return true;
             }
 
@@ -1197,7 +1197,7 @@ namespace ICE.Scheduler.Tasks
                     {
                         if (EzThrottler.Throttle("Reporting Current Missions"))
                         {
-                            IceLogging.Verbose("We couldn't find the mission? So we're reporting back all visible missions currently", tag);
+                            IceLogging.Verbose("未找到任务，列出当前所有可见任务。", tag);
                             foreach (var mission in allmissions.OrderBy(x => CosmicHelper.SheetMissionDict[x].Rank))
                             {
                                 var allMissionInfo = CosmicHelper.SheetMissionDict[mission];
@@ -1280,7 +1280,7 @@ namespace ICE.Scheduler.Tasks
                         List<uint> CRank = new List<uint>();
                         List<uint> DRank = new List<uint>();
 
-                        IceLogging.Info($"We're abandoning mission... so this should be the right tab for this: Rank: {CosmicHelper.SheetMissionDict[testMission.MissionId].Rank}");
+                        IceLogging.Info($"正在放弃任务，对应选项卡的类别为 {CosmicHelper.SheetMissionDict[testMission.MissionId].Rank}。");
 
                         // Track mission appearance counts
                         foreach (var mission in missionInfo.StellerMissions)
@@ -1327,8 +1327,8 @@ namespace ICE.Scheduler.Tasks
 
                         if (enabledCount == 0)
                         {
-                            IceLogging.Info("We don't have any basic missions enabled under the following class\n" +
-                                $"{Mission_Settings.SelectedJob}. So we're just going to clear -> Reset (Assuming we're checking for timed and such)");
+                            IceLogging.Info("以下职业未启用任何基础任务。\n" +
+                                $"{Mission_Settings.SelectedJob}。将清空 -> 重置（用于检查限时等任务）");
                             P.TaskManager.Tasks.Clear();
                             return true;
                         }
@@ -1382,7 +1382,7 @@ namespace ICE.Scheduler.Tasks
                                 if (frequentAEx != 0)
                                 {
                                     missionToAbandon = frequentAEx;
-                                    IceLogging.Debug($"Abandoning frequently appearing AEX mission (appeared {Mission_Settings.missionApperenceCount[frequentAEx]} times)", tag);
+                                    IceLogging.Debug($"放弃频繁出现的 AEX 任务（已出现 {Mission_Settings.missionApperenceCount[frequentAEx]} 次）", tag);
                                     Mission_Settings.previousAbandonRank = 5;
                                 }
                                 else
@@ -1397,7 +1397,7 @@ namespace ICE.Scheduler.Tasks
                                 if (frequentA != 0)
                                 {
                                     missionToAbandon = frequentA;
-                                    IceLogging.Debug($"Abandoning frequently appearing A mission (appeared {Mission_Settings.missionApperenceCount[frequentA]} times)", tag);
+                                    IceLogging.Debug($"放弃频繁出现的 A 类任务（已出现 {Mission_Settings.missionApperenceCount[frequentA]} 次）", tag);
                                     Mission_Settings.previousAbandonRank = 4;
                                 }
                                 else
@@ -1414,7 +1414,7 @@ namespace ICE.Scheduler.Tasks
                                     if (frequentA != 0)
                                     {
                                         missionToAbandon = frequentA;
-                                        IceLogging.Debug($"Abandoning frequently appearing A mission (appeared {Mission_Settings.missionApperenceCount[frequentA]} times)", tag);
+                                        IceLogging.Debug($"放弃频繁出现的 A 类任务（已出现 {Mission_Settings.missionApperenceCount[frequentA]} 次）", tag);
                                         Mission_Settings.previousAbandonRank = 4;
                                     }
                                     else
@@ -1429,7 +1429,7 @@ namespace ICE.Scheduler.Tasks
                                     if (frequentAEx != 0)
                                     {
                                         missionToAbandon = frequentAEx;
-                                        IceLogging.Debug($"Abandoning frequently appearing AEX mission (appeared {Mission_Settings.missionApperenceCount[frequentAEx]} times)", tag);
+                                        IceLogging.Debug($"放弃频繁出现的 AEX 任务（已出现 {Mission_Settings.missionApperenceCount[frequentAEx]} 次）", tag);
                                         Mission_Settings.previousAbandonRank = 5;
                                     }
                                     else
@@ -1453,7 +1453,7 @@ namespace ICE.Scheduler.Tasks
                             if (frequentB != 0)
                             {
                                 missionToAbandon = frequentB;
-                                IceLogging.Debug($"Abandoning frequently appearing B mission (appeared {Mission_Settings.missionApperenceCount[frequentB]} times)", tag);
+                                IceLogging.Debug($"放弃频繁出现的 B 类任务（已出现 {Mission_Settings.missionApperenceCount[frequentB]} 次）", tag);
                             }
                             else
                             {
@@ -1467,7 +1467,7 @@ namespace ICE.Scheduler.Tasks
                             if (frequentC != 0)
                             {
                                 missionToAbandon = frequentC;
-                                IceLogging.Debug($"Abandoning frequently appearing C mission (appeared {Mission_Settings.missionApperenceCount[frequentC]} times)", tag);
+                                IceLogging.Debug($"放弃频繁出现的 C 类任务（已出现 {Mission_Settings.missionApperenceCount[frequentC]} 次）", tag);
                             }
                             else
                             {
@@ -1481,7 +1481,7 @@ namespace ICE.Scheduler.Tasks
                             if (frequentD != 0)
                             {
                                 missionToAbandon = frequentD;
-                                IceLogging.Debug($"Abandoning frequently appearing D mission (appeared {Mission_Settings.missionApperenceCount[frequentD]} times)", tag);
+                                IceLogging.Debug($"放弃频繁出现的 D 类任务（已出现 {Mission_Settings.missionApperenceCount[frequentD]} 次）", tag);
                             }
                             else
                             {
@@ -1560,7 +1560,7 @@ namespace ICE.Scheduler.Tasks
             if (agent == null)
             {
                 if (EzThrottler.Throttle("AgentWKSMission Error", 2000))
-                    IceLogging.Error("AgentWKSMission has returned null. CS code might need an update...", "Task: Check Mission | Open Job Tab");
+                    IceLogging.Error("AgentWKSMission 返回空值，可能需要更新客户端结构。", "Task: Check Mission | Open Job Tab");
 
                 return false;
             }

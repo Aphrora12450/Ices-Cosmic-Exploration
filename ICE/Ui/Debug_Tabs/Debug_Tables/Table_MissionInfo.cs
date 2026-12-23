@@ -41,57 +41,57 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
         {
             var itemSheet = ExcelHelper.ItemSheet;
             ImGui.SetNextItemWidth(250);
-            ImGui.InputText("Search by Name", ref CraftingTableSearchText, 100);
+            ImGui.InputText("按名称搜索", ref CraftingTableSearchText, 100);
             ImGui.SetNextItemWidth(250);
-            ImGui.InputText("Search by Attribute", ref AttributeSearchText, 100);
+            ImGui.InputText("按属性搜索", ref AttributeSearchText, 100);
             ImGui.SetNextItemWidth(250);
-            ImGui.SliderUInt("Rank ID", ref RankSearch, 0, 6);
+            ImGui.SliderUInt("类别 ID", ref RankSearch, 0, 6);
             ImGui.SetNextItemWidth(250);
-            ImGui.SliderUInt("Class Selection", ref jobSearch, 7, 18);
-            if (ImGui.Button("Copy Scores"))
+            ImGui.SliderUInt("职业选择", ref jobSearch, 7, 18);
+            if (ImGui.Button("复制分值"))
             {
                 ImGui.SetClipboardText(GenerateMissionScoreDictionaryCode());
             }
             ImGui.SameLine();
 
-            if (ImGui.Button("Copy Missing CSV"))
+            if (ImGui.Button("复制缺失的 CSV 行"))
             {
                 var text = MissionScoresGenerator.BuildCsvText(includeHeader: true);
                 var count = MissionScoresGenerator.CountMissing();
                 if (count > 0)
                 {
                     ImGui.SetClipboardText(text);
-                    statusMessage = $"Copied {count} missing MissionScores rows (bronze) to clipboard";
+                    statusMessage = $"已将 MissionScores 缺失的 {count} 条铜星记录复制到剪贴板";
                 }
                 else
-                    statusMessage = "No missing rows — embedded CSV covers all missions with bronze scores.";
+                    statusMessage = "无缺失记录，内嵌 CSV 已覆盖所有有铜星分值的任务。";
             }
             if (ImGui.IsItemHovered())
             {
                 ImGui.BeginTooltip();
-                ImGui.Text("Rows for missions not in MissionScores.csv, using BronzeScore from sheets.");
-                ImGui.Text("Paste at end of Resources/MissionScores.csv");
+                ImGui.Text("对 MissionScores.csv 缺失的任务使用数据表中的 BronzeScore。");
+                ImGui.Text("粘贴到 Resources/MissionScores.csv 末尾");
                 ImGui.EndTooltip();
             }
 
             ImGui.SameLine();
 
-            if (ImGui.Button("Copy Auxesia CSV"))
+            if (ImGui.Button("复制奥克塞西亚 CSV"))
             {
                 var text = MissionScoresGenerator.BuildCsvText(CosmicMoonRegistry.Auxesia.TerritoryId, includeHeader: false);
                 var count = MissionScoresGenerator.CountMissing(CosmicMoonRegistry.Auxesia.TerritoryId);
                 if (count > 0)
                 {
                     ImGui.SetClipboardText(text);
-                    statusMessage = $"Copied {count} Auxesia rows to clipboard";
+                    statusMessage = $"已将 {count} 条奥克塞西亚记录复制到剪贴板";
                 }
                 else
-                    statusMessage = "No missing Auxesia MissionScores rows.";
+                    statusMessage = "奥克塞西亚的 MissionScores 无缺失记录。";
             }
 
             ImGui.SameLine();
 
-            if (ImGui.Button("Export Fishing Missions"))
+            if (ImGui.Button("导出钓鱼任务"))
             {
                 var fishingMissions = CosmicHelper.SheetMissionDict
                     .Where(kvp => kvp.Value.Attributes.HasFlag(MissionAttributes.Fish)) // Adjust flag name as needed
@@ -108,17 +108,17 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
 
                     // Optional: Show a tooltip or notification
                     // You could also use a popup or status message here
-                    ImGui.SetTooltip($"Copied {fishingMissions.Length} fishing missions to clipboard!");
+                    ImGui.SetTooltip($"已将 {fishingMissions.Length} 个钓鱼任务复制到剪贴板！");
                 }
                 else
                 {
-                    ImGui.SetTooltip("No fishing missions found!");
+                    ImGui.SetTooltip("未找到钓鱼任务！");
                 }
             }
 
             ImGui.SameLine();
 
-            if (ImGui.Button("Clear stored scores"))
+            if (ImGui.Button("清空已保存的分值"))
             {
                 C.ScoreKeeper.Clear();
                 C.Save();
@@ -128,10 +128,10 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
             ImGui.InputText("##ExportPath", ref exportPath, 500);
 
             ImGui.SameLine();
-            if (ImGui.Button("Browse..."))
+            if (ImGui.Button("浏览..."))
             {
                 fileDialogManager.SaveFileDialog(
-                    "Select Export Location",
+                    "选择导出位置",
                     ".csv",
                     "mission_scores.csv",
                     ".csv",
@@ -146,10 +146,10 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("Export Missing CSV"))
+            if (ImGui.Button("导出缺失的 CSV 行"))
             {
                 if (string.IsNullOrWhiteSpace(exportPath))
-                    statusMessage = "Set export path first (or use Copy Missing CSV)";
+                    statusMessage = "请先设置导出路径（或使用“复制缺失的 CSV 行”）";
                 else if (MissionScoresGenerator.TryExportMissingRows(exportPath, out var msg))
                     statusMessage = msg;
                 else
@@ -157,7 +157,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("Export CSV"))
+            if (ImGui.Button("导出 CSV"))
             {
                 ExportToCsv();
             }
@@ -180,17 +180,17 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
             if (ImGui.BeginTable("Moon Mission Information Table", 35, tableFlags)) // Increased column count by 1
             {
                 ImGui.TableSetupColumn("ID");
-                ImGui.TableSetupColumn("Jobs");
+                ImGui.TableSetupColumn("职业");
 
-                ImGui.TableSetupColumn("Mission Name");
-                ImGui.TableSetupColumn("Job");
-                ImGui.TableSetupColumn("2nd Job");
-                ImGui.TableSetupColumn("Rank");
-                ImGui.TableSetupColumn("ToDo ID");
-                ImGui.TableSetupColumn("Bronze");
-                ImGui.TableSetupColumn("Silver");
-                ImGui.TableSetupColumn("Gold");
-                ImGui.TableSetupColumn("Attribute Flags");
+                ImGui.TableSetupColumn("任务名称");
+                ImGui.TableSetupColumn("职业");
+                ImGui.TableSetupColumn("第 2 职业");
+                ImGui.TableSetupColumn("类别");
+                ImGui.TableSetupColumn("目标 ID");
+                ImGui.TableSetupColumn("铜星");
+                ImGui.TableSetupColumn("银星");
+                ImGui.TableSetupColumn("金星");
+                ImGui.TableSetupColumn("属性标记");
 
                 IOrderedEnumerable<KeyValuePair<int, string>> orderedExp = CosmicHelper.ExpDictionary.ToList().OrderBy(exp => exp.Key);
                 var agent = AgentMap.Instance();
@@ -201,26 +201,26 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
                     ImGui.TableSetupColumn($"{exp.Value}", ImGuiTableColumnFlags.WidthFixed, -1);
                 }
 
-                ImGui.TableSetupColumn("Test Flag");
+                ImGui.TableSetupColumn("测试标记");
 
-                ImGui.TableSetupColumn("Score");
+                ImGui.TableSetupColumn("技巧点");
 
-                ImGui.TableSetupColumn("Main Item 1");
-                ImGui.TableSetupColumn("Amount #1");
-                ImGui.TableSetupColumn("Main Item 2");
-                ImGui.TableSetupColumn("Amount #2");
-                ImGui.TableSetupColumn("Main Item 3");
-                ImGui.TableSetupColumn("Amount #3");
-                ImGui.TableSetupColumn("Pre-Craft Item");
-                ImGui.TableSetupColumn("Pre-Craft Amount");
-                ImGui.TableSetupColumn("Export"); // New column for export button
+                ImGui.TableSetupColumn("主要物品 1");
+                ImGui.TableSetupColumn("数量 #1");
+                ImGui.TableSetupColumn("主要物品 2");
+                ImGui.TableSetupColumn("数量 #2");
+                ImGui.TableSetupColumn("主要物品 3");
+                ImGui.TableSetupColumn("数量 #3");
+                ImGui.TableSetupColumn("中间素材");
+                ImGui.TableSetupColumn("中间素材数量");
+                ImGui.TableSetupColumn("导出"); // New column for export button
                 for (int i = 1; i < 4; i++)
                 {
-                    ImGui.TableSetupColumn($"Gather [{i}]");
-                    ImGui.TableSetupColumn($"Amount [G-{i}]");
+                    ImGui.TableSetupColumn($"采集 [{i}]");
+                    ImGui.TableSetupColumn($"数量 [G-{i}]");
                 }
-                ImGui.TableSetupColumn("Completion");
-                ImGui.TableSetupColumn("Activate Mission");
+                ImGui.TableSetupColumn("完成情况");
+                ImGui.TableSetupColumn("启用任务");
 
                 ImGui.TableHeadersRow();
 
@@ -352,7 +352,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
                     ImGui.TableNextColumn();
                     if (entry.Value.MarkerId != 0)
                     {
-                        if (ImGui.Button($"Flag###Flag-{entry.Key}"))
+                        if (ImGui.Button($"标记###Flag-{entry.Key}"))
                         {
                             Utils.SetGatheringRing(entry.Value.TerritoryId, (int)entry.Value.MapPosition.X, (int)entry.Value.MapPosition.Y, entry.Value.Radius);
                         }
@@ -363,7 +363,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
                             ImGui.EndTooltip();
                         }
                         ImGui.SameLine();
-                        if (ImGui.Button($"Copy Flag##Flag-{entry.Key}"))
+                        if (ImGui.Button($"复制标记##Flag-{entry.Key}"))
                         {
                             ImGui.SetClipboardText($"{entry.Value.MapPosition.X}, {entry.Value.MapPosition.Y}");
                         }
@@ -392,7 +392,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
                         if (ImGui.IsItemHovered())
                         {
                             ImGui.BeginTooltip();
-                            ImGui.Text($"Id: {item.Key}");
+                            ImGui.Text($"ID：{item.Key}");
                             ImGui.EndTooltip();
                         }
 
@@ -409,19 +409,19 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
                     ImGui.TableSetColumnIndex(34);
                     if (CosmicHelper.CurrentLunarMission != 0)
                     {
-                        if (ImGui.Button("Turn in"))
+                        if (ImGui.Button("交纳"))
                         {
                             ReportMission();
                         }
                         ImGui.SameLine();
-                        if (ImGui.Button("Abandon"))
+                        if (ImGui.Button("放弃"))
                         {
                             AbandonMission();
                         }
                     }
                     else
                     {
-                        if (ImGui.Button("Initiate"))
+                        if (ImGui.Button("开始"))
                         {
                             InitiateMission(entry.Key);
                         }
@@ -503,7 +503,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
             {
                 if (string.IsNullOrWhiteSpace(exportPath))
                 {
-                    statusMessage = "Error: Please specify an export path";
+                    statusMessage = "错误：请指定导出路径";
                     return;
                 }
 
@@ -525,7 +525,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
                     string classes = info.Jobs != null && info.Jobs.Any()
                         ? string.Join(";", info.Jobs.Select(jobId =>
                             JobAbbreviations.TryGetValue(jobId, out var abbr) ? abbr : jobId.ToString()))
-                        : "None";
+                        : "无";
 
                     string missionName = EscapeCsvField(RemovePrivateUseChars(info.Name ?? ""));
 
@@ -533,11 +533,11 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
                 }
 
                 File.WriteAllText(exportPath, csv.ToString(), Encoding.UTF8);
-                statusMessage = $"Success: Exported {CosmicHelper.SheetMissionDict.Count} missions to {exportPath}";
+                statusMessage = $"Success: 已将 {CosmicHelper.SheetMissionDict.Count} 个任务导出至 {exportPath}";
             }
             catch (Exception ex)
             {
-                statusMessage = $"Error: {ex.Message}";
+                statusMessage = $"错误：{ex.Message}";
             }
         }
 

@@ -21,11 +21,11 @@ internal class Table_MissionsV3
 
         Vector2 size = new(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y - bottomSpace);
 
-        ImGui.Text($"Item Count: {ItemCount}");
+        ImGui.Text($"物品数：{ItemCount}");
         if (ImGui.BeginChild("###MissionTableV3", size, false))
         {
             var showRedAlert = C.MissionFilter.HasFlag(MissionFilter.RedAlert);
-            if (ImGui.Checkbox("Red Alert", ref showRedAlert))
+            if (ImGui.Checkbox("紧急", ref showRedAlert))
             {
                 C.MissionFilter = showRedAlert
                     ? C.MissionFilter | MissionFilter.RedAlert
@@ -47,7 +47,7 @@ internal class Table_MissionsV3
                     MissionTable = new(TableItems);
                 }
                 var filterActive = MissionTable.FilteredItems.Count != 0 && MissionTable.FilteredItems.Count != ItemCount;
-                var filterCount = filterActive ? $" (of {ItemCount})" : "";
+                var filterCount = filterActive ? $" （共 {ItemCount} 项）" : "";
                 var height = ImGui.GetFrameHeight();
                 MissionTable.Draw(height + 4f);
             }

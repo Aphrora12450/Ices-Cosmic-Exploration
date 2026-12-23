@@ -1,12 +1,12 @@
 {
-  "Author": "Ice",
-  "Name": "Ice's Cosmic Exploration",
-  "Punchline": "The gathering companion that we all needed.",
-  "Description": "A little helper to go gather your heart out.",
+  "Author": "Ice, 极光",
+  "Name": "Ice's Cosmic Exploration CN-1223",
+  "Punchline": "宇宙探索中的采集好帮手。",
+  "Description": "协助你在宇宙探索中尽情采集。",
   "ApplicableVersion": "any",
   "Tags": [
     "Gatherers"
   ],
-  "RepoUrl": "https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration",
-  "IconUrl": "https://puni.sh/api/plugins/icon/70"
+  "RepoUrl": "https://github.com/Aphrora12450/Ices-Cosmic-Exploration",
+  "IconUrl": "https://raw.githubusercontent.com/Aphrora12450/Ices-Cosmic-Exploration/Main-Branch/Data/Icon.png"
 }

@@ -14,10 +14,10 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
             foreach (var item in classInfo)
             {
-                using var tabItem = ImRaii.TabItem($"Job {item.Key}");
+                using var tabItem = ImRaii.TabItem($"职业 {item.Key}");
                 if (!tabItem) continue;
 
-                ImGui.Text($"Score: {item.Value.Score}");
+                ImGui.Text($"技巧点：{item.Value.Score}");
                 ImGui.Separator();
 
                 using var table = ImRaii.Table($"ClassInfo_{item.Key}", 2,
@@ -25,21 +25,21 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                 if (!table) continue;
 
                 // Set up columns
-                ImGui.TableSetupColumn("Property", ImGuiTableColumnFlags.WidthFixed, 150f);
-                ImGui.TableSetupColumn("Value", ImGuiTableColumnFlags.WidthStretch);
+                ImGui.TableSetupColumn("属性", ImGuiTableColumnFlags.WidthFixed, 150f);
+                ImGui.TableSetupColumn("值", ImGuiTableColumnFlags.WidthStretch);
                 ImGui.TableHeadersRow();
 
                 // Current Stage
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                ImGui.Text("Current Stage");
+                ImGui.Text("当前阶段");
                 ImGui.TableNextColumn();
                 ImGui.Text($"{item.Value.Stage_Current}");
 
                 // Next Stage
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                ImGui.Text("Next Stage");
+                ImGui.Text("下一阶段");
                 ImGui.TableNextColumn();
                 ImGui.Text($"{item.Value.Stage_Next}");
 
@@ -50,7 +50,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                     ImGui.TableNextColumn();
                     ImGui.Text(exp.Value.Name);
                     ImGui.TableNextColumn();
-                    ImGui.Text($"{exp.Value.Current} / {exp.Value.Needed} (Max: {exp.Value.Max})");
+                    ImGui.Text($"{exp.Value.Current} / {exp.Value.Needed}（上限：{exp.Value.Max}）");
                 }
             }
         }

@@ -16,7 +16,7 @@ namespace ICE.Ui
 {
     internal class InfoWindow : Window
     {
-        public InfoWindow() : base($"Ice's Cosmic Exploration - Info")
+        public InfoWindow() : base($"Ice 的宇宙探索 - 简介")
         {
             Flags = ImGuiWindowFlags.None;
             SizeConstraints = new()
@@ -39,23 +39,23 @@ namespace ICE.Ui
 
         public override void Draw()
         {
-            ImGui.Text("Hi! Welcome to Ice's Cosmic Exploration [Short form, I.C.E.]");
+            ImGui.Text("欢迎使用 Ice 的宇宙探索 [简称 I.C.E.]！");
             ImGui.Bullet();
-            ImGui.TextWrapped("This plugin is meant to help you with your cosmic exploration needs, " +
-                              "from automating the gathering and crafting process, to the buying of shop items or spending those planetary credits away.");
+            ImGui.TextWrapped("本插件可协助你进行宇宙探索， " +
+                              "从自动采集、制作，到购买商店物品、消费星球信用点。");
 
             helpSelect_Required.Draw();
 
             ImGui.Separator();
 
-            ImGuiEx.IconWithText(FontAwesomeIcon.Feather, "Gathering Setup");
+            ImGuiEx.IconWithText(FontAwesomeIcon.Feather, "采集设置");
             ImGui.Dummy(new Vector2(0, 5));
 
-            ImGui.Text("If you would like to auto setup gathering to where all missions have their gathering buffs to what I would recommend");
+            ImGui.Text("点击下方按钮，即可为所有采集任务应用作者推荐的技能配置。");
 
             if (!HasGatheringSetup)
             {
-                if (ImGui.Button("Setup Gathering Profiles"))
+                if (ImGui.Button("应用推荐采集配置"))
                 {
                     foreach (var profile in C.GatherProfiles)
                     {
@@ -96,7 +96,7 @@ namespace ICE.Ui
             }
             else
             {
-                ImGui.Text("All gathering profile have been updated/automatically applied");
+                ImGui.Text("已更新并应用所有采集配置");
             }
         }
     }

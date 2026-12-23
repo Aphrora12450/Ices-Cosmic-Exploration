@@ -17,11 +17,11 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
             var agentMap = AgentMap.Instance();
             if (agentMap == null)
             {
-                ImGui.Text("AgentMap is null!");
+                ImGui.Text("AgentMap 为空！");
                 return;
             }
 
-            if (ImGui.CollapsingHeader("Event Markers"))
+            if (ImGui.CollapsingHeader("事件标记"))
             {
                 DrawEventMarkersTable(GetAllEventMarkers());
             }
@@ -77,25 +77,25 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
         {
             if (markers.Count == 0)
             {
-                ImGui.Text("No markers found!");
+                ImGui.Text("未找到标记！");
                 return;
             }
 
-            if (ImGui.Button("Stop Current Task"))
+            if (ImGui.Button("停止当前任务"))
             {
                 P.TaskManager.AbortCurrent();
                 P.Navmesh.Stop();
             }
 
             ImGui.SameLine();
-            ImGui.Text($"Player Moving: {Player.IsMoving}");
+            ImGui.Text($"玩家移动中：{Player.IsMoving}");
 
             if (ImGui.BeginTable("Event Markers", 3, ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg))
             {
-                ImGui.TableSetupColumn("Position");
-                ImGui.TableSetupColumn("Icon ID");
-                ImGui.TableSetupColumn("Territory");
-                ImGui.TableSetupColumn("SubLevel");
+                ImGui.TableSetupColumn("位置");
+                ImGui.TableSetupColumn("图标 ID");
+                ImGui.TableSetupColumn("区域");
+                ImGui.TableSetupColumn("子区域");
                 ImGui.TableHeadersRow();
 
                 foreach (var marker in markers)
@@ -113,7 +113,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                         ImGui.Image(texture.GetWrapOrEmpty().Handle, new Vector2(24, 24));
                     }
                     ImGui.TableNextColumn();
-                    if (ImGui.Button($"Move to##{marker.Position:N2}"))
+                    if (ImGui.Button($"移动至##{marker.Position:N2}"))
                     {
                         P.TaskManager.Enqueue(() => Task_NavmeshMove.Task_NavTo(marker.Position), "Marker move task");
                     }

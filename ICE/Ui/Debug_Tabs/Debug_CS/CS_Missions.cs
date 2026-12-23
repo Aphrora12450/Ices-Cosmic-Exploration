@@ -16,9 +16,9 @@ namespace ICE.Ui.Debug_Tabs.Debug_CS
             var missionList = CosmicHandler.All_AvailableMissions();
             var tabInfo = HudInfo();
 
-            ImGui.Text($"Selected Job Index {tabInfo.SelectedJobIndex}");
-            ImGui.Text($"Selected Tab Index {tabInfo.SelectedTabIndex}");
-            ImGui.Text($"Selected Filter Index {tabInfo.SelectedFilterIndex}");
+            ImGui.Text($"所选职业索引 {tabInfo.SelectedJobIndex}");
+            ImGui.Text($"所选选项卡索引 {tabInfo.SelectedTabIndex}");
+            ImGui.Text($"所选筛选器索引 {tabInfo.SelectedFilterIndex}");
 
             if (GenericHelpers.TryGetAddonMaster<WKSMission>("WKSMission", out var x) && x.IsAddonReady)
             {
@@ -36,10 +36,10 @@ namespace ICE.Ui.Debug_Tabs.Debug_CS
 
             if (ImGui.BeginTable("CS: Missions Avaialble", 4, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders))
             {
-                ImGui.TableSetupColumn("Job");
-                ImGui.TableSetupColumn("Id");
-                ImGui.TableSetupColumn("Name");
-                ImGui.TableSetupColumn("Flag");
+                ImGui.TableSetupColumn("职业");
+                ImGui.TableSetupColumn("ID");
+                ImGui.TableSetupColumn("名称");
+                ImGui.TableSetupColumn("标记");
 
                 ImGui.TableHeadersRow();
 
@@ -62,7 +62,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_CS
                         ImGui.Text($"{sheetInfo.Name}");
 
                         ImGui.TableNextColumn();
-                        ImGui.Text($"Rank {sheetInfo.Rank}");
+                        ImGui.Text($"类别 {sheetInfo.Rank}");
                     }
                 }
 

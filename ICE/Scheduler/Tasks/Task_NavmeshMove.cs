@@ -72,7 +72,7 @@ namespace ICE.Scheduler.Tasks
             // Early exit if navmesh not installed
             if (!P.Navmesh.Installed)
             {
-                IceLogging.Info("We seem to be missing navmesh... so we're just going to exit here", handle);
+                IceLogging.Info("缺少 vnavmesh，退出寻路。", handle);
                 return true;
             }
 
@@ -123,7 +123,7 @@ namespace ICE.Scheduler.Tasks
 
             if (!P.Navmesh.Installed)
             {
-                IceLogging.Info("We seem to be missing navmesh... so we're just going to exit here", handle);
+                IceLogging.Info("缺少 vnavmesh，退出寻路。", handle);
                 return true;
             }
 
@@ -347,7 +347,7 @@ namespace ICE.Scheduler.Tasks
             {
                 if (C.RetargetIfStuck && EzThrottler.Throttle("Retarget if stuck", 1000))
                 {
-                    IceLogging.Debug("Stuck detected - stopping navmesh to trigger retarget");
+                    IceLogging.Debug("检测到卡住，停止寻路以重新选取目标。");
                     P.Navmesh.Stop();
                     ResetInfo();
                     return;
@@ -603,7 +603,7 @@ namespace ICE.Scheduler.Tasks
             }
             else
             {
-                IceLogging.Verbose("Navmesh was not installed, so we're not even going to attempt to move", "Enqueue Navmesh");
+                IceLogging.Verbose("未安装 vnavmesh，跳过移动。", "Enqueue Navmesh");
             }
         }
         public static void Enqueue_RedAlertNavmesh(Vector3 destination, bool waitForBusy = true, float distance = 2.0f, uint missionId = 0)
@@ -622,7 +622,7 @@ namespace ICE.Scheduler.Tasks
             }
             else
             {
-                IceLogging.Verbose("Navmesh was not installed, so we're not even going to attempt to move", "Enqueue Navmesh");
+                IceLogging.Verbose("未安装 vnavmesh，跳过移动。", "Enqueue Navmesh");
             }
         }
 
@@ -656,13 +656,13 @@ namespace ICE.Scheduler.Tasks
             var territory = Player.Territory.RowId;
             if (!PlanetAethernet.TryGetValue(territory, out var aetherList))
             {
-                IceLogging.Info("No valid aethernets, returning", tag);
+                IceLogging.Info("没有可用的传送点，返回。", tag);
                 return true;
             }
 
             if (!C.UseAethernet)
             {
-                IceLogging.Info("We have aethernet travel turned off, so continuing");
+                IceLogging.Info("已关闭传送网移动，继续执行。");
                 return true;
             }
 
@@ -675,13 +675,13 @@ namespace ICE.Scheduler.Tasks
 
             if (closestAetheryte == null || destinationAetheryte == null)
             {
-                IceLogging.Info("Was not able to find a valid aetheryte for either going to or destination, continuing", tag);
+                IceLogging.Info("起点或终点没有可用的以太之光，继续执行。", tag);
                 return true;
             }
 
             if (closestAetheryte.Location == destinationAetheryte.Location)
             {
-                IceLogging.Info("Both aetherytes were the same ID/Location, so we don't need to take one, continuing", tag);
+                IceLogging.Info("起点和终点的以太之光相同，无需传送。", tag);
                 return true;
             }
 
@@ -795,7 +795,7 @@ namespace ICE.Scheduler.Tasks
                     method.distance = distance;
                 }
             }
-            IceLogging.Info($"Direct Pathing Complete", tag);
+            IceLogging.Info($"直接寻路完成", tag);
             return true;
         }
         private static bool? CalculateRedAlert(uint missionId, Vector3 destination)
@@ -807,7 +807,7 @@ namespace ICE.Scheduler.Tasks
 
             if (!C.UseRedAlertNpc)
             {
-                IceLogging.Info("We were told not to use the red alert NPC travel method, so we're going to just nope out of here", tag);
+                IceLogging.Info("已关闭紧急任务 NPC 移动，跳过。", tag);
                 return true;
             }
             else if (NpcData.MoonNpcs.TryGetValue(territoryId, out var planetInfo))
@@ -816,7 +816,7 @@ namespace ICE.Scheduler.Tasks
                 {
                     if (!GatheringUtil.CriticalSpots.TryGetValue(criticalKey, out var approxStart))
                     {
-                        IceLogging.Warning($"No red-alert turn-in coords for critical route: {criticalKey} on {CosmicMoonRegistry.GetDisplayName(territoryId)} — add to RedAlert_Selection", tag);
+                        IceLogging.Warning($"缺少紧急任务路线 {criticalKey} 在 {CosmicMoonRegistry.GetDisplayName(territoryId)} 的交纳坐标，请补充 RedAlert_Selection。", tag);
                         return true;
                     }
 
@@ -872,17 +872,17 @@ namespace ICE.Scheduler.Tasks
                         method.distance = distance;
                     }
 
-                    IceLogging.Info($"Hub -> Aethernet Complete", tag);
+                    IceLogging.Info($"基地 -> 传送网路线计算完成", tag);
                     return true;
                 }
                 else
                 {
-                    IceLogging.Error("This territory doesn't exist... which means I fucked up and haven't added it, or it's the new planet. Lmk", tag);
+                    IceLogging.Error("区域未登记，可能是新星球，请向作者反馈。", tag);
                 }
             }
             else
             {
-                IceLogging.Error("This territory doesn't exist... which means I fucked up and haven't added it, or it's the new planet. Lmk", tag);
+                IceLogging.Error("区域未登记，可能是新星球，请向作者反馈。", tag);
             }
 
             return true;
@@ -897,7 +897,7 @@ namespace ICE.Scheduler.Tasks
 
                 if (!C.UseHubReturn)
                 {
-                    IceLogging.Info("We were told not to use hub return, so we're going to respect your decision", tag);
+                    IceLogging.Info("已关闭返回基地，跳过。", tag);
                 }
 
                 if (Player.DistanceTo(HubCenter) > C.HubReturn_Distance)
@@ -944,20 +944,20 @@ namespace ICE.Scheduler.Tasks
                             method.distance = distance;
                         }
                     }
-                    IceLogging.Info("HubPath Calculations Complete", tag);
+                    IceLogging.Info("基地路线计算完成", tag);
                     return true;
                 }
                 else
                 {
-                    IceLogging.Info("We're within walking distance of the hub currently, so teleporting seems... reduntant to say the least. \n" +
-                        "Going to just in turn set this to 0");
+                    IceLogging.Info("当前可步行前往基地，无需传送。 \n" +
+                        "将该值设为 0。");
                     method.distance = 0;
                     return true;
                 }
             }
             else
             {
-                IceLogging.Error("No hub center is currently recorded. So we're just gonna skip this", tag);
+                IceLogging.Error("未记录基地中心位置，已跳过。", tag);
                 return true;
             }
         }
@@ -973,12 +973,12 @@ namespace ICE.Scheduler.Tasks
 
                 if (!C.UseHubReturn)
                 {
-                    IceLogging.Info("We were told no hub return, so not going to do so", tag);
+                    IceLogging.Info("已关闭返回基地，将按设置跳过。", tag);
                     return true;
                 }
                 if (!C.UseAethernet)
                 {
-                    IceLogging.Info("We were told no teleporting via aethernet, so we shall respect this decision");
+                    IceLogging.Info("已关闭传送网移动，将按设置跳过。");
                     return true;
                 }
 
@@ -987,7 +987,7 @@ namespace ICE.Scheduler.Tasks
                     var territory = Player.Territory.RowId;
                     if (!PlanetAethernet.TryGetValue(territory, out var aetherList))
                     {
-                        IceLogging.Info("No valid aethernets, returning", tag);
+                        IceLogging.Info("没有可用的传送点，返回。", tag);
                         return true;
                     }
 
@@ -1000,13 +1000,13 @@ namespace ICE.Scheduler.Tasks
 
                     if (closestAetheryte == null || destinationAetheryte == null)
                     {
-                        IceLogging.Info("Was not able to find a valid aetheryte for either going to or destination, continuing", tag);
+                        IceLogging.Info("起点或终点没有可用的以太之光，继续执行。", tag);
                         return true;
                     }
 
                     if (closestAetheryte.Location == destinationAetheryte.Location)
                     {
-                        IceLogging.Info("Both aetherytes were the same ID/Location, so we don't need to take one, continuing", tag);
+                        IceLogging.Info("起点和终点的以太之光相同，无需传送。", tag);
                         return true;
                     }
 
@@ -1068,19 +1068,19 @@ namespace ICE.Scheduler.Tasks
                         method.Aethernet_TravelFrom = destinationAetheryte.AethernetId;
                     }
 
-                    IceLogging.Info($"Hub -> Aethernet Complete", tag);
+                    IceLogging.Info($"基地 -> 传送网路线计算完成", tag);
                     return true;
                 }
                 else
                 {
-                    IceLogging.Info("Player distance to the hub center is more than 50, which seems reduntant to cast a hub return in there, so going to just set this to 0", tag);
+                    IceLogging.Info("玩家与基地中心的距离大于 50，跳过宇宙返回并将该值设为 0。", tag);
                     method.distance = 0;
                     return true;
                 }
             }
             else
             {
-                IceLogging.Error("No hub center is currently recorded. So we're just gonna skip this", tag);
+                IceLogging.Error("未记录基地中心位置，已跳过。", tag);
                 return true;
             }
         }
@@ -1103,7 +1103,7 @@ namespace ICE.Scheduler.Tasks
 
             if (!GatheringUtil.CriticalSpots.TryGetValue(criticalKey, out var criticalInfo))
             {
-                IceLogging.Warning($"No red-alert turn-in coords for mission {missionId} — hub return via NPC skipped");
+                IceLogging.Warning($"缺少紧急任务 {missionId} 的交纳坐标，跳过通过 NPC 返回基地。");
                 return true;
             }
 
@@ -1168,23 +1168,23 @@ namespace ICE.Scheduler.Tasks
                                 method.distance = distance * 1.2f;
                             }
 
-                            IceLogging.Info($"Hub -> Aethernet Complete", tag);
+                            IceLogging.Info($"基地 -> 传送网路线计算完成", tag);
                             return true;
                         }
                     }
                     else
                     {
-                        IceLogging.Error("This territory doesn't exist... which means I fucked up and haven't added it, or it's the new planet. Lmk", tag);
+                        IceLogging.Error("区域未登记，可能是新星球，请向作者反馈。", tag);
                     }
                 }
                 else
                 {
-                    IceLogging.Error("This territory doesn't exist... which means I fucked up and haven't added it, or it's the new planet. Lmk", tag);
+                    IceLogging.Error("区域未登记，可能是新星球，请向作者反馈。", tag);
                 }
             }
             else
             {
-                IceLogging.Error("We don't have any record for this hub center, so we're going to ignore it for now", tag);
+                IceLogging.Error("未记录该基地中心位置，暂时忽略。", tag);
             }
 
             return true;
@@ -1236,7 +1236,7 @@ namespace ICE.Scheduler.Tasks
             {
                 if (!NpcData.TryGetNpc(Player.Territory.RowId, NpcData.NpcType.RedAlert, out var redAlertNpc))
                 {
-                    IceLogging.Warning($"No red-alert NPC configured for {CosmicMoonRegistry.GetDisplayName(Player.Territory.RowId)}");
+                    IceLogging.Warning($"未为 {CosmicMoonRegistry.GetDisplayName(Player.Territory.RowId)} 配置紧急任务 NPC");
                     P.TaskManager.Insert(() => DestinationPathing(destination, waitForBusy, distance), "Pathing to our destination: Basic");
                     return true;
                 }
@@ -1252,7 +1252,7 @@ namespace ICE.Scheduler.Tasks
             {
                 if (!NpcData.TryGetNpc(Player.Territory.RowId, NpcData.NpcType.RedAlert, out var redAlertNpc))
                 {
-                    IceLogging.Warning($"No red-alert NPC configured for {CosmicMoonRegistry.GetDisplayName(Player.Territory.RowId)}");
+                    IceLogging.Warning($"未为 {CosmicMoonRegistry.GetDisplayName(Player.Territory.RowId)} 配置紧急任务 NPC");
                     P.TaskManager.Insert(() => DestinationPathing(destination, waitForBusy, distance), "Pathing to our destination: Basic");
                     return true;
                 }
@@ -1351,7 +1351,7 @@ namespace ICE.Scheduler.Tasks
                 }
                 else
                 {
-                    IceLogging.Info("We've reached our destination!", tag);
+                    IceLogging.Info("已到达目的地！", tag);
                     return true;
                 }
             }
@@ -1440,7 +1440,7 @@ namespace ICE.Scheduler.Tasks
                     else
                     {
                         randomCounter = 0;
-                        IceLogging.Info("We've reached the red alert destination, need to just do the final pathing", tag);
+                        IceLogging.Info("已到达紧急任务区域，正在完成最后一段寻路。", tag);
                         return true;
                     }
                 }
@@ -1463,7 +1463,7 @@ namespace ICE.Scheduler.Tasks
             }
             else
             {
-                IceLogging.Info($"We've reached our destination: {pos}", tag);
+                IceLogging.Info($"已到达目的地：{pos}", tag);
                 return true;
             }
         }

@@ -9,7 +9,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
         public static unsafe void Draw()
         {
             ImGui.SetNextItemWidth(250);
-            ImGui.InputText("Search by Name", ref RecipeTableSearchText, 100);
+            ImGui.InputText("按名称搜索", ref RecipeTableSearchText, 100);
 
             ImGuiTableFlags tableFlags = ImGuiTableFlags.RowBg |
                             ImGuiTableFlags.Borders |
@@ -20,20 +20,20 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
 
             if (ImGui.BeginTable("Mission Info List", 14, tableFlags))
             {
-                ImGui.TableSetupColumn("Key");
-                ImGui.TableSetupColumn("Mission Name");
-                ImGui.TableSetupColumn("Main-Craft 1");
-                ImGui.TableSetupColumn("Amount [1]");
-                ImGui.TableSetupColumn("Main-Craft 2");
-                ImGui.TableSetupColumn("Amount [2]");
-                ImGui.TableSetupColumn("Main-Craft 3");
-                ImGui.TableSetupColumn("Amount [3]");
-                ImGui.TableSetupColumn("Pre-Craft [1]");
-                ImGui.TableSetupColumn("Amount [1]");
-                ImGui.TableSetupColumn("Pre-Craft [2]");
-                ImGui.TableSetupColumn("Amount [2]");
-                ImGui.TableSetupColumn("Pre-Craft [3]");
-                ImGui.TableSetupColumn("Amount [3]");
+                ImGui.TableSetupColumn("键");
+                ImGui.TableSetupColumn("任务名称");
+                ImGui.TableSetupColumn("主配方 1");
+                ImGui.TableSetupColumn("数量 [1]");
+                ImGui.TableSetupColumn("主配方 2");
+                ImGui.TableSetupColumn("数量 [2]");
+                ImGui.TableSetupColumn("主配方 3");
+                ImGui.TableSetupColumn("数量 [3]");
+                ImGui.TableSetupColumn("中间素材 [1]");
+                ImGui.TableSetupColumn("数量 [1]");
+                ImGui.TableSetupColumn("中间素材 [2]");
+                ImGui.TableSetupColumn("数量 [2]");
+                ImGui.TableSetupColumn("中间素材 [3]");
+                ImGui.TableSetupColumn("数量 [3]");
 
                 ImGui.TableHeadersRow();
 
@@ -61,20 +61,20 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
                             if (ImGui.IsItemHovered())
                             {
                                 ImGui.BeginTooltip();
-                                ImGui.Text($"RecipeID: {mainCraft.Key}");
+                                ImGui.Text($"配方 ID：{mainCraft.Key}");
                                 string itemName = ExcelHelper.ItemSheet.GetRow(mainCraft.Value.ItemId).Name.ToString();
-                                ImGui.Text($"Item Name: {itemName}");
+                                ImGui.Text($"物品名称：{itemName}");
                                 ImGui.Separator();
-                                ImGui.Text($"Item ID: {mainCraft.Value.ItemId}");
-                                ImGui.Text($"Necessary Amount: {mainCraft.Value.RequiredAmount}");
-                                ImGui.Text($"Recipe ID: {mainCraft.Value.RecipeId}");
-                                ImGui.Text($"Expert Craft: {mainCraft.Value.ExpertCraft}");
+                                ImGui.Text($"物品 ID：{mainCraft.Value.ItemId}");
+                                ImGui.Text($"所需数量：{mainCraft.Value.RequiredAmount}");
+                                ImGui.Text($"配方 ID：{mainCraft.Value.RecipeId}");
+                                ImGui.Text($"高难制作：{mainCraft.Value.ExpertCraft}");
                                 ImGui.Separator();
-                                ImGui.Text($"Required Item");
+                                ImGui.Text($"所需物品");
                                 foreach (var item in mainCraft.Value.RequiredItems)
                                 {
-                                    ImGui.Text($"Id: {item.Key}");
-                                    ImGui.Text($"Amount: {item.Value}");
+                                    ImGui.Text($"ID：{item.Key}");
+                                    ImGui.Text($"数量：{item.Value}");
                                 }
 
                                 ImGui.EndTooltip();
@@ -94,22 +94,22 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
                                 if (ImGui.IsItemHovered())
                                 {
                                     ImGui.BeginTooltip();
-                                    ImGui.Text($"RecipeID: {preCraft.Key}");
+                                    ImGui.Text($"配方 ID：{preCraft.Key}");
                                     string itemName = ExcelHelper.ItemSheet.GetRow(preCraft.Value.ItemId).Name.ToString();
-                                    ImGui.Text($"Item Name: {itemName}");
+                                    ImGui.Text($"物品名称：{itemName}");
                                     ImGui.Separator();
-                                    ImGui.Text($"Item ID: {preCraft.Value.ItemId}");
-                                    ImGui.Text($"Necessary Amount: {preCraft.Value.RequiredAmount}");
-                                    ImGui.Text($"Recipe ID: {preCraft.Value.RecipeId}");
-                                    ImGui.Text($"Expert Craft: {preCraft.Value.ExpertCraft}");
+                                    ImGui.Text($"物品 ID：{preCraft.Value.ItemId}");
+                                    ImGui.Text($"所需数量：{preCraft.Value.RequiredAmount}");
+                                    ImGui.Text($"配方 ID：{preCraft.Value.RecipeId}");
+                                    ImGui.Text($"高难制作：{preCraft.Value.ExpertCraft}");
                                     ImGui.Separator();
-                                    ImGui.Text($"Required Item");
+                                    ImGui.Text($"所需物品");
                                     foreach (var item in preCraft.Value.RequiredItems)
                                     {
                                         string itemNameC = ExcelHelper.ItemSheet.GetRow(item.Key).Name.ToString();
                                         ImGui.Text($"{itemNameC}");
-                                        ImGui.Text($"Id: {item.Key}");
-                                        ImGui.Text($"Amount: {item.Value}");
+                                        ImGui.Text($"ID：{item.Key}");
+                                        ImGui.Text($"数量：{item.Value}");
                                     }
 
                                     ImGui.EndTooltip();

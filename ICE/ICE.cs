@@ -95,13 +95,13 @@ public sealed partial class ICE : IDalamudPlugin
         _ = Task.Run(async () =>
         {
             try { await Sounds.SoundPlayer.InitializeAsync().ConfigureAwait(false); }
-            catch (Exception ex) { PluginLog.Warning($"Sound player failed to initialize: {ex.Message}"); }
+            catch (Exception ex) { PluginLog.Warning($"音效播放器初始化失败：{ex.Message}"); }
         });
 
         // The heavy part of startup (Lumina sheets, embedded CSV/JSON, route files on disk) runs off the game thread,
         // so loading the plugin no longer freezes a frame. Anything that reads the config is resolved here first.
         var routeBasePath = GatheringRouteLoader.GetBasePath();
-        IceLogging.Info($"Game-thread setup took {timer.ElapsedMilliseconds}ms, starting background load");
+        IceLogging.Info($"游戏线程初始化耗时 {timer.ElapsedMilliseconds}ms，开始后台加载");
 
         _ = Task.Run(() =>
         {
@@ -113,12 +113,12 @@ public sealed partial class ICE : IDalamudPlugin
             GatheringRouteLoader.LoadAllRoutes(routeBasePath);
             UpdateMissingGathering();
 
-            IceLogging.Info($"Background data load took {bgTimer.ElapsedMilliseconds}ms");
+            IceLogging.Info($"后台加载数据耗时 {bgTimer.ElapsedMilliseconds}ms");
         }).ContinueWith(t =>
         {
             if (t.IsFaulted)
             {
-                PluginLog.Error($"ICE failed to load its data:\n{t.Exception}");
+                PluginLog.Error($"ICE 数据加载失败：\n{t.Exception}");
                 return;
             }
 
@@ -134,7 +134,7 @@ public sealed partial class ICE : IDalamudPlugin
                 }
                 catch (Exception ex)
                 {
-                    PluginLog.Error($"ICE failed to finish loading:\n{ex}");
+                    PluginLog.Error($"ICE 未能完成加载：\n{ex}");
                 }
             });
         });
@@ -161,13 +161,13 @@ public sealed partial class ICE : IDalamudPlugin
         externalDetails = new();
 
         EzCmd.Add("/icecosmic", OnCommand, """
-            Open plugin interface
-            /ice help - shows all commands
-            /ice clear - removes all missions
-            /ice stop - stops ICE
-            /ice start - Starts ICE
+            打开插件界面
+            /ice help - 显示全部指令
+            /ice clear - 清空已选任务
+            /ice stop - 停止 ICE
+            /ice start - 启动 ICE
             /ice add | remove | toggle | only 
-            /ice flag [id] - Opens the map and marks where the area of gathering is.
+            /ice flag [id] - 打开地图并标记采集区域。
             """);
         EzCmd.Add("/ice", OnCommand);
         EzCmd.Add("/IceCosmic", OnCommand);
@@ -178,7 +178,7 @@ public sealed partial class ICE : IDalamudPlugin
         Svc.ClientState.TerritoryChanged += OnTerritoryChange;
 
         IsReady = true;
-        IceLogging.Info($"Game-thread finish took {timer.ElapsedMilliseconds}ms");
+        IceLogging.Info($"游戏线程收尾耗时 {timer.ElapsedMilliseconds}ms");
     }
 
     private void OpenMainUi() => mainWindow.IsOpen = true;
@@ -395,20 +395,20 @@ public sealed partial class ICE : IDalamudPlugin
         }
         else if (firstArg.ToLower() == "help")
         {
-            string helpMessage = $"- - ICE Commands Help - - \n" +
-                                 $"/ice help - show all available commands\n" +
-                                 $"/ice -> opens the main settings\n" +
-                                 $"/ice s -> opens the settings menu\n" +
-                                 $" - - - Mission specific - - - \n" +
-                                 $"/ice stop - Stops ICE\n" +
-                                 $"/ice start - starts ICE \n" +
-                                 $"The rest of the commands work by doing a single id/multiple in a row \n" +
-                                 $"EX. /ice add 10 155 185\n" +
-                                 $"/ice add (ids) - enables select missions\n" +
-                                 $"/ice remove (ids) - removes/disables select missions\n" +
-                                 $"/ice toggle (ids) - toggles select mission ids" +
-                                 $"/ice only (ids) - makes only select missions enabled" +
-                                 $"/ice flag (id) - opens the map and flags the mission (if it has one).\n";
+            string helpMessage = $"- - ICE 指令帮助 - - \n" +
+                                 $"/ice help - 显示所有可用指令\n" +
+                                 $"/ice -> 打开主设置窗口\n" +
+                                 $"/ice s -> 打开设置菜单\n" +
+                                 $" - - - 任务指令 - - - \n" +
+                                 $"/ice stop - 停止 ICE\n" +
+                                 $"/ice start - 启动 ICE \n" +
+                                 $"以下指令可输入单个 ID 或连续输入多个 ID \n" +
+                                 $"示例 /ice add 10 155 185\n" +
+                                 $"/ice add (ids) - 启用指定任务\n" +
+                                 $"/ice remove (ids) - 移除或停用指定任务\n" +
+                                 $"/ice toggle (ids) - 切换指定任务的启用状态 " +
+                                 $"/ice only (ids) - 仅启用指定任务 " +
+                                 $"/ice flag (id) - 打开地图并标记任务位置（如有）。\n";
             Svc.Chat.Print(helpMessage);
         }
         else if (firstArg.ToLower() == "overlay")

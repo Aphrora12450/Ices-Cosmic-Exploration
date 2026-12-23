@@ -11,7 +11,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
         private static int BuyAmount = 1;
         public static void Draw()
         {
-            if (ImGui.Button("Merge Items"))
+            if (ImGui.Button("合并物品"))
             {
                 if (EzThrottler.Throttle("Merge Throttle"))
                     Task_BuyCosmoItems.MergeItems();
@@ -20,17 +20,17 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
             if (GenericHelpers.TryGetAddonMaster<ShopExchangeItem>(out var shopExchange) && shopExchange.IsAddonReady)
             {
                 ImGui.SameLine();
-                if (ImGui.Button("Queue Exchange Buy"))
+                if (ImGui.Button("将兑换加入队列"))
                 {
                     if (!P.TaskManager.IsBusy)
                         P.TaskManager.Enqueue(() => Task_BuyCosmoItems.BuyPlanetBoolets(), Utils.TaskConfig);
                 }
                 if (ImGui.BeginTable("Shop Exchange Items", 4, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders))
                 {
-                    ImGui.TableSetupColumn("Item");
-                    ImGui.TableSetupColumn("Have");
-                    ImGui.TableSetupColumn("Required Items");
-                    ImGui.TableSetupColumn("Buy Amount");
+                    ImGui.TableSetupColumn("物品");
+                    ImGui.TableSetupColumn("持有");
+                    ImGui.TableSetupColumn("所需物品");
+                    ImGui.TableSetupColumn("购买数量");
 
                     ImGui.TableHeadersRow();
 
@@ -69,9 +69,9 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
 
                         ImGui.TableNextColumn();
                         ImGui.SetNextItemWidth(200);
-                        ImGui.InputInt($"Buy Amount", ref BuyAmount);
+                        ImGui.InputInt($"购买数量", ref BuyAmount);
                         ImGui.SameLine();
-                        if (ImGui.Button($"Buy Item##{item.ItemId}_Buy"))
+                        if (ImGui.Button($"购买物品##{item.ItemId}_Buy"))
                         {
                             item.Select(BuyAmount);
                         }

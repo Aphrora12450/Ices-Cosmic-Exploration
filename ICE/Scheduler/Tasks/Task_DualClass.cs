@@ -71,7 +71,7 @@ namespace ICE.Scheduler.Tasks
                     // This means we've ran out of crates. Going to just exit out and abandon
                     SchedulerMain.State = IceState.AbandonMission;
                     P.TaskManager.Tasks.Clear();
-                    IceLogging.Info("We've ran out of crates. Proceeding to turnin/abandon mission");
+                    IceLogging.Info("物资箱已用完，准备交纳或放弃任务。");
                     return true;
                 }
                 else
@@ -84,7 +84,7 @@ namespace ICE.Scheduler.Tasks
                     if (PlayerHelper.GetItemCount(materialItemId, out var gatherAmount) && gatherAmount < amountNeeded)
                     {
                         // We don't have enough to craft. So going to actually exit out and enter the gathering state.
-                        IceLogging.Info("We don't have enough to craft the dual class item, so proceeding to gather");
+                        IceLogging.Info("双职业任务的制作素材不足，继续采集。");
                         P.TaskManager.Tasks.Clear();
                         P.TaskManager.Insert(() => CheckGatheringState(), "Checking the current state of gathering");
                         return true;
@@ -126,7 +126,7 @@ namespace ICE.Scheduler.Tasks
                 P.Artisan.CraftItem(recipeId, dualCraftAmount);
                 P.TaskManager.Tasks.Clear();
                 InsertArtisanWait();
-                IceLogging.Info($"Told artisan to craft {dualCraftAmount} of the following recipe: {recipeId}");
+                IceLogging.Info($"已通知 Artisan 制作 {dualCraftAmount} 件，配方：{recipeId}");
                 return true;
             }
             else
@@ -135,7 +135,7 @@ namespace ICE.Scheduler.Tasks
                 P.Artisan.CraftItem(recipeId, 1);
                 P.TaskManager.Tasks.Clear();
                 InsertArtisanWait();
-                IceLogging.Info($"Told Artisan to craft 1 item of the following recipe: {recipeId}");
+                IceLogging.Info($"已通知 Artisan 制作 1 件，配方：{recipeId}");
                 return true;
             }
         }
@@ -162,7 +162,7 @@ namespace ICE.Scheduler.Tasks
             }
             else if (GenericHelpers.TryGetAddonMaster<Gathering>("Gathering", out var gatheringAddon))
             {
-                IceLogging.Info($"We're currently in the middle of gathering, so going to just swap over to interacting with the gathering node", handle);
+                IceLogging.Info($"正在采集，切换至采集点交互。", handle);
                 P.TaskManager.Enqueue(() => GatheringInteraction(), "Interacting with the gathering node");
                 return true;
             }
@@ -178,7 +178,7 @@ namespace ICE.Scheduler.Tasks
 
                 if (selfRepairGather)
                 {
-                    IceLogging.Info("You have enabled self repair, and you are need in repair. throwing in task to repair self", handle);
+                    IceLogging.Info("已启用自行修理且装备需要修理，加入修理任务。", handle);
                     P.TaskManager.EnqueueMulti
                     (
                         new(Task_Repair.OpenSelfRepair, "Opening the self repair window"),
@@ -188,19 +188,19 @@ namespace ICE.Scheduler.Tasks
                 }
 
                 // Us getting here means that we're fresh into the node gathering. So just going to queue up the rest of the gathering process.
-                IceLogging.Info("You've gotten to this point so. Queueing up checking the gathering location, pathing to node, and navmesh movement", handle);
+                IceLogging.Info("正在安排采集位置检查、采集点寻路和移动。", handle);
                 P.TaskManager.Enqueue(() => Task_Gather.CheckCurrentLocation(), "Checking Gathering Location Info");
                 P.TaskManager.Enqueue(() => Task_Gather.PathandCheckNode(), "Pathing to the gathering node");
                 return true;
             }
             else if ((uint)Player.Job == 18)
             {
-                IceLogging.Info("We're on a fishing job, so going fishing.", handle);
+                IceLogging.Info("当前为捕鱼人，准备钓鱼。", handle);
                 bool selfRepairGather = Char_Info.SelfRepairGather && PlayerHelper.NeedsRepair(Char_Info.RepairPercent);
 
                 if (selfRepairGather)
                 {
-                    IceLogging.Info("You have enabled self repair, and you are need in repair. throwing in task to repair self", "[Task_DualClass | Check Gather State]");
+                    IceLogging.Info("已启用自行修理且装备需要修理，加入修理任务。", "[Task_DualClass | Check Gather State]");
                     P.TaskManager.EnqueueMulti
                     (
                         new(Task_Repair.OpenSelfRepair, "Opening the self repair window"),
@@ -220,7 +220,7 @@ namespace ICE.Scheduler.Tasks
         {
             if (!P.Artisan.IsBusy())
             {
-                IceLogging.Info("Artisan is no longer running, continuing the process");
+                IceLogging.Info("Artisan 已停止运行，继续执行。");
                 P.TaskManager.Tasks.Clear();
                 return true;
             }
@@ -350,7 +350,7 @@ namespace ICE.Scheduler.Tasks
         {
             if (!Svc.Condition[ConditionFlag.ExecutingGatheringAction])
             {
-                IceLogging.Info("No longer executing a gathering action", "[Task Gather: Wait To Gather]");
+                IceLogging.Info("采集动作已结束。", "[Task Gather: Wait To Gather]");
                 return true;
             }
 
@@ -395,7 +395,7 @@ namespace ICE.Scheduler.Tasks
                 {
                     if (_fishingDebug.FindFishableLocation(out var fishablePos, searchSteps: 64))
                     {
-                        IceLogging.Info("We're not in a fishable spot, so going to face one", handle);
+                        IceLogging.Info("当前位置无法钓鱼，正在调整朝向。", handle);
                         P.TaskManager.Tasks.Clear();
                         P.TaskManager.Enqueue(() => Task_Fishing.FacePosition(fishablePos.Value));
                         return true;
@@ -410,7 +410,7 @@ namespace ICE.Scheduler.Tasks
                         var nextFishingSpot = Task_Fishing.GetNextFishingSpot(territoryId, flag, Player.Position);
                         if (nextFishingSpot != null)
                         {
-                            IceLogging.Info($"We found another fishing spot to move to! {nextFishingSpot.FishingSpot} | moving to it");
+                            IceLogging.Info($"找到其他钓鱼点！{nextFishingSpot.FishingSpot} | 正在前往");
                             P.TaskManager.Tasks.Clear();
                             P.TaskManager.Enqueue(() => Task_Fishing.InitiateMoving(nextFishingSpot.FishingSpot), "Vnav moving to fishing");
                             return true;
@@ -428,7 +428,7 @@ namespace ICE.Scheduler.Tasks
             {
                 // Means we are fishing, all we need to do is enable autohook then wait for us to get the amount of fish we need
                 P.AutoHook.Ah_State(true);
-                IceLogging.Info("We're starting to fish. So kicking it over to checking the fish items", handle);
+                IceLogging.Info("已开始钓鱼，准备检查渔获。", handle);
                 P.TaskManager.Insert(() => CheckItems(), "Checking for items to meet the quantity set", Utils.TaskConfig);
                 return true;
             }
@@ -440,7 +440,7 @@ namespace ICE.Scheduler.Tasks
 
             if (!Svc.Condition[ConditionFlag.Gathering])
             {
-                IceLogging.Info("We've stopped fishing for some reason... going to go back and check if we have enough of the materials, or just ran out of bait", handle);
+                IceLogging.Info("钓鱼已停止，检查素材是否足够或钓饵是否用完。", handle);
                 P.TaskManager.Tasks.Clear();
                 return true;
             }
@@ -476,7 +476,7 @@ namespace ICE.Scheduler.Tasks
                     }
                     if (EzThrottler.Throttle("Item Multiplier Amount", 5000))
                     {
-                        IceLogging.Info($"[Fishing] Item Multiplier: {itemAmount}", handle ,debugOnly: true);
+                        IceLogging.Info($"[钓鱼] 物品倍率：{itemAmount}", handle ,debugOnly: true);
                     }
 
                     foreach (var requiredItem in mainCraft.RequiredItems)
@@ -496,7 +496,7 @@ namespace ICE.Scheduler.Tasks
                         }
                         else
                         {
-                            IceLogging.Info($"Current Amount: {mainItemCount} | Amount needed: {amountNeeded} is complete", debugOnly: true);
+                            IceLogging.Info($"当前数量：{mainItemCount} | 所需数量：{amountNeeded}，已达标", debugOnly: true);
                             StopFishing();
                         }
                     }

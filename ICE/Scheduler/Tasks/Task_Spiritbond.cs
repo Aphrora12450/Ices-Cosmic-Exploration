@@ -62,7 +62,7 @@ namespace ICE.Scheduler.Tasks
                 }
                 else
                 {
-                    IceLogging.Info("Materia Extraction is completed, continuing back to the start state");
+                    IceLogging.Info("精制魔晶石完成，返回初始状态。");
                     SchedulerMain.State = IceState.Start;
                     return true;
                 }

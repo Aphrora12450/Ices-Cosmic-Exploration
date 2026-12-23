@@ -47,7 +47,7 @@ namespace ICE.Scheduler.Tasks
             else
             {
                 if (EzThrottler.Throttle("Error message: NPC", 5000))
-                    IceLogging.Error("Hey! We don't have this npc coded yet, which means I forgot bout it, could you let me know\n" +
+                    IceLogging.Error("尚未配置此 NPC，请向作者反馈。\n" +
                                      $"Planet Territory ID: {Player.Territory.RowId}", handle);
             }
             return false;
@@ -56,7 +56,7 @@ namespace ICE.Scheduler.Tasks
         {
             if (GenericHelpers.TryGetAddonMaster<SelectString>("SelectString", out var iconString) && iconString.IsAddonReady)
             {
-                IceLogging.Info("Icon string is visible! Time to shop");
+                IceLogging.Info("已显示带图标的选项，准备购物。");
                 return true;
             }
             else if (GenericHelpers.TryGetAddonMaster<Talk>("Talk", out var talk) && talk.IsAddonReady)
@@ -338,7 +338,7 @@ namespace ICE.Scheduler.Tasks
             {
                 if (EzThrottler.Throttle("Selecting yes"))
                 {
-                    IceLogging.Verbose($"Text: {YesNo.Text}");
+                    IceLogging.Verbose($"文本：{YesNo.Text}");
                     YesNo.Yes();
                 }
             }
@@ -444,7 +444,7 @@ namespace ICE.Scheduler.Tasks
             }
 
             // If we get here, item wasn't found
-            PluginLog.Warning($"Item {itemId} not found in any inventory container");
+            PluginLog.Warning($"所有背包中均未找到物品 {itemId}");
         }
     }
 }

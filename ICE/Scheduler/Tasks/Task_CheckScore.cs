@@ -23,7 +23,7 @@ namespace ICE.Scheduler.Tasks
             }
             else if (CosmicHelper.CrafterJobList.Any(x => jobs.Contains(x)))
             {
-                IceLogging.Info("Currently on a crafting job, checking for crafting scoring", "Task: Score Check");
+                IceLogging.Info("当前为制作职业，正在检查制作评价。", "Task: Score Check");
                 P.TaskManager.Enqueue(() => SchedulerMain.State = IceState.Craft);
                 P.TaskManager.Enqueue(() => Craft_V2(), "Checking for crafting score mission");
             }
@@ -31,7 +31,7 @@ namespace ICE.Scheduler.Tasks
             {
                 var jobId = Player.Job;
 
-                IceLogging.Info($"Currently on a gathering job {jobId}");
+                IceLogging.Info($"当前为采集职业 {jobId}");
                 if (jobId == (Job)18)
                 {
                     P.TaskManager.Enqueue(() => SchedulerMain.State = IceState.Fish);
@@ -145,7 +145,7 @@ namespace ICE.Scheduler.Tasks
 
                             if (shouldTurnin)
                             {
-                                IceLogging.Info("The threshold for scoring was met. Time to turnin", tag);
+                                IceLogging.Info("已达到目标评价，准备交纳。", tag);
                                 SchedulerMain.State = IceState.TurninMission;
                                 // P.AutoHook.Ah_State(false);
                                 P.TaskManager.Tasks.Clear();
@@ -173,9 +173,9 @@ namespace ICE.Scheduler.Tasks
                     }
                     else
                     {
-                        IceLogging.Error($"Hey, it seems something slipped through the cracks. If you could report to me this it would be great\n" +
+                        IceLogging.Error($"发现未正确处理的任务，请向作者反馈。\n" +
                             $"ID: {currentMission}\n" +
-                            $"Name: {sheetInfo.Name}\n" +
+                            $"名称：{sheetInfo.Name}\n" +
                             $"Missed the score ranking but slipped through", tag);
 
                         return true;
@@ -187,7 +187,7 @@ namespace ICE.Scheduler.Tasks
                 if (EzThrottler.Throttle("Opening the moon hud", 1000))
                 {
                     moonHud.Mission();
-                    IceLogging.Info("Hud wasn't visible. Opening it", "[Score Check]");
+                    IceLogging.Info("未显示探索触控板，正在打开。", "[Score Check]");
                 }
             }
 
@@ -224,18 +224,18 @@ namespace ICE.Scheduler.Tasks
                     {
                         if (currentScore < sheet.BronzeScore)
                         {
-                            IceLogging.Info("We still need score for the critical mission, so going to craft some more", tag);
+                            IceLogging.Info("紧急任务评价不足，继续制作。", tag);
                             SchedulerMain.State = IceState.Craft;
                             return true;
                         }
                         else
                         {
-                            IceLogging.Info("Minimum score for criticals has been hit WOOO", tag);
+                            IceLogging.Info("已达到紧急任务的最低评价要求。", tag);
                         }
                     }
                     else if (rank == MissionRank.None)
                     {
-                        IceLogging.Info("We haven't completed the minimum crafts required for the turnin. Going to craft more", tag);
+                        IceLogging.Info("尚未达到交纳所需的制作次数，继续制作。", tag);
                         return true;
                     }
 
@@ -293,7 +293,7 @@ namespace ICE.Scheduler.Tasks
 
                         if (shouldTurnin)
                         {
-                            IceLogging.Info("The threshold for scoring was met. Time to turnin", tag);
+                            IceLogging.Info("已达到目标评价，准备交纳。", tag);
                             SchedulerMain.State = IceState.TurninMission;
                             P.TaskManager.Tasks.Clear();
 
@@ -311,9 +311,9 @@ namespace ICE.Scheduler.Tasks
                     }
                     else
                     {
-                        IceLogging.Error($"Hey, it seems something slipped through the cracks. If you could report to me this it would be great\n" +
+                        IceLogging.Error($"发现未正确处理的任务，请向作者反馈。\n" +
                             $"ID: {id}\n" +
-                            $"Name: {sheet.Name}\n" +
+                            $"名称：{sheet.Name}\n" +
                             $"Missed the score ranking but slipped through", tag);
 
                         return true;
@@ -325,7 +325,7 @@ namespace ICE.Scheduler.Tasks
                 if (EzThrottler.Throttle("Opening the moon hud", 1000))
                 {
                     moonHud.Mission();
-                    IceLogging.Info("Hud wasn't visible. Opening it", "[Score Check]");
+                    IceLogging.Info("未显示探索触控板，正在打开。", "[Score Check]");
                 }
             }
 
@@ -357,14 +357,14 @@ namespace ICE.Scheduler.Tasks
                         {
                             if (PlayerHelper.GetItemCount(item.Key, out var count) && count < item.Value)
                             {
-                                IceLogging.Info("We're still missing items for the critical mission, so continuing on", tag);
+                                IceLogging.Info("紧急任务物品不足，继续执行。", tag);
                                 return true;
                             }
                         }
                     }
                     else if (rank == MissionRank.None)
                     {
-                        IceLogging.Info("We still haven't achieved atleast bronze scoring for the missions. So we're going to continue on", tag);
+                        IceLogging.Info("尚未达到铜星评级，继续执行。", tag);
                         return true;
                     }
 
@@ -421,7 +421,7 @@ namespace ICE.Scheduler.Tasks
 
                         if (shouldTurnin)
                         {
-                            IceLogging.Info("The threshold for scoring was met. Time to turnin", tag);
+                            IceLogging.Info("已达到目标评价，准备交纳。", tag);
                             SchedulerMain.State = IceState.TurninMission;
                             P.TaskManager.Tasks.Clear();
 
@@ -439,9 +439,9 @@ namespace ICE.Scheduler.Tasks
                     }
                     else
                     {
-                        IceLogging.Error($"Hey, it seems something slipped through the cracks. If you could report to me this it would be great\n" +
+                        IceLogging.Error($"发现未正确处理的任务，请向作者反馈。\n" +
                             $"ID: {id}\n" +
-                            $"Name: {sheet.Name}\n" +
+                            $"名称：{sheet.Name}\n" +
                             $"Missed the score ranking but slipped through", tag);
 
                         return true;
@@ -453,7 +453,7 @@ namespace ICE.Scheduler.Tasks
                 if (EzThrottler.Throttle("Opening the moon hud", 1000))
                 {
                     moonHud.Mission();
-                    IceLogging.Info("Hud wasn't visible. Opening it", "[Score Check]");
+                    IceLogging.Info("未显示探索触控板，正在打开。", "[Score Check]");
                 }
             }
 
@@ -490,7 +490,7 @@ namespace ICE.Scheduler.Tasks
 
                 if (shouldTurnin)
                 {
-                    IceLogging.Info("The threshold for scoring was met. Time to turnin", tag);
+                    IceLogging.Info("已达到目标评价，准备交纳。", tag);
                     SchedulerMain.State = IceState.TurninMission;
                     P.TaskManager.Tasks.Clear();
 
@@ -509,7 +509,7 @@ namespace ICE.Scheduler.Tasks
                 if (EzThrottler.Throttle("Opening the moon hud", 1000))
                 {
                     moonHud.Mission();
-                    IceLogging.Info("Hud wasn't visible. Opening it", tag);
+                    IceLogging.Info("未显示探索触控板，正在打开。", tag);
                 }
             }
 

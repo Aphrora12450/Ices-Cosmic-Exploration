@@ -41,13 +41,13 @@ namespace ICE.Scheduler.Tasks
 
             if (!C.UseHubReturn)
             {
-                IceLogging.Info("We were told we didn't wanna hub return, so we gonna respec this");
+                IceLogging.Info("按设置跳过返回基地。");
                 return true;
             }
 
             if (C.AvoidStellarReturn && !C.AvoidStellarReturnExceptHub)
             {
-                IceLogging.Info("Stellar Return is fully disabled, walking to hub instead", tag);
+                IceLogging.Info("已完全禁用宇宙返回，改为步行前往基地。", tag);
                 return true;
             }
 
@@ -59,7 +59,7 @@ namespace ICE.Scheduler.Tasks
                 {
                     if (PlayerHelper.IsScreenReady())
                     {
-                        IceLogging.Info("Player is in the range of the main hub area right now", tag);
+                        IceLogging.Info("玩家已在基地范围内。", tag);
                         return true;
                     }
                     else
@@ -82,8 +82,8 @@ namespace ICE.Scheduler.Tasks
             }
             else
             {
-                IceLogging.Error($"HEY. WE'RE MISSING THE HUB. THIS ISN'T GOOD. PLEASE ICE FIX THIS <3\n" +
-                    $"From: Past Ice.", tag);
+                IceLogging.Error($"缺少基地信息，请向 Ice 反馈 <3\n" +
+                    $"来自过去的 Ice。", tag);
                 SchedulerMain.State = IceState.Idle;
                 P.TaskManager.Tasks.Clear();
                 return true;
@@ -112,7 +112,7 @@ namespace ICE.Scheduler.Tasks
             else
             {
                 if (EzThrottler.Throttle("Error message: NPC", 5000))
-                    IceLogging.Error("Hey! We don't have this npc coded yet, which means I forgot bout it, could you let me know\n" +
+                    IceLogging.Error("尚未配置此 NPC，请向作者反馈。\n" +
                                      $"Planet Territory ID: {Player.Territory.RowId}", handle);
             }
 
@@ -185,7 +185,7 @@ namespace ICE.Scheduler.Tasks
         {
             if (C.Stop_DarkMatter && PlayerHelper.GetItemCount(Utils.DarkMatter_8Id, out var dmCount) && dmCount < Char_Info.Minimum_DarkMatter)
             {
-                IceLogging.ChatInfo("We've ran below the amount of dark matter we want to have, and we can't repair. So we're just hard stopping", "[I.C.E.] Task: Self Repair");
+                IceLogging.ChatInfo("暗物质低于设定的最低保有量，无法修理，已强制停止。", "[I.C.E.] Task: Self Repair");
                 SchedulerMain.State = IceState.Idle;
                 P.TaskManager.Tasks.Clear();
                 return true;

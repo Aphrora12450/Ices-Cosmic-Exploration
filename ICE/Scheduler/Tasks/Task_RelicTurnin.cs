@@ -92,7 +92,7 @@ namespace ICE.Scheduler.Tasks
             else
             {
                 if (EzThrottler.Throttle("Error message: NPC", 5000))
-                    IceLogging.Error("Hey! We don't have this npc coded yet, which means I forgot bout it, could you let me know\n" +
+                    IceLogging.Error("尚未配置此 NPC，请向作者反馈。\n" +
                                      $"Planet Territory ID: {Player.Territory.RowId}", handle);
             }
 
@@ -103,7 +103,7 @@ namespace ICE.Scheduler.Tasks
         {
             if (GenericHelpers.TryGetAddonMaster<SelectString>("SelectString", out var selectString) && selectString.IsAddonReady)
             {
-                IceLogging.Info("Talk to researchway complete");
+                IceLogging.Info("与研明威对话完成。");
                 return true;
             }
             else if (GenericHelpers.TryGetAddonMaster<Talk>("Talk", out var talk) && talk.IsAddonReady)
@@ -131,7 +131,7 @@ namespace ICE.Scheduler.Tasks
         {
             if (GenericHelpers.TryGetAddonMaster<SelectIconString>("SelectIconString", out var selectIconString) && selectIconString.IsAddonReady)
             {
-                IceLogging.Info("We're onto selecting the class to turnin, woo!");
+                IceLogging.Info("正在选择要报告研究的职业。");
                 return true;
             }
             else if (GenericHelpers.TryGetAddonMaster<SelectString>("SelectString", out var selectString) && selectString.IsAddonReady)
@@ -206,7 +206,7 @@ namespace ICE.Scheduler.Tasks
             }
             else if (!Player.IsBusy)
             {
-                IceLogging.Info("No longer busy talking to researchingway, to we're done");
+                IceLogging.Info("与研明威的对话已结束，操作完成。");
                 if (Char_Info.Relic_SwapJob)
                 {
                     // A relic run only swaps to take the tool off; Stylist stays the user's choice for their own runs.

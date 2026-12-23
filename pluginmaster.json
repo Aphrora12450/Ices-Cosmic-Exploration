@@ -1,0 +1,29 @@
+[
+  {
+    "Author": "Ice, 极光",
+    "Name": "Ice's Cosmic Exploration CN-1223",
+    "InternalName": "ICE",
+    "Description": "协助你在宇宙探索中尽情采集。",
+    "Punchline": "宇宙探索中的采集好帮手。",
+    "AssemblyVersion": "1.0.0.7",
+    "DalamudApiLevel": 15,
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Aphrora12450/Ices-Cosmic-Exploration",
+    "DownloadLinkInstall": "https://github.com/Aphrora12450/Ices-Cosmic-Exploration/releases/download/CN-1223/Ices-Cosmic-Exploration-1.0.0.7-zh-CN-CN-1223.zip",
+    "DownloadLinkUpdate": "https://github.com/Aphrora12450/Ices-Cosmic-Exploration/releases/download/CN-1223/Ices-Cosmic-Exploration-1.0.0.7-zh-CN-CN-1223.zip",
+    "IconUrl": "https://raw.githubusercontent.com/Aphrora12450/Ices-Cosmic-Exploration/Main-Branch/Data/Icon.png",
+    "Tags": [
+      "Gatherers",
+      "Aurora",
+      "CN-1223"
+    ],
+    "CategoryTags": [
+      "utility"
+    ],
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "AcceptsFeedback": true
+  }
+]

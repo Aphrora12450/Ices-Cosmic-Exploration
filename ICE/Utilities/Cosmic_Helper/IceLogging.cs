@@ -304,7 +304,7 @@ internal static class IceLogging
         public static void CopyToClipboard()
         {
             var sb = new System.Text.StringBuilder();
-            sb.AppendLine($"Current Version: {P.GetType().Assembly.GetName().Version}");
+            sb.AppendLine($"当前版本：{P.GetType().Assembly.GetName().Version}");
             foreach (var log in logs)
             {
                 var countSuffix = log.Count > 1 ? $" (x{log.Count})" : "";

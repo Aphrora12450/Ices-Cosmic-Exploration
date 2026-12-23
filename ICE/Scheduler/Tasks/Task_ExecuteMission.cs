@@ -31,9 +31,9 @@ namespace ICE.Scheduler.Tasks
                 {
                     if (notUpdatedFisher && P.AutoHook.Installed)
                     {
-                        string message = $"[I.C.E.] You didn't read the little warning in the mission setup\n" +
-                            "You need to update autohook for you to be able to fish here on Auxesia.\n" +
-                            "Please swap to testing version";
+                        string message = $"[I.C.E.] 请注意任务设置中的提醒。\n" +
+                            "在奥克塞西亚自动钓鱼需要更新 AutoHook。\n" +
+                            "请切换到测试版。";
                         IceLogging.Error($"{message}", "Execute Mission");
                         Svc.Chat.Print(new()
                         {
@@ -46,7 +46,7 @@ namespace ICE.Scheduler.Tasks
                 }
                 else if (dualClass)
                 {
-                    IceLogging.Info("We've found a dual class mission! Kicking it off with that.", "[Task: Execute Mission]");
+                    IceLogging.Info("找到双职业任务，准备执行。", "[Task: Execute Mission]");
                     SchedulerMain.State = IceState.DualClass;
                     if (fishingMission)
                     {
@@ -88,7 +88,7 @@ namespace ICE.Scheduler.Tasks
                 else if (gatherMission)
                 {
                     SchedulerMain.State = IceState.Gather;
-                    IceLogging.Info("Mission is a gathering mission. Need to gather inial resources. But first going to do a check to make sure where we're at.", "[Task_ExecuteMission]");
+                    IceLogging.Info("采集任务需要先收集初始资源，正在检查位置。", "[Task_ExecuteMission]");
                 }
                 else if (craftMission)
                 {
@@ -130,12 +130,12 @@ namespace ICE.Scheduler.Tasks
             var preset = presetList[0];
             if (preset.StartsWith("AHFOLDER"))
             {
-                IceLogging.Verbose("We found a folder! We're going to import that", "AH Import");
+                IceLogging.Verbose("已找到文件夹，将导入该文件夹。", "AH Import");
                 P.AutoHook.CreateAndSelectAnonymousFolder(preset);
             }
             else
             {
-                IceLogging.Verbose("Basic Fishing preset (bless) single import it is", "AH Import");
+                IceLogging.Verbose("检测到单个钓鱼预设，正在导入。", "AH Import");
                 P.AutoHook.CreateAndSelectAnonymousPreset(preset);
             }
         }

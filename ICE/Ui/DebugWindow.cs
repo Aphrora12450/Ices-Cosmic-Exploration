@@ -16,7 +16,7 @@ internal class DebugWindow : Window
     private bool _showSidebar = true;
 
     public DebugWindow() :
-        base($"ICE {P.GetType().Assembly.GetName().Version} Debugger ###IceCosmicDebug1")
+        base($"ICE {P.GetType().Assembly.GetName().Version} 调试器 ###IceCosmicDebug1")
     {
         Flags = ImGuiWindowFlags.None;
         SizeConstraints = new WindowSizeConstraints
@@ -31,7 +31,7 @@ internal class DebugWindow : Window
             Icon = FontAwesomeIcon.Bars,
             IconOffset = new Vector2(2, 1),
             Click = _ => _showSidebar = !_showSidebar,
-            ShowTooltip = () => ImGui.SetTooltip(_showSidebar ? "Hide tab list" : "Show tab list"),
+            ShowTooltip = () => ImGui.SetTooltip(_showSidebar ? "隐藏选项卡列表" : "显示选项卡列表"),
         });
 
         P.windowSystem.AddWindow(this);
@@ -139,7 +139,7 @@ internal class DebugWindow : Window
         if (!table || !table.Success)
             return;
 
-        ImGui.TableSetupColumn("Group"u8, ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn("分组"u8, ImGuiTableColumnFlags.WidthStretch);
 
         foreach (var (groupName, views) in DebugViewGroups)
         {

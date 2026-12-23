@@ -137,7 +137,7 @@ namespace ICE.Scheduler.Tasks
             else
             {
                 if (EzThrottler.Throttle("Error message: NPC", 5000))
-                    IceLogging.Error("Hey! We don't have this npc coded yet, which means I forgot bout it, could you let me know\n" +
+                    IceLogging.Error("尚未配置此 NPC，请向作者反馈。\n" +
                                      $"Planet Territory ID: {Player.Territory.RowId}", handle);
             }
 
@@ -147,7 +147,7 @@ namespace ICE.Scheduler.Tasks
         {
             if (GenericHelpers.TryGetAddonMaster<SelectIconString>("SelectIconString", out var iconString) && iconString.IsAddonReady)
             {
-                IceLogging.Info("Icon string is visible! Time to shop");
+                IceLogging.Info("已显示带图标的选项，准备购物。");
                 return true;
             }
             else
@@ -281,14 +281,14 @@ namespace ICE.Scheduler.Tasks
                         else
                         {
                             if (EzThrottler.Throttle($"Warning itemID not found: {previousItemId}"))
-                                IceLogging.Error($"Hey! {previousItemId} wasn't found... which shouldn't be the case", tag);
+                                IceLogging.Error($"未能找到 {previousItemId}，请检查。", tag);
 
                             return false;
                         }
                     }
                     else
                     {
-                        IceLogging.Error("Somehow... we're here? Which means something got pulled from the config wrong... We shouldn't be, so we're just going to reset everything/not change values");
+                        IceLogging.Error("读取配置时出错，将重置或保留原值。");
                         previousItemId = 0;
                         previousItemCount = -1;
                         return true;
@@ -352,7 +352,7 @@ namespace ICE.Scheduler.Tasks
                     }
                     else
                     {
-                        IceLogging.Error($"No item exist in the gear shop: {itemId}", tag);
+                        IceLogging.Error($"装备商店中没有此物品：{itemId}", tag);
                     }
                 }
 

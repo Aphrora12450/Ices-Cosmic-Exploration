@@ -29,21 +29,21 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
         public static unsafe void Draw()
         {
-            ImGui.Text($"Artisan Is Busy? {P.Artisan.IsBusy()}");
+            ImGui.Text($"Artisan 忙碌中？{P.Artisan.IsBusy()}");
             ImGui.Text($"{EzThrottler.GetRemainingTime("[Main Item(s)] Starting Main Craft")}");
-            if (ImGui.Button("Artisan, craft this"))
+            if (ImGui.Button("使用 Artisan 制作"))
             {
                 P.Artisan.CraftItem(36026, 1);
             }
 
             ImGui.SetNextItemWidth(125);
-            ImGui.InputInt("Radius", ref Radius);
+            ImGui.InputInt("半径", ref Radius);
             ImGui.SetNextItemWidth(125);
-            ImGui.InputInt("X Location", ref XLoc);
+            ImGui.InputInt("X 坐标", ref XLoc);
             ImGui.SetNextItemWidth(125);
-            ImGui.InputInt("Y Location", ref YLoc);
+            ImGui.InputInt("Y 坐标", ref YLoc);
 
-            if (ImGui.Button($"Test Radius"))
+            if (ImGui.Button($"测试半径"))
             {
                 var agent = AgentMap.Instance();
 
@@ -51,8 +51,8 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
             }
 
             ImGui.Separator();
-            ImGui.InputText("Pandora Feature", ref PandoraFeature);
-            if (ImGui.Button("Pause Feature"))
+            ImGui.InputText("Pandora 功能", ref PandoraFeature);
+            if (ImGui.Button("暂停功能"))
             {
                 P.Pandora.PauseFeature(PandoraFeature, amount);
             }
@@ -60,71 +60,71 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
             ImGui.Separator();
             ImGui.Text("AutoHook");
             ImGui.SetNextItemWidth(150);
-            ImGui.InputText("Preset String", ref importString, 2048);
-            if (ImGui.Button("Import"))
+            ImGui.InputText("预设字符串", ref importString, 2048);
+            if (ImGui.Button("导入"))
             {
                 P.AutoHook.ImportAndSelectPreset(importString);
                 importString = string.Empty;
             }
             ImGui.SetNextItemWidth(150);
-            ImGui.InputText("Swap to preset", ref SwapToPreset);
-            if (ImGui.Button("Swap"))
+            ImGui.InputText("切换预设", ref SwapToPreset);
+            if (ImGui.Button("切换"))
             {
                 P.AutoHook.SetPreset(SwapToPreset);
             }
-            if (ImGui.Button("Apply Temp"))
+            if (ImGui.Button("临时应用"))
             {
                 P.AutoHook.CreateAndSelectAnonymousPreset(importString);
             }
             ImGui.SetNextItemWidth(200);
-            ImGui.InputUInt("Select mission to import", ref missionId);
-            ImGui.InputUInt("Bait ID", ref baitId);
-            if (ImGui.Button("Swap to bait"))
+            ImGui.InputUInt("选择要导入的任务", ref missionId);
+            ImGui.InputUInt("钓饵 ID", ref baitId);
+            if (ImGui.Button("切换钓饵"))
             {
                  SwapBait(baitId);
             }
-            if (ImGui.Button("Swap Bait... simple"))
+            if (ImGui.Button("直接切换钓饵"))
             {
                 if (CosmicHelper.CurrentBait() == 0)
                 {
-                    IceLogging.Debug("Bait is not currently equipped");
+                    IceLogging.Debug("尚未装备该钓饵");
                 }
 
                 P.AutoHook.SwapBaitById(baitId);
             }
-            if (ImGui.Button("Stupid Test"))
+            if (ImGui.Button("简单测试"))
             {
                 if (CosmicHelper.CurrentBait() == 0)
                 {
-                    IceLogging.Debug($"No bait is equipped");
+                    IceLogging.Debug($"未装备钓饵");
                 }
                 else if (CosmicHelper.CurrentBait == null)
                 {
-                    IceLogging.Debug("Bait is null... aka not in the middle of a mission");
+                    IceLogging.Debug("钓饵为空，当前未执行任务");
                 }
                 else
                 {
-                    IceLogging.Debug($"Current bait: {CosmicHelper.CurrentBait}");
+                    IceLogging.Debug($"当前钓饵：{CosmicHelper.CurrentBait}");
                 }
             }
 
-            if (ImGui.Button("Enable AutoHook"))
+            if (ImGui.Button("启用 AutoHook"))
             {
                 P.AutoHook.Ah_State(true);
             }
-            if (ImGui.Button("Disable Autohook"))
+            if (ImGui.Button("停用 AutoHook"))
             {
                 P.AutoHook.Ah_State(false);
             }
 
             ImGui.Separator();
-            ImGui.Text($"Is ICE Running? | {P.IceIpc.IsRunning()}");
-            if (ImGui.Button("Only Missions Via IPC"))
+            ImGui.Text($"ICE 运行中？ | {P.IceIpc.IsRunning()}");
+            if (ImGui.Button("仅通过 IPC 执行任务"))
             {
                 HashSet<uint> missionListIds = new() { 1, 3, 4, 7, 9, 11 };
                 P.IceIpc.OnlyMissions(missionListIds);
             }
-            if (ImGui.Button("Change to gamba"))
+            if (ImGui.Button("切换到抽奖"))
             {
                 SchedulerMain.State = IceState.Gambling;
             }
@@ -132,22 +132,22 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
             ImGui.Separator();
 
             ImGui.SetNextItemWidth(150);
-            ImGui.InputText("Setting Name", ref SettingChange);
-            ImGui.Checkbox("Setting Bool", ref SettingState);
+            ImGui.InputText("设置名称", ref SettingChange);
+            ImGui.Checkbox("布尔值", ref SettingState);
 
-            if (ImGui.Button("Toggle Setting"))
+            if (ImGui.Button("切换设置"))
             {
                 P.IceIpc.ChangeSetting(SettingChange, SettingState);
             }
-            if (ImGui.Button("Set temp setting"))
+            if (ImGui.Button("设置临时值"))
             {
                 P.Artisan.ChangeSolver(37084, "Progress Only Solver", true);
             }
-            if (ImGui.Button("Set raphael solver"))
+            if (ImGui.Button("设置 Raphael 求解器"))
             {
                 P.Artisan.ChangeSolver(37084, "Raphael Recipe Solver", true);
             }
-            if (ImGui.Button("Set current mission to Raphael"))
+            if (ImGui.Button("当前任务使用 Raphael"))
             {
                 if (CosmicHelper.CurrentLunarMission != 0)
                 {
@@ -161,7 +161,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                     }
                 }
             }
-            if (ImGui.Button("Set current mission to Progress"))
+            if (ImGui.Button("当前任务仅推进作业"))
             {
                 if (CosmicHelper.CurrentLunarMission != 0)
                 {
@@ -175,22 +175,22 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                     }
                 }
             }
-            ImGui.DragUInt("MM Step Use", ref MMSAmount, 1, 0, 20);
-            ImGui.DragUInt("MM Recipe Usage", ref MMMaxUse, 1, 0, 3);
-            ImGui.Checkbox("Set MM Temp", ref tempMM);
-            if (ImGui.Button("Set Miracle Solver"))
+            ImGui.DragUInt("MM 使用步数", ref MMSAmount, 1, 0, 20);
+            ImGui.DragUInt("MM 配方用量", ref MMMaxUse, 1, 0, 3);
+            ImGui.Checkbox("临时设置 MM", ref tempMM);
+            if (ImGui.Button("设置奇迹求解器"))
             {
                 P.Artisan.ChangeStandardMinimumStepsBeforeMiracle(MMSAmount, tempMM);
                 P.Artisan.ChangeStandardMaxMaterialMiracleUses(MMMaxUse, tempMM);
             }
             ImGui.SameLine();
-            if (ImGui.Button("Restore Temp MM"))
+            if (ImGui.Button("恢复临时 MM"))
             {
                 P.Artisan.SetTempStandardMinimumStepsBeforeMiracleBackToNormal();
                 P.Artisan.SetTempStandardMaxMaterialMiracleUsesBackToNormal();
             }
 
-            if (ImGui.Button("Return back to normal"))
+            if (ImGui.Button("恢复默认"))
             {
                 if (CosmicHelper.CurrentLunarMission != 0)
                 {
@@ -204,14 +204,14 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                     }
                 }
             }
-            if (ImGui.Button("Disable Endurance"))
+            if (ImGui.Button("停用耐久模式"))
             {
                 P.Artisan.SetEnduranceStatus(false);
             }
-            if (ImGui.Button("Test Toast"))
+            if (ImGui.Button("测试通知"))
             {
-                string message = "[I.C.E.] You didn't read the little warning in the mission setup\n" +
-                    "You need to update autohook for you to be able to fish here on Auxesia. Please swap to testing version";
+                string message = "[I.C.E.] 请注意任务设置中的提醒。\n" +
+                    "在奥克塞西亚自动钓鱼需要更新 AutoHook，请切换到测试版。";
                 Svc.Chat.Print(new()
                 {
                     Type = Dalamud.Game.Text.XivChatType.ErrorMessage,
@@ -219,15 +219,15 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                 });
                 Svc.Toasts.ShowNormal($"{message}");
             }
-            if (ImGui.Button("Test Glamour"))
+            if (ImGui.Button("测试投影"))
             {
                 P.GlamourIpc.SetClownHead();
             }
-            if (ImGui.Button("Test Hat"))
+            if (ImGui.Button("测试头部装备"))
             {
                 P.GlamourIpc.SetHat();
             }
-            if (ImGui.Button("Test Visor"))
+            if (ImGui.Button("测试开关面罩"))
             {
                 P.GlamourIpc.SetVisor();
             }

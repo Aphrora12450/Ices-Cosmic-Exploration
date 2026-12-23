@@ -18,47 +18,47 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
         {
             if (GenericHelpers.TryGetAddonMaster<WKSMission>("WKSMission", out var x) && x.IsAddonReady)
             {
-                ImGui.Text("List of Visible Missions");
-                ImGui.Text($"Selected Mission Name: {x.SelectedMissionName}");
-                ImGui.Text($"Selected Mission ID: {x.SelectedMissionId}");
+                ImGui.Text("可见任务列表");
+                ImGui.Text($"所选任务名称：{x.SelectedMissionName}");
+                ImGui.Text($"所选任务 ID：{x.SelectedMissionId}");
                 ImGui.Text($"{AgentWKSMissionEx.selectedTab()}");
 
-                if (ImGui.Button("Help"))
+                if (ImGui.Button("帮助"))
                 {
                     x.Help();
                 }
                 ImGui.SameLine();
 
-                if (ImGui.Button("Mission Selection"))
+                if (ImGui.Button("选择任务"))
                 {
                     x.MissionSelection();
                 }
                 ImGui.SameLine();
 
-                if (ImGui.Button("Mission Log"))
+                if (ImGui.Button("任务记录"))
                 {
                     x.MissionLog();
                 }
                 ImGui.SameLine();
 
-                if (ImGui.Button("Basic Missions"))
+                if (ImGui.Button("基础探索任务"))
                 {
                     x.BasicMissions();
                 }
                 ImGui.SameLine();
 
-                if (ImGui.Button("Provisional Missions"))
+                if (ImGui.Button("临时探索任务"))
                 {
                     x.ProvisionalMissions();
                 }
                 ImGui.SameLine();
 
-                if (ImGui.Button("Critical Missions"))
+                if (ImGui.Button("紧急探索任务"))
                 {
                     x.CriticalMissions();
                 }
 
-                if (ImGui.Button("Test Mission List"))
+                if (ImGui.Button("测试任务列表"))
                 {
                     Mission_Settings.SelectedJob = (uint)Player.Job;
                     Mission_Settings.Mode = C.SelectedMode;
@@ -66,7 +66,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
                 }
 
                 bool EnableDummyXp = C.UseDummyXp;
-                if (ImGui.Checkbox("Enable Dummy XP", ref EnableDummyXp))
+                if (ImGui.Checkbox("启用模拟经验值", ref EnableDummyXp))
                 {
                     C.UseDummyXp = EnableDummyXp;
                     C.Save();
@@ -82,26 +82,26 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
                         var agent = AgentWKSMission.Instance();
                         if (agent == null) return;
 
-                        IceLogging.Debug($"Before: SelectedTab={agent->SelectedTab}, SelectedJobIndex={agent->Data->SelectedJobIndex}");
+                        IceLogging.Debug($"操作前：SelectedTab={agent->SelectedTab}，SelectedJobIndex={agent->Data->SelectedJobIndex}");
                         AgentWKSMissionEx.SetSelectedJobTab(agent, (byte)i);
-                        IceLogging.Debug($"After: SelectedTab={agent->SelectedTab}, SelectedJobIndex={agent->Data->SelectedJobIndex}");
+                        IceLogging.Debug($"操作后：SelectedTab={agent->SelectedTab}，SelectedJobIndex={agent->Data->SelectedJobIndex}");
                     }
                 }
 
                 bool IgnoreManual = C.XPRelicIgnoreManual;
                 bool onlyEnabled = C.XPRelicOnlyEnabled;
-                if (ImGui.Checkbox("Ignore Manual Mode", ref IgnoreManual))
+                if (ImGui.Checkbox("忽略手动模式", ref IgnoreManual))
                 {
                     C.XPRelicIgnoreManual = IgnoreManual;
                     C.Save();
                 }
-                if (ImGui.Checkbox("Only Enabled Missions", ref onlyEnabled))
+                if (ImGui.Checkbox("仅限已启用任务", ref onlyEnabled))
                 {
                     C.XPRelicOnlyEnabled = onlyEnabled;
                     C.Save();
                 }
 
-                if (ImGui.Button("Update Dummy XP"))
+                if (ImGui.Button("更新模拟经验值"))
                 {
                     foreach (var kind in XpKinds)
                     {
@@ -121,21 +121,21 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
                 {
                     var xp = C.DummyXP[key];
 
-                    ImGui.Text($"XP: {key}");
+                    ImGui.Text($"经验值：{key}");
                     ImGui.PushID(key);
 
                     int currentXP = xp.CurrentXP;
                     int neededXP = xp.NeededXP;
 
                     ImGui.SetNextItemWidth(100);
-                    if (ImGui.InputInt("Current XP", ref currentXP))
+                    if (ImGui.InputInt("当前经验值", ref currentXP))
                     {
                         xp.CurrentXP = currentXP;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(100);
-                    if (ImGui.InputInt("Needed XP", ref neededXP))
+                    if (ImGui.InputInt("所需经验值", ref neededXP))
                     {
                         xp.NeededXP = neededXP;
                         C.Save();
@@ -151,23 +151,23 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
                     ImGui.AlignTextToFramePadding();
                     ImGui.Text($"[{m.MissionId}] {m.Name}");
                     ImGui.SameLine();
-                    if (ImGui.Button($"Select###Select + {m.Name}"))
+                    if (ImGui.Button($"选择###Select + {m.Name}"))
                     {
                         m.Select();
                     }
                     ImGui.SameLine();
-                    if (ImGui.Button($"Initiate##Initiate + {m.Name}"))
+                    if (ImGui.Button($"开始##Initiate + {m.Name}"))
                     {
                         m.Initiate();
                     }
                 }
 
-                ImGui.Text($"Best Relic Mission: {BestMission} | {MissionName}");
-                if (ImGui.Button("Update Best Mission"))
+                ImGui.Text($"最佳工具强化任务：{BestMission} | {MissionName}");
+                if (ImGui.Button("更新最佳任务"))
                 {
                     BestMission = (int)RelicMissionFinder();
                     if (BestMission < 1)
-                        MissionName = "None";
+                        MissionName = "无";
                     else
                     {
                         MissionName = CosmicHelper.SheetMissionDict[(uint)BestMission].Name;
@@ -178,7 +178,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
             }
             else
             {
-                ImGui.Text("Waiting for \"WKSMission\" to be visible");
+                ImGui.Text("正在等待\"WKSMission\"显示");
             }
         }
 
@@ -208,10 +208,10 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
                             urgency[exp.Key] = 1f - (float)exp.Value.Current / exp.Value.Max;
                     }
                 }
-                IceLogging.Verbose($"Urgency Exp Values");
+                IceLogging.Verbose($"紧急任务经验值");
                 foreach (var exp in urgency)
                 {
-                    IceLogging.Verbose($"{exp.Key} : Value: {exp.Value:N2}");
+                    IceLogging.Verbose($"{exp.Key}：数值：{exp.Value:N2}");
                 }
 
                 List<uint> missionList = new();
@@ -232,18 +232,18 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
                     }
                 }
 
-                IceLogging.Verbose($"Total Mission Count: {missionList.Count()}");
+                IceLogging.Verbose($"任务总数：{missionList.Count()}");
 
 
                 uint? bestMissionId = null;
                 float bestScore = float.NegativeInfinity;
                 foreach (var missionId in missionList)
                 {
-                    IceLogging.Verbose($"Seeing if menu contains: {missionId}");
+                    IceLogging.Verbose($"正在检查菜单是否包含：{missionId}");
                     var mission = missionInfo.StellerMissions.Where(x => x.MissionId == missionId).FirstOrDefault();
                     if (mission != null)
                     {
-                        IceLogging.Verbose($"Mission was valid option: {missionId}");
+                        IceLogging.Verbose($"可选任务：{missionId}");
                         if (CosmicHelper.SheetMissionDict.TryGetValue(mission.MissionId, out var sheetInfo))
                         {
                             float score = 0;
@@ -258,7 +258,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
                                     }
                                 }
                             }
-                            IceLogging.Verbose($"[{mission.MissionId}] score: {score}");
+                            IceLogging.Verbose($"[{mission.MissionId}] 评价：{score}");
                             if (score > bestScore)
                             {
                                 bestScore = score;
@@ -279,7 +279,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
             }
             else
             {
-                IceLogging.Info("We're somehow not showing the window, so returning 0.");
+                IceLogging.Info("未显示窗口，返回 0。");
 
                 return 0;
             }

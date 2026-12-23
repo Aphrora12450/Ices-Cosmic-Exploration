@@ -60,19 +60,19 @@ namespace ICE.Scheduler.Tasks
                     else
                     {
                         if (EzThrottler.Throttle("No recorded site: 2000"))
-                            IceLogging.Error("There is currently not a preset destination that we have recorded, so this means it's a new red alert. Please give me time to add this", tag);
+                            IceLogging.Error("未记录目的地，可能是新增紧急任务，请等待作者补充。", tag);
 
                         P.TaskManager.Insert(() => RedAlert_CloseToTurnin(), "Checking to make sure we have a turnin that is close");
                     }
                 }
                 else
                 {
-                    IceLogging.Info("We don't need to worry about a turnin point, so we're good. Continuing on");
+                    IceLogging.Info("无需前往交纳地点，继续执行。");
                 }
             }
             else
             {
-                IceLogging.Info($"Somehow we found a mission that doesn't exist? Please report this: {id}", tag);
+                IceLogging.Info($"找不到任务，请向作者反馈：{id}", tag);
             }
 
             return true;
@@ -97,7 +97,7 @@ namespace ICE.Scheduler.Tasks
                         return false;
                     }
 
-                    IceLogging.Info("We've reached a point where we can turnin, doing so", tag);
+                    IceLogging.Info("已满足交纳条件，正在交纳。", tag);
                     return true;
                 }
             }
@@ -136,7 +136,7 @@ namespace ICE.Scheduler.Tasks
 
                 if (Mission_Settings.StopAfterCurrent)
                 {
-                    IceLogging.Debug($"Stop after current was enabled. Stopping now", "[Task Turnin]");
+                    IceLogging.Debug($"已启用当前任务结束后停止，正在停止。", "[Task Turnin]");
                     SchedulerMain.State = IceState.Idle;
                     return true;
                 }
@@ -337,10 +337,10 @@ namespace ICE.Scheduler.Tasks
                 C.Save();
             }
 
-            IceLogging.Info("Gold Check is complete, and checking to see what state we need to be in post cleanup");
+            IceLogging.Info("金星检查完成，正在确定清理后的状态。");
             if (Mission_Settings.StopAfterCurrent)
             {
-                IceLogging.Info("We're stopping after this mission", "[Gold Check Task]");
+                IceLogging.Info("本次任务结束后将停止。", "[Gold Check Task]");
                 Mission_Settings.StopAfterCurrent = false;
                 SchedulerMain.State = IceState.Idle;
 
@@ -349,7 +349,7 @@ namespace ICE.Scheduler.Tasks
             }
             else
             {
-                IceLogging.Info("We're continuing after this mission", "[Gold Check Task]");
+                IceLogging.Info("当前任务结束后继续执行。", "[Gold Check Task]");
                 SchedulerMain.State = IceState.Start;
             }
 
@@ -383,12 +383,12 @@ namespace ICE.Scheduler.Tasks
 
                 if (CosmicHelper.CrafterJobList.Contains(jobId))
                 {
-                    IceLogging.Info("Executing command [/stylist crafter]");
+                    IceLogging.Info("正在执行指令 [/stylist crafter]");
                     ExecuteCommand("/stylist crafter");
                 }
                 else if (CosmicHelper.GatheringJobList.Contains(jobId))
                 {
-                    IceLogging.Info("Executing command [/stylist gatherer]");
+                    IceLogging.Info("正在执行指令 [/stylist gatherer]");
                     ExecuteCommand("/stylist gatherer");
                 }
                 P.TaskManager.EnqueueDelay(500);
@@ -396,7 +396,7 @@ namespace ICE.Scheduler.Tasks
 
             foreach (var task in C.PostMissionCommands)
             {
-                IceLogging.Info($"Queueing up the following command:\n" +
+                IceLogging.Info($"将以下指令加入队列：\n" +
                     $"{task.command}\n" +
                     $"Delay: {task.Delay}", tag);
                 P.TaskManager.Enqueue(() => ExecuteCommand(task.command));
@@ -408,7 +408,7 @@ namespace ICE.Scheduler.Tasks
         public static bool? ExecuteCommand(string command)
         {
             Svc.Commands.ProcessCommand(command);
-            IceLogging.Info($"Command has been processed: {command}", "Turnin Mission: Execute Command");
+            IceLogging.Info($"指令已处理：{command}", "Turnin Mission: Execute Command");
             return true;
         }
         public static unsafe int ScoreCheck()
@@ -450,7 +450,7 @@ namespace ICE.Scheduler.Tasks
         public static bool? ClearAllPostTask()
         {
             P.TaskManager.Tasks.Clear();
-            IceLogging.Info("All task post turning in mission have been cleared. We should have a clean slate now");
+            IceLogging.Info("交纳后的任务已清理完毕。");
             return true;
         }
     }

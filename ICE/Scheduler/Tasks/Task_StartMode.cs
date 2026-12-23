@@ -20,7 +20,7 @@ namespace ICE.Scheduler.Tasks
 
             if (CosmicHelper.CurrentLunarMission != 0)
             {
-                IceLogging.Info("We're currently in a mission when we started, so we're going to finish this up first before we continue", tag);
+                IceLogging.Info("启动时已有进行中的任务，先完成该任务。", tag);
 
             }
 
@@ -35,8 +35,8 @@ namespace ICE.Scheduler.Tasks
                 }
                 else
                 {
-                    IceLogging.Error($"We're currently set in agenda mode, and it says we have none... if you believe this is an error, and you can prove that" +
-                        $"you have setup your agenda to do as you want, please let me know <3", tag);
+                    IceLogging.Error($"当前为日程模式，但日程为空。若已设置好日程，" +
+                        $"请向作者反馈 <3", tag);
                     SchedulerMain.State = IceState.Idle;
                     P.TaskManager.Tasks.Clear();
                     return true;
@@ -46,9 +46,9 @@ namespace ICE.Scheduler.Tasks
             {
                 Mission_Settings.Mode = currentMode;
 
-                IceLogging.Info("We have a pre-selected mode enabled. So we're just going to run that down till we're told to stop\n" +
-                    $"Selected Mode: {currentMode}\n" +
-                    $"Main job for basic missions: {Player.Job}", tag);
+                IceLogging.Info("正在按预选模式运行，直至收到停止指令。\n" +
+                    $"所选模式：{currentMode}\n" +
+                    $"基础任务主职业：{Player.Job}", tag);
                 // 
             }
 
@@ -107,14 +107,14 @@ namespace ICE.Scheduler.Tasks
 
                 if (!achieved)
                 {
-                    IceLogging.Info($"Priority has been found to achieve: {goal}. Going to aim to complete this goal");
+                    IceLogging.Info($"已找到优先目标：{goal}，准备执行。");
                     Mission_Settings.Mode = entry.SelectedMode;
 
                     return true;
                 }
             }
 
-            IceLogging.Info("We've actually finished our agenda! Congrats. Stopping the process");
+            IceLogging.Info("日程已全部完成，正在停止。");
             P.TaskManager.Tasks.Clear();
             SchedulerMain.State = IceState.Idle;
 

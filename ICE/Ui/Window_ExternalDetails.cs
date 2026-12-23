@@ -17,47 +17,47 @@ namespace ICE.Ui
 
         public static List<string> JokeList = new()
         {
-            "What is a pirates favorite letter?\n" +
-            "You might thing it's R, but tis first love was the C\n" +
-            "(It helps if you verbally say it like a pirate)",
+            "海盗最喜欢哪个字母？\n" +
+            "你以为是 R，但他的初恋是 C（大海）。\n" +
+            "（学着海盗的口音念出来就懂了）",
 
-            "You know, I was reading this book about anti-gravity recently,\n" +
-            "and honestly I'm having a hard time putting it down",
+            "最近我在读一本讲反重力的书，\n" +
+            "说真的，它让我怎么也放不下。",
 
-            "Why are tennis pros always hugging each other?\n" +
-            "Because they start their match at \"Love All\"",
+            "网球选手为什么总是互相拥抱？\n" +
+            "因为每场比赛都从\"Love All\"（爱所有人，也是零比零）开始。",
 
-            "Why can't ghost have babies?\n" +
-            "Because they have hallow-eenies",
+            "幽灵为什么生不了孩子？\n" +
+            "因为它们身体里空空如也。",
 
-            "How do you save a drowning pirate?\n" +
-            "You give him Cprrrrrr",
+            "海盗落水了怎么救？\n" +
+            "给他做心肺复苏，CPRRRR！",
 
-            "What is a skeleton's favorite snack?\n" +
-            "Ribs! Spare Ribs!",
+            "骷髅最爱吃什么零食？\n" +
+            "排骨！多来几根备用！",
 
-            "Honestly, just wanted to say thank you for using my plugin, you're appreciated <3",
+            "真心感谢你使用我的插件 <3",
 
-            "Knock knock\n" +
-            "[This is where you say who's there]\n" +
-            "Lettuce\n" +
-            "[Lettuce who]\n" +
-            "Lettuce in",
+            "咚咚咚\n" +
+            "[这时你该问谁呀]\n" +
+            "莴苣\n" +
+            "[莴苣是谁]\n" +
+            "莴苣想进来！",
 
-            "What do you a dinosaur that only has one eye?" +
-            "A \"Doyouthinkheseemesaurs\"",
+            "只有一只眼睛的恐龙叫什么？" +
+            "\"你觉得它能看见我吗龙\"",
 
-            "So... you're telling me a shrimp fried this rice?",
+            "所以……虾仁炒饭是虾仁自己炒的？",
 
-            "Thank you everyone who's helped make this possible.\n" +
-            "Strife special shoutout to you for doing what I didn't want to with fishing\n" +
-            "(Sorry for making you start big fish #NotSorry#MuchLove)\n" +
-            "Wah thank you for the UI, this is fucking beautiful as always\n" +
-            "Puni.sh in general for each one of your help my dumb questions"
+            "感谢每一位帮助我完成这个项目的人。\n" +
+            "特别感谢 Strife，接手了我不想碰的钓鱼部分。\n" +
+            "（抱歉害你入了鱼皇的坑 #并不后悔#爱你）\n" +
+            "感谢 Wah 设计界面，一如既往地漂亮！\n" +
+            "感谢 Puni.sh 的大家耐心解答我的各种傻问题。"
         };
         public static int jokeId = 0;
 
-        public Window_ExternalDetails() : base($"Ice's Cosmic Exploration | Mission Details")
+        public Window_ExternalDetails() : base($"Ice 的宇宙探索 | 任务详情")
         {
             Flags = ImGuiWindowFlags.None;
             SizeConstraints = new()
@@ -91,7 +91,7 @@ namespace ICE.Ui
         {
             if (CosmicHelper.SheetMissionDict.TryGetValue(SelectedMission, out var sheetInfo))
             {
-                ImGui.Text($"Mission:");
+                ImGui.Text($"任务：");
                 ImGui.SameLine(0, 5);
                 ImGui.TextDisabled($"[{SelectedMission}]");
                 ImGui.SameLine(0, 5);
@@ -99,7 +99,7 @@ namespace ICE.Ui
 
                 if (ImGui.BeginTabBar("Mission Details Master Tabs"))
                 {
-                    if (ImGui.BeginTabItem("Details"))
+                    if (ImGui.BeginTabItem("详情"))
                     {
                         MissionDetails(sheetInfo);
                         ImGui.EndTabItem();
@@ -107,7 +107,7 @@ namespace ICE.Ui
 
                     if (CosmicHelper.CrafterJobList.ContainsAny(sheetInfo.Jobs))
                     {
-                        if (ImGui.BeginTabItem("Craft Details"))
+                        if (ImGui.BeginTabItem("制作详情"))
                         {
                             CraftDetails(sheetInfo);
                             ImGui.EndTabItem();
@@ -117,7 +117,7 @@ namespace ICE.Ui
                     var statsFlag = _openStatsTab ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None;
                     _openStatsTab = false;
 
-                    if (ImGui.BeginTabItem("Completion Stats", statsFlag))
+                    if (ImGui.BeginTabItem("完成统计", statsFlag))
                     {
                         StatInfo(sheetInfo);
                         ImGui.EndTabItem();
@@ -191,7 +191,7 @@ namespace ICE.Ui
                 {
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.Text($"Mission Exp[s]");
+                    ImGui.Text($"任务经验");
 
                     ImGui.TableNextColumn();
                     for (int i = 0; i < exps.Count; i++)
@@ -238,8 +238,8 @@ namespace ICE.Ui
 
             if (ImGui.BeginTable("Detailed Mission Info", 2, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders))
             {
-                ImGui.TableSetupColumn("Name");
-                ImGui.TableSetupColumn("Info");
+                ImGui.TableSetupColumn("名称");
+                ImGui.TableSetupColumn("信息");
 
                 // Cosmocredits
                 ItemInfo(45690, mission.CosmoCredit);
@@ -262,33 +262,33 @@ namespace ICE.Ui
 
                 RelicInfo();
 
-                ScoreInfo(TurninState.Gold, "Class Score", mission.ClassScore);
+                ScoreInfo(TurninState.Gold, "职业技巧点", mission.ClassScore);
 
                 ImGui.TableNextRow();
                 ImGui.TableSetColumnIndex(0);
                 ImGui.AlignTextToFramePadding();
-                ImGui.Text($"Job(s)");
+                ImGui.Text($"职业");
 
                 ImGui.TableNextColumn();
-                ImGui_Ice.DrawJobIconButton("Jobs", mission.Jobs);
+                ImGui_Ice.DrawJobIconButton("职业", mission.Jobs);
 
                 ImGui.TableNextRow();
                 ImGui.TableSetColumnIndex(0);
                 ImGui.AlignTextToFramePadding();
-                ImGui.Text($"Completed:");
+                ImGui.Text($"已完成：");
 
                 ImGui.TableNextColumn();
                 ImGui_Ice.CompletionStatusIcon(mission);
 
-                ScoreInfo(TurninState.Bronze, "Bronze Requirement", mission.BronzeScore);
-                ScoreInfo(TurninState.Silver, "Silver Requirement", mission.SilverScore);
-                ScoreInfo(TurninState.Gold, "Gold Requirement", mission.GoldScore);
+                ScoreInfo(TurninState.Bronze, "铜星要求", mission.BronzeScore);
+                ScoreInfo(TurninState.Silver, "银星要求", mission.SilverScore);
+                ScoreInfo(TurninState.Gold, "金星要求", mission.GoldScore);
 
                 if (mission.MarkerId != 0)
                 {
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.Text("Gathering Zone");
+                    ImGui.Text("采集区域");
 
                     ImGui.TableNextColumn();
 
@@ -305,7 +305,7 @@ namespace ICE.Ui
                 {
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.Text("Critical Area");
+                    ImGui.Text("紧急任务区域");
 
                     ImGui.TableNextColumn();
                     ImGuiEx.Icon(FontAwesomeIcon.Flag);
@@ -319,13 +319,13 @@ namespace ICE.Ui
                 {
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.Text("Mission Skill");
+                    ImGui.Text("任务技能");
 
                     ImGui.TableNextColumn();
                     ImGui_Ice.ImageButtonWithText(mission.TemporaryAction.Icon.GetWrapOrEmpty(), $"{mission.TemporaryAction.Name}", "tempAction", size);
                     if (ImGui.IsItemHovered() && mission.TemporaryAction.UseAmount != 0)
                     {
-                        ImGui.SetTooltip($"Max Use: {mission.TemporaryAction.UseAmount}");
+                        ImGui.SetTooltip($"最多使用：{mission.TemporaryAction.UseAmount}");
                     }
                 }
 
@@ -334,7 +334,7 @@ namespace ICE.Ui
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
                     ImGui.AlignTextToFramePadding();
-                    ImGui.Text("Supplied Items");
+                    ImGui.Text("配给物品");
 
                     ImGui.TableNextColumn();
                     for (int i = 0; i < mission.Supplies.Count(); i++)
@@ -344,8 +344,8 @@ namespace ICE.Ui
                         if (ImGui.IsItemHovered())
                         {
                             ImGui.BeginTooltip();
-                            ImGui.Text($"ItemId: {supply.ItemId}");
-                            ImGui.Text($"Name: {supply.Name}");
+                            ImGui.Text($"物品 ID：{supply.ItemId}");
+                            ImGui.Text($"名称：{supply.Name}");
                             ImGui.EndTooltip();
                         }
                         if (i+1 < mission.Supplies.Count())
@@ -360,7 +360,7 @@ namespace ICE.Ui
                 ImGui.TableNextRow();
                 ImGui.TableSetColumnIndex(0);
                 ImGui.AlignTextToFramePadding();
-                ImGui.Text($"Notes [Hover over]");
+                ImGui.Text($"备注 [悬停查看]");
 
                 ImGui.TableNextColumn();
                 var HasSPM = mission.BestSPM.SPM > 0;
@@ -373,7 +373,7 @@ namespace ICE.Ui
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
-                        ImGui.Text($"Average SPM: {mission.BestSPM.SPM:N2}");
+                        ImGui.Text($"平均每分钟技巧点：{mission.BestSPM.SPM:N2}");
                         ImGui.Text($"{mission.BestSPM.NoteInfo}");
                         ImGui.EndTooltip();
                     }
@@ -389,7 +389,7 @@ namespace ICE.Ui
                         ImGui.BeginTooltip();
                         if (mission.SequenceMissions_Next.Count() > 0)
                         {
-                            ImGui.Text("Next Sequence:");
+                            ImGui.Text("后续任务：");
                             foreach (var missionSeq in mission.SequenceMissions_Next)
                             {
                                 var seqInfo = CosmicHelper.SheetMissionDict[missionSeq];
@@ -398,7 +398,7 @@ namespace ICE.Ui
                         }
                         if (mission.SequenceMissions_Previous.Count() > 0)
                         {
-                            ImGui.Text("Previous Sequence:");
+                            ImGui.Text("前置任务：");
                             foreach (var missionSeq in mission.SequenceMissions_Previous)
                             {
                                 var seqInfo = CosmicHelper.SheetMissionDict[missionSeq];
@@ -425,7 +425,7 @@ namespace ICE.Ui
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
-                        ImGui.Text("The following missions are required to have gold before you can do this one");
+                        ImGui.Text("必须先在以下任务中取得金星评级");
                         foreach (var missionUnlock in mission.MissionUnlock)
                         {
                             ImGui_Ice.CompletionStatusIcon(CosmicHelper.SheetMissionDict[missionUnlock]);
@@ -440,7 +440,7 @@ namespace ICE.Ui
                     ImGuiEx.IconButton(FontAwesomeIcon.Leaf);
                     if (ImGui.IsItemHovered())
                     {
-                        ImGui.SetTooltip("Leveling mode mission");
+                        ImGui.SetTooltip("练级模式任务");
                     }
                 }
 
@@ -451,8 +451,8 @@ namespace ICE.Ui
             {
                 if (ImGui.BeginTable("Exp Rewards", 2, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders))
                 {
-                    ImGui.TableSetupColumn("Class Exp");
-                    ImGui.TableSetupColumn("% of Level");
+                    ImGui.TableSetupColumn("职业经验");
+                    ImGui.TableSetupColumn("升级经验占比 %");
 
                     ImGui.TableHeadersRow();
 
@@ -460,7 +460,7 @@ namespace ICE.Ui
                     {
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
-                        ImGui.Text("Lv. 10-49");
+                        ImGui.Text("等级 10-49");
 
                         ImGui.TableNextColumn();
                         ImGui.Text($"{mission.ExpModifier_1}%");
@@ -470,7 +470,7 @@ namespace ICE.Ui
                     {
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
-                        ImGui.Text("Lv. 50-89");
+                        ImGui.Text("等级 50-89");
 
                         ImGui.TableNextColumn();
                         ImGui.Text($"{mission.ExpModifier_2}%");
@@ -480,7 +480,7 @@ namespace ICE.Ui
                     {
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
-                        ImGui.Text("Lv. 90-99");
+                        ImGui.Text("等级 90-99");
 
                         ImGui.TableNextColumn();
                         ImGui.Text($"{mission.ExpModifier_3}%");
@@ -490,10 +490,10 @@ namespace ICE.Ui
                 }
             }
 
-            ImGui.Text("Mission Atributes");
+            ImGui.Text("任务属性");
             if (mission.Attributes == MissionAttributes.None)
             {
-                ImGui.Text("None");
+                ImGui.Text("无");
                 return;
             }
             else
@@ -522,7 +522,7 @@ namespace ICE.Ui
 
                 using (ImRaii.Disabled(!allowDelete))
                 {
-                    if (ImGui.Button("Reset Stats"))
+                    if (ImGui.Button("重置统计"))
                     {
                         P.MissionTimer.ResetTimers(SelectedMission);
                     }
@@ -530,40 +530,40 @@ namespace ICE.Ui
                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text("Hold Shift + Control");
+                    ImGui.Text("按住 Shift + Ctrl");
                     ImGui.EndTooltip();
                 }
 
                 if (config.TurninRecords.Count > 0)
                 {
-                    ImGui.Text($"Best Time: {TimeSpan.FromSeconds(config.BestTimeOverall()):mm\\:ss\\.ff}");
-                    ImGui.Text($"Average Time: {TimeSpan.FromSeconds(config.AverageTime()):mm\\:ss\\.ff}");
+                    ImGui.Text($"最快耗时：{TimeSpan.FromSeconds(config.BestTimeOverall()):mm\\:ss\\.ff}");
+                    ImGui.Text($"平均耗时：{TimeSpan.FromSeconds(config.AverageTime()):mm\\:ss\\.ff}");
                 }
                 else
                 {
-                    ImGui.Text("Best Time: --:--:--");
-                    ImGui.Text("Average Time: --:--:--");
+                    ImGui.Text("最快耗时：--:--:--");
+                    ImGui.Text("平均耗时：--:--:--");
                 }
 
-                ImGui.Text($"Times Completed: {config.TotalCompletions}");
-                ImGui.Text($"Times Attempted: {config.TotalAttempts}");
+                ImGui.Text($"完成次数：{config.TotalCompletions}");
+                ImGui.Text($"尝试次数：{config.TotalAttempts}");
 
                 var baseScore = missionInfo.ClassScore;
                 var comsoCredit = missionInfo.CosmoCredit;
                 var planetCredit = missionInfo.LunarCredit;
 
                 ImGui.Separator();
-                ImGui.Text("Estimated Score Per Hour:");
+                ImGui.Text("预计每小时技巧点：");
                 ImGui.SameLine();
                 ImGui.TextDisabled("?");
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text("This is ASSUMING:");
-                    ImGui.Text("1: You have immaculate rng of getting the mission you want every time");
-                    ImGui.Text("2: You're hitting the threshold every time");
-                    ImGui.Text("This is based on your average time.\n" +
-                               "So get a good couple of runs to get a good feel for the timing");
+                    ImGui.Text("估算基于以下假设：");
+                    ImGui.Text("1: 每次都能接到目标任务。");
+                    ImGui.Text("2: 每次都能达到目标评级。");
+                    ImGui.Text("按你的平均耗时估算。\n" +
+                               "建议多完成几次，使估算更准确。");
                     ImGui.EndTooltip();
                 }
                 if (ImGui.BeginTable("Score Info: External Details", 5, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders))
@@ -603,7 +603,7 @@ namespace ICE.Ui
                         if (ImGui.BeginTabBar("Completion Stats"))
                         {
                             // "All" tab always shown if there are any records
-                            if (ImGui.BeginTabItem("All"))
+                            if (ImGui.BeginTabItem("全部"))
                             {
                                 DrawTurninTable(config.TurninRecords);
                                 ImGui.EndTabItem();
@@ -631,23 +631,23 @@ namespace ICE.Ui
         {
             return attribute switch
             {
-                MissionAttributes.Craft => "Crafting",
-                MissionAttributes.Gather => "Gathering",
-                MissionAttributes.Fish => "Fishing",
-                MissionAttributes.Limited => "Limited Supplies",
-                MissionAttributes.Collectables => "Collectable",
-                MissionAttributes.ReducedItems => "Reducable Items",
-                MissionAttributes.ExpertCraft => "Expert Crafts",
-                MissionAttributes.Score_TimeRemaining => "Timed Scoring",
-                MissionAttributes.Score_Chain => "Chained Gather Scoring",
-                MissionAttributes.Score_Boon => "Gatherer's Boons Scoring",
-                MissionAttributes.Score_LargestSize => "Largest Fish Scored",
-                MissionAttributes.Score_Variety => "Variety of Fish Required",
-                MissionAttributes.Score_MinimumScore => "Mission Score Required",
-                MissionAttributes.Critical => "Critical Mission",
-                MissionAttributes.ProvisionalTimed => "Time Required",
-                MissionAttributes.ProvisionalWeather => "Weather Required",
-                MissionAttributes.ProvisionalSequential => "Sequential Missions Required",
+                MissionAttributes.Craft => "制作",
+                MissionAttributes.Gather => "采集",
+                MissionAttributes.Fish => "钓鱼",
+                MissionAttributes.Limited => "物资有限",
+                MissionAttributes.Collectables => "收藏品",
+                MissionAttributes.ReducedItems => "可精选物品",
+                MissionAttributes.ExpertCraft => "高难制作",
+                MissionAttributes.Score_TimeRemaining => "限时评价",
+                MissionAttributes.Score_Chain => "连续采集评价",
+                MissionAttributes.Score_Boon => "额外采集奖励评价",
+                MissionAttributes.Score_LargestSize => "按最大尺寸评分",
+                MissionAttributes.Score_Variety => "要求多种鱼类",
+                MissionAttributes.Score_MinimumScore => "需要任务评价",
+                MissionAttributes.Critical => "紧急探索任务",
+                MissionAttributes.ProvisionalTimed => "指定时段",
+                MissionAttributes.ProvisionalWeather => "指定天气",
+                MissionAttributes.ProvisionalSequential => "需要前置任务",
                 _ => attribute.ToString()
             };
         }
@@ -657,8 +657,8 @@ namespace ICE.Ui
                 return;
 
             ImGui.TableSetupScrollFreeze(0, 1);
-            ImGui.TableSetupColumn("Time");
-            ImGui.TableSetupColumn("State", ImGuiTableColumnFlags.WidthStretch, 100f);
+            ImGui.TableSetupColumn("时间");
+            ImGui.TableSetupColumn("状态", ImGuiTableColumnFlags.WidthStretch, 100f);
             ImGui.TableHeadersRow();
 
             foreach (var record in records)

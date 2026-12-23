@@ -22,7 +22,7 @@ namespace ICE.ConfigFiles
                 }
                 catch (Exception ex)
                 {
-                    PluginLog.Error($"Failed to save EzConfig \n" +
+                    PluginLog.Error($"保存 EzConfig 失败 \n" +
                         $"{ex}");
                     throw;
                 }
@@ -50,7 +50,7 @@ namespace ICE.ConfigFiles
                     }
                     catch (Exception ex)
                     {
-                        PluginLog.Error($"Failed to save EzConfig: {ex}");
+                        PluginLog.Error($"保存 EzConfig 失败：{ex}");
                     }
                 });
             }

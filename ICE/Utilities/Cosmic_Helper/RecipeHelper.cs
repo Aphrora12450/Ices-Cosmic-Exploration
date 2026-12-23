@@ -28,10 +28,10 @@ public static partial class CosmicHelper
         info.Expert = recipeSheet.IsExpert;
         if (recipeId == 36990)
         {
-            IceLogging.Verbose("Just... putting this here for my own sanity\n" +
-                $"RecipeID: {recipeId}\n" +
-                $"Name: {recipeSheet.ItemResult.Value.Name.ToString()}\n" +
-                $"Is Expert: {info.Expert} | {recipeSheet.IsExpert}\n" +
+            IceLogging.Verbose("以下信息仅供核对\n" +
+                $"配方 ID：{recipeId}\n" +
+                $"名称：{recipeSheet.ItemResult.Value.Name.ToString()}\n" +
+                $"是否高难：{info.Expert} | {recipeSheet.IsExpert}\n" +
                 $"Item ID: {recipeSheet.ItemResult.RowId}");
         }
 

@@ -281,7 +281,7 @@ namespace ICE.Scheduler.Tasks
             else
             {
                 if (isStuck)
-                    IceLogging.Debug("Collectable rotation stuck, falling through to collect");
+                    IceLogging.Debug("收藏品采集循环卡住，将直接采集。");
 
                 // Reset progress tracking when we start collecting
                 _lastCollectability = -1;
@@ -432,7 +432,7 @@ namespace ICE.Scheduler.Tasks
 
             if (gatherInfo == null || gatherInfo.Count == 0)
             {
-                PluginLog.Warning($"No route found for mission {CosmicHelper.CurrentLunarMission}");
+                PluginLog.Warning($"未找到任务 {CosmicHelper.CurrentLunarMission} 的路线");
                 return true;
             }
 
@@ -451,14 +451,14 @@ namespace ICE.Scheduler.Tasks
 
                 if (rank == MissionRank.Failed)
                 {
-                    IceLogging.Info($"We've managed to time out the mission. Going to attempt to turnin, and abandon if not", "[Gathering: Open Gathering Menu]");
+                    IceLogging.Info($"任务超时，先尝试交纳，无法交纳则放弃。", "[Gathering: Open Gathering Menu]");
                     SchedulerMain.State = IceState.AbandonMission;
                     P.TaskManager.Tasks.Clear();
                     return true;
                 }
                 else if (Svc.Condition[ConditionFlag.Gathering] && GenericHelpers.TryGetAddonMaster<Gathering>("Gathering", out var gather) && gather.IsAddonReady || GenericHelpers.TryGetAddonMaster<GatheringMasterpiece>("GatheringMasterpiece", out var collectable) && collectable.IsAddonReady)
                 {
-                    IceLogging.Info($"Gathering window is now visible, continuing onto GatheringInteraction Task", "[Gathering: OpenGatheringMenu]");
+                    IceLogging.Info($"已显示采集窗口，继续与采集点交互。", "[Gathering: OpenGatheringMenu]");
                     P.TaskManager.Insert(() => GatherInteractV2(), "Gathering at the node", Utils.TaskConfig);
                     Mission_Settings.nodeTotal += 1;
                     GreaterReachCount = 0;
@@ -483,7 +483,7 @@ namespace ICE.Scheduler.Tasks
                         else
                         {
                             // Node doesn't exist/isn't targetable. 
-                            IceLogging.Info($"The current node doesn't exist, continuing onto the next", "[Gathering: OpenGatheringMenu]");
+                            IceLogging.Info($"当前采集点不存在，前往下一个。", "[Gathering: OpenGatheringMenu]");
                             Mission_Settings.nodeTotal += 1;
                             return true;
                         }
@@ -513,11 +513,11 @@ namespace ICE.Scheduler.Tasks
                 gatherProfile = C.GatherProfiles[0];
                 if (EzThrottler.Throttle("Null Profile Selected"))
                 {
-                    IceLogging.Error("Hey! We've somehow stumbled into a null profile being selected. Please make sure:\n" +
-                                     "1: The mission you have selected has a gathering profile selected\n" +
-                                     "2: If it does have one, try to click on it again\n" +
-                                     "3: If that still doesn't work, let me know you're getting this error message.\n" +
-                                     $"Expected profileId: {profileId} | Defaulted to the default profile");
+                    IceLogging.Error("所选采集配置为空，请检查以下各项：\n" +
+                                     "1: 确认已为所选任务指定采集配置。\n" +
+                                     "2: 若已指定，请尝试重新选择。\n" +
+                                     "3: 若仍有问题，请将此错误反馈给作者。\n" +
+                                     $"预期配置 ID：{profileId} | 已改用默认配置");
                 }
             }
 
@@ -870,7 +870,7 @@ namespace ICE.Scheduler.Tasks
         }
         public static bool? CheckReduceMission()
         {
-            IceLogging.Info($"Current itemId: {Mission_Settings.item_collectableId}", "[Gather: Check Reduce Mission]");
+            IceLogging.Info($"当前物品 ID：{Mission_Settings.item_collectableId}", "[Gather: Check Reduce Mission]");
             bool hasCollectable = PlayerHelper.GetItemCount(Mission_Settings.item_collectableId, out var count) && count > 0;
             bool isReducableMission = CosmicHelper.CurrentMissionInfo.Attributes.HasFlag(MissionAttributes.ReducedItems);
             if (hasCollectable && isReducableMission)
@@ -887,7 +887,7 @@ namespace ICE.Scheduler.Tasks
         {
             if (Svc.Condition[ConditionFlag.Occupied39])
             {
-                IceLogging.Info("We're currently desynthing an item, continuing on to wait to stop", "[Task Gather: Reducing Item Check]");
+                IceLogging.Info("正在分解物品，等待结束。", "[Task Gather: Reducing Item Check]");
                 return true;
             }
             else
@@ -979,7 +979,7 @@ namespace ICE.Scheduler.Tasks
                         IceLogging.Debug($"Skipping cordial: mission rank {GetCurrentMissionRank()} below threshold {C.CordialMinRank}", tag);
                         return false;
                     }
-                    IceLogging.Debug($"Min GP: {PlayerHelper.GetGp()} <= {C.CordialMinGp}", tag);
+                    IceLogging.Debug($"最低采集力：{PlayerHelper.GetGp()} <= {C.CordialMinGp}", tag);
 
                     if (PlayerHelper.GetGp() <= C.CordialMinGp)
                     {
@@ -994,7 +994,7 @@ namespace ICE.Scheduler.Tasks
 
                         foreach (var cordial in C.inverseCordialPrio ? cordials.Reverse() : cordials)
                         {
-                            IceLogging.Verbose($"Checking Cordial: {cordial.Value.Name}", tag);
+                            IceLogging.Verbose($"正在检查强心剂：{cordial.Value.Name}", tag);
                             bool hq = cordial.Key >= 1_000_000;
                             uint baseId = hq ? cordial.Key - 1_000_000 : cordial.Key;
 
@@ -1023,7 +1023,7 @@ namespace ICE.Scheduler.Tasks
                                                 if (item == null) continue;
                                                 if (item->ItemId == baseId && (hq == false || item->Flags.HasFlag(InventoryItem.ItemFlags.HighQuality)))
                                                 {
-                                                    IceLogging.Verbose($"We're using a cordial: ID: {cordial.Key} | Name: {cordial.Value.Name}", tag);
+                                                    IceLogging.Verbose($"正在使用强心剂：ID：{cordial.Key} | 名称：{cordial.Value.Name}", tag);
                                                     AgentInventoryContext.Instance()->UseItem(cordial.Key, invType, (uint)i, 0);
                                                     return true;
                                                 }
@@ -1046,7 +1046,7 @@ namespace ICE.Scheduler.Tasks
             else
             {
                 if (EzThrottler.Throttle("Cordial Busy"))
-                    IceLogging.Debug("Player is busy, skipping cordial check", tag);
+                    IceLogging.Debug("玩家忙碌中，跳过强心剂检查", tag);
                 return false;
             }
             return false;
@@ -1096,19 +1096,19 @@ namespace ICE.Scheduler.Tasks
                     }
                     else
                     {
-                        IceLogging.Info("We have food running, and it's the proper one! Continuing", tag);
+                        IceLogging.Info("已有正确的食物效果，继续执行。", tag);
                         return true;
                     }
                 }
                 else
                 {
-                    IceLogging.Info("We are out of the current food, continuing on w/o buff", tag);
+                    IceLogging.Info("所选食物已用完，将在没有食物效果的情况下继续执行。", tag);
                     return true;
                 }
             }
             else
             {
-                IceLogging.Info("We either don't have use food enabled, or have no food selected. Continuing on\n" +
+                IceLogging.Info("未启用食物或未选择食物，继续执行。\n" +
                                $"Use Food Enabled: {C.UseGatheringFood}\n" +
                                $"ItemId of food: {ItemId}", tag);
                 return true;

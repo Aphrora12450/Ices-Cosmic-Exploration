@@ -42,7 +42,7 @@ namespace ICE.Scheduler.Tasks
 
             if (GenericHelpers.TryGetAddonMaster<WKSLottery>("WKSLottery", out var lottery) && lottery.IsAddonReady)
             {
-                IceLogging.Info("We are currently gambling at the wheel, so going to continue on with that and wait for it to finish", tag);
+                IceLogging.Info("正在进行宇宙好运道抽奖，等待结束。", tag);
                 SchedulerMain.State = IceState.Gambling;
                 return true;
             }
@@ -55,7 +55,7 @@ namespace ICE.Scheduler.Tasks
                     if (CosmicHandler.IsMissionTimedOut())
                     {
                         // Mission time has reached 0, checking the score/aborting if necessary
-                        IceLogging.Info("Mission is currently timed out. Going to abandon the mission state", "[Task: Check State]");
+                        IceLogging.Info("任务已超时，切换至放弃任务状态。", "[Task: Check State]");
                         SchedulerMain.State = IceState.AbandonMission;
                         P.TaskManager.Tasks.Clear();
                         return true;
@@ -75,29 +75,29 @@ namespace ICE.Scheduler.Tasks
                             // TODO: Remove this once properly coded
                             if (s.HasFlag(MissionAttributes.Fish))
                             {
-                                IceLogging.Info("Currently not built in/supported yet. Swapping to manual mode");
+                                IceLogging.Info("当前尚不支持，切换到手动模式。");
                             }
                             else
                             {
-                                IceLogging.Info($"You have either manual mode enabled, or you have OnlyGrabMission enabled. Swapping to manual mode state");
+                                IceLogging.Info($"已启用手动模式或仅接取任务，切换到手动模式。");
                             }
                             SchedulerMain.State = IceState.ManualMode;
                         }
                         else if (dualMission)
                         {
-                            IceLogging.Info("We're in a dual craft mission, going to kick it over there", "[Task: Check State]");
+                            IceLogging.Info("进入双职业制作任务。", "[Task: Check State]");
                             Mission_Settings.ResetNodeCounter();
                             SchedulerMain.State = IceState.DualClass;
                         }
                         else if (Svc.Condition[ConditionFlag.Crafting] || P.Artisan.IsBusy())
                         {
-                            IceLogging.Info("We are on a crafter, and either in the middle of crafting or need to start.", "[Task: Check State]");
+                            IceLogging.Info("当前为制作职业，正在制作或准备开始制作。", "[Task: Check State]");
                             SchedulerMain.State = IceState.Craft;
                         }
                         else if (Svc.Condition[ConditionFlag.Gathering])
                         {
                             Mission_Settings.ResetNodeCounter();
-                            IceLogging.Info("On a gathering class, kicking over to the gathering action", "[Task: Check State]");
+                            IceLogging.Info("当前为采集职业，转入采集操作。", "[Task: Check State]");
                             SchedulerMain.State = IceState.Gather;
                         }
                         else if (s.HasFlag(MissionAttributes.Fish))
@@ -133,7 +133,7 @@ namespace ICE.Scheduler.Tasks
                     // The mission info (the one that contains the timer + current score while a mission is active) isn't loaded. Going to fix that.
                     if (EzThrottler.Throttle("Attempting to open the mission information window"))
                     {
-                        IceLogging.Info("Opening the mission information window, you're in the middle of one!", "[Check State]");
+                        IceLogging.Info("当前已有任务，正在打开任务信息窗口。", "[Check State]");
                         CosmicHelper.OpenStellarMission();
                     }
                     return false;
@@ -153,8 +153,8 @@ namespace ICE.Scheduler.Tasks
                         PlayerHelper.GetItemCount(itemId, out var credits);
                         if (credits >= C.LunarCreditsCap)
                         {
-                            string message = $"You've either hit the Lunar Credit threshold, or gone above it.\n" +
-                                             $"Stopping I.C.E.";
+                            string message = $"星球信用点已达到或超过设定上限。\n" +
+                                             $"正在停止 I.C.E.";
                             Notification(message);
                             SchedulerMain.State = IceState.Idle;
                             return true;
@@ -164,7 +164,7 @@ namespace ICE.Scheduler.Tasks
                     {
                         if (GenericHelpers.TryGetAddonMaster<WKSHud>("WKSHud", out var hud) && hud.IsAddonReady && (hud.CosmoCredit >= C.CosmoCreditsCap))
                         {
-                            Notification($"Stopping the plugin as you have {hud.CosmoCredit} Cosmocredits.");
+                            Notification($"宇宙信用点已达 {hud.CosmoCredit}，插件已停止。");
                             SchedulerMain.State = IceState.Idle;
                             return true;
                         }
@@ -183,9 +183,9 @@ namespace ICE.Scheduler.Tasks
                 }
                 else
                 {
-                    IceLogging.Error($"We're currently set in agenda mode, and it says we have none... if you believe this is an error, and you can prove that" +
-                        $"you have setup your agenda to do as you want, please let me know <3", tag);
-                    Notification($"Agenda is currently empty. Please add items");
+                    IceLogging.Error($"当前为日程模式，但日程为空。若已设置好日程，" +
+                        $"请向作者反馈 <3", tag);
+                    Notification($"当前日程为空，请先添加项目。");
                     SchedulerMain.State = IceState.Idle;
                     P.TaskManager.Tasks.Clear();
                     return true;
@@ -196,10 +196,10 @@ namespace ICE.Scheduler.Tasks
                 Mission_Settings.Mode = currentMode;
                 var jobId = Mission_Settings.SelectedJob;
 
-                IceLogging.Info("We have a pre-selected mode enabled. So we're just going to run that down till we're told to stop\n" +
-                    $"Selected Mode: {currentMode}\n" +
-                    $"Main job for basic missions: {jobId}", tag);
-                IceLogging.Info("We're going to do our standard check of [If we need to stop] and [What we need to do before a mission]", tag);
+                IceLogging.Info("正在按预选模式运行，直至收到停止指令。\n" +
+                    $"所选模式：{currentMode}\n" +
+                    $"基础任务主职业：{jobId}", tag);
+                IceLogging.Info("正在检查 [停止条件] 和 [任务前准备]。", tag);
 
                 var cosmicClassInfo = CosmicHelper.Cosmic_ClassInfo();
                 if (C.StopWhenLevel)
@@ -207,8 +207,8 @@ namespace ICE.Scheduler.Tasks
                     var level = Player.GetLevel((Job)jobId);
                     if (level >= C.TargetLevel)
                     {
-                        string message = "Stop At Player Level is enabled. \n" +
-                                        $"Your current level is: {Player.Level} and Goal: {C.TargetLevel}";
+                        string message = "已启用达到指定等级时停止。 \n" +
+                                        $"当前等级：{Player.Level}，目标：{C.TargetLevel}";
                         Notification(message);
 
                         SchedulerMain.State = IceState.Idle;
@@ -220,8 +220,8 @@ namespace ICE.Scheduler.Tasks
                     var currentScore = cosmicClassInfo[jobId].Score;
                     if (currentScore >= C.CosmicScoreCap)
                     {
-                        string message = "Stop At Cosmic Score is enabled. \n" +
-                            $"Your current level is: {currentScore} and Goal: {C.CosmicScoreCap}";
+                        string message = "已启用技巧点达标时停止。 \n" +
+                            $"当前技巧点：{currentScore}，目标：{C.CosmicScoreCap}";
                         Notification(message);
                         SchedulerMain.State = IceState.Idle;
                         return true;
@@ -236,7 +236,7 @@ namespace ICE.Scheduler.Tasks
                     PlayerHelper.GetItemCount(itemId, out var credits);
                     if (credits >= C.LunarCreditsCap)
                     {
-                        string message = $"You've either hit the Lunar Credit threshold, or gone above it. Stopping";
+                        string message = $"星球信用点已达到或超过上限，正在停止。";
                         Notification(message);
 
                         SchedulerMain.State = IceState.Idle;
@@ -247,7 +247,7 @@ namespace ICE.Scheduler.Tasks
                 {
                     if (PlayerHelper.GetItemCount(CosmicHelper.CosmoCreditItemId, out var amount) && amount >= C.CosmoCreditsCap)
                     {
-                        Notification($"Stopping the plugin as you have {amount} Cosmocredits.");
+                        Notification($"宇宙信用点已达 {amount}，插件已停止。");
                         SchedulerMain.State = IceState.Idle;
                         return true;
                     }
@@ -259,32 +259,32 @@ namespace ICE.Scheduler.Tasks
                     bool canTurnin = true;
 
                     IceLogging.Verbose("Reporting back relic level", tag);
-                    IceLogging.Verbose($"Current Lv: {relicInfo.Stage_Current} | Next Lv: {relicInfo.Stage_Next}", tag);
+                    IceLogging.Verbose($"当前阶段：{relicInfo.Stage_Current} | 下一阶段：{relicInfo.Stage_Next}", tag);
 
                     if (potentionalTurnin)
                     {
-                        IceLogging.Verbose("We have a relic that we can potentionally turnin. These are the current Exp Stats", tag);
+                        IceLogging.Verbose("工具可能已可报告，以下为研究数据进度。", tag);
 
                         var totalExpCount = relicInfo.CurrentExp.Count();
                         if (totalExpCount != 0)
                         {
-                            IceLogging.Verbose($"Total Exp Types: {relicInfo.CurrentExp.Count()}");
+                            IceLogging.Verbose($"数据类型总数：{relicInfo.CurrentExp.Count()}");
                             foreach (var exp in relicInfo.CurrentExp)
                             {
-                                IceLogging.Verbose($"Kind [{exp.Key}] | Current: [{exp.Value.Current}] / Needed: [{exp.Value.Needed}] | Max: [{exp.Value.Max}]", tag);
+                                IceLogging.Verbose($"类型 [{exp.Key}] | 当前：[{exp.Value.Current}] / 所需：[{exp.Value.Needed}] | 上限：[{exp.Value.Max}]", tag);
                                 canTurnin &= exp.Value.Current >= exp.Value.Needed;
                             }
 
                             if (canTurnin)
                             {
-                                IceLogging.Verbose("We can turn in the relic! (Allegedly) So going to check to see if we need to do so", tag);
+                                IceLogging.Verbose("研究似乎已完成，正在确认是否需要报告。", tag);
                                 if (C.TurninRelic)
                                 {
-                                    IceLogging.Verbose("We have turnin set to true, going to queue up later turning the relic into researchingWay", tag);
+                                    IceLogging.Verbose("已启用自动报告，稍后将向研明威报告。", tag);
                                 }
                                 else
                                 {
-                                    Notification("We're at the point we can turn in the relic! Please do so, or disable stop when at relic turnin");
+                                    Notification("已可报告研究！请前往报告或关闭相应停止条件。");
                                     SchedulerMain.State = IceState.Idle;
                                     return true;
                                 }
@@ -294,7 +294,7 @@ namespace ICE.Scheduler.Tasks
                         {
                             if (EzThrottler.Throttle("Force update exp"))
                             {
-                                IceLogging.Verbose("We seem... to be missing the exp? Which is odd. So going to force an update?");
+                                IceLogging.Verbose("研究数据缺失，尝试强制刷新。");
                                 CosmicHelper.Task_UpdateRelicMissionInfo();
                             }
                             return false;
@@ -308,16 +308,16 @@ namespace ICE.Scheduler.Tasks
                         var totalExpCount = relicInfo.CurrentExp.Count();
                         if (totalExpCount != 0)
                         {
-                            IceLogging.Verbose($"Total Exp Types: {relicInfo.CurrentExp.Count()}");
+                            IceLogging.Verbose($"数据类型总数：{relicInfo.CurrentExp.Count()}");
                             foreach (var exp in relicInfo.CurrentExp)
                             {
-                                IceLogging.Verbose($"Kind [{exp.Key}] | Current: [{exp.Value.Current}] / Max: [{exp.Value.Max}]", tag);
+                                IceLogging.Verbose($"类型 [{exp.Key}] | 当前：[{exp.Value.Current}] / 上限：[{exp.Value.Max}]", tag);
                                 isCapped &= exp.Value.Current == exp.Value.Max;
                             }
 
                             if (isCapped)
                             {
-                                Notification("We've reached the completed relic level wooo! Stopping for now");
+                                Notification("宇宙工具已强化至最高阶段，已停止。");
                                 SchedulerMain.State = IceState.Idle;
                                 P.TaskManager.Tasks.Clear();
                                 return true;
@@ -327,7 +327,7 @@ namespace ICE.Scheduler.Tasks
                         {
                             if (EzThrottler.Throttle("Force update exp"))
                             {
-                                IceLogging.Verbose("We seem... to be missing the exp? Which is odd. So going to force an update?");
+                                IceLogging.Verbose("研究数据缺失，尝试强制刷新。");
                                 CosmicHelper.Task_UpdateRelicMissionInfo();
                             }
                             return false;
@@ -340,7 +340,7 @@ namespace ICE.Scheduler.Tasks
                     // if 15 <= 20
                     if (C.RelicLv <= relicInfo.Stage_Current)
                     {
-                        Notification($"Stopping the plugin as your current tool is at {relicInfo.Stage_Current} and your goal was: {C.RelicLv}");
+                        Notification($"宇宙工具当前阶段为 {relicInfo.Stage_Current}，目标阶段为 {C.RelicLv}，已停止。");
                         SchedulerMain.State = IceState.Idle;
                         return true;
                     }
@@ -350,7 +350,7 @@ namespace ICE.Scheduler.Tasks
                     var mastery = cosmicClassInfo[jobId];
                     if (C.MasteryCap <= mastery.Mastery)
                     {
-                        Notification($"Stopping the plugin as your mastery score is at {mastery.Mastery} and your goal was: {C.MasteryCap}");
+                        Notification($"当前熟练点为 {mastery.Mastery}，目标为 {C.MasteryCap}，已停止。");
                         SchedulerMain.State = IceState.Idle;
                         return true;
                     }
@@ -359,7 +359,7 @@ namespace ICE.Scheduler.Tasks
                 if (TryStopWhenStandardMissionsGolded(tag) == true)
                     return true;
 
-                IceLogging.Info("We have passed all stop when checks. So going to just do a general check on what we need to do", tag);
+                IceLogging.Info("未触发停止条件，继续检查后续操作。", tag);
                 P.TaskManager.Enqueue(() => HubActivityCheck(), "Checking for reasons to go to hub");
             }
 
@@ -378,8 +378,8 @@ namespace ICE.Scheduler.Tasks
 
             var jobName = CosmicHelper.ClassInfoDict.TryGetValue(jobId, out var jobClass) ? jobClass.JobName : jobId.ToString();
             var moonName = CosmicMoonRegistry.GetDisplayName(territory);
-            string message = $"Stop When Standard Missions Golded is enabled.\n" +
-                             $"All {total} standard missions are gold for {jobName} on {moonName} ({golded}/{total}).";
+            string message = $"已启用基础任务均获金星时停止。\n" +
+                             $"全部 {total} 个基础任务均已获得金星，职业为 {jobName}，星球为 {moonName}（{golded}/{total}）。";
             Notification(message);
             SchedulerMain.State = IceState.Idle;
             P.TaskManager.Tasks.Clear();
@@ -478,7 +478,7 @@ namespace ICE.Scheduler.Tasks
                         PlaylistOptions.MasteryScore => $"{masteryScore}/{entry.ClassScore}",
                         _ => "?"
                     };
-                    IceLogging.Info($"Priority has been found to achieve: {goal}. Going to aim to complete this goal", tag);
+                    IceLogging.Info($"已找到优先目标：{goal}，准备执行。", tag);
                     IceLogging.Debug($"[Goal Check] {goal}: {progress} (achieved={achieved})", tag);
                     Mission_Settings.Mode = entry.SelectedMode;
                     Mission_Settings.SelectedJob = entry.SelectedJob;
@@ -487,11 +487,11 @@ namespace ICE.Scheduler.Tasks
                 }
                 else
                 {
-                    IceLogging.Info($"The following goal is complete, ignoring it: Goal: {goal} Job: {job}", tag);
+                    IceLogging.Info($"目标已完成，跳过。目标：{goal} 职业：{job}", tag);
                 }
             }
 
-            IceLogging.Info("We've actually finished our agenda! Congrats. Stopping the process", tag);
+            IceLogging.Info("日程已全部完成，正在停止。", tag);
             P.TaskManager.Tasks.Clear();
             SchedulerMain.State = IceState.Idle;
 
@@ -520,14 +520,14 @@ namespace ICE.Scheduler.Tasks
 
             if (C.DisableHub_Critical && worldState is CosmicHandler.WKSEvents.RedAlert_Progressing)
             {
-                IceLogging.Info("We currently have a red alert up, and we were told NOT to go to the hub for hub related activities, so we're not going to do so\n" +
-                    "Progressing to grabbing missions", tag);
+                IceLogging.Info("当前有紧急任务，按设置跳过基地活动。\n" +
+                    "准备接取任务", tag);
                 SchedulerMain.State = IceState.GrabMission;
 
                 return true;
             }
 
-            IceLogging.Verbose($"Repair Class: {repairSelfGear} | Repair All: {repairAllGear}", tag);
+            IceLogging.Verbose($"修理职业：{repairSelfGear} | 修理全部：{repairAllGear}", tag);
 
             bool selfRepairCraft = Char_Info.SelfRepairCrafter && CosmicHelper.CrafterJobList.Contains((uint)Player.Job);
             bool selfRepairGathering = Char_Info.SelfRepairGather && CosmicHelper.GatheringJobList.Contains((uint)Player.Job);
@@ -538,18 +538,18 @@ namespace ICE.Scheduler.Tasks
 
             if (repairSelfGear || repairAllGear)
             {
-                IceLogging.Verbose($"We were told we needed repairs, one of these should be true...", tag);
+                IceLogging.Verbose($"装备需要修理，正在确认修理方式。", tag);
                 if (Char_Info.RepairAtVendor)
                 {
-                    IceLogging.Debug("We were told to repair at the vendor, so we'll add that to the list of hub activities", tag);
+                    IceLogging.Debug("已设置由 NPC 修理，将其加入基地活动。", tag);
                     RepairVendor = true;
                 }
                 else
                 {
-                    IceLogging.Verbose($"Self Repair Crafter: {selfRepairCraft} | Self Repair Gathering: {selfRepairGathering}");
+                    IceLogging.Verbose($"制作职业自行修理：{selfRepairCraft} | 采集职业自行修理：{selfRepairGathering}");
                     if (selfRepairCraft || selfRepairGathering)
                     {
-                        IceLogging.Debug("We were told that we can repair at ONE of these. So going to exit -> self repair", tag);
+                        IceLogging.Debug("当前可自行修理。退出 -> 自行修理", tag);
                         SchedulerMain.State = IceState.Repair;
                         return true;
                     }
@@ -558,7 +558,7 @@ namespace ICE.Scheduler.Tasks
 
             if (spiritbonded)
             {
-                IceLogging.Verbose("We were told we have spiritbond, so going to extract those", tag);
+                IceLogging.Verbose("有精炼度已满的装备，准备精制魔晶石。", tag);
                 SchedulerMain.State = IceState.Spiritbond;
                 return true;
             }
@@ -566,11 +566,11 @@ namespace ICE.Scheduler.Tasks
             if (CosmicMoonRegistry.TryGetDronebit(territoryId, out var dronebitAmount))
             {
                 BuyDrones = C.Cosmodrone_Buy && Task_ArtifactSearch.CanBuyDroneBoxes();
-                IceLogging.Verbose($"Buying drones? {BuyDrones}", tag);
+                IceLogging.Verbose($"购买能源包？{BuyDrones}", tag);
             }
             if (CosmicMoonRegistry.TryGetPlanetCreditItemId(territoryId, out var gambaCredits) && PlayerHelper.GetItemCount(gambaCredits, out var gambaAmount))
             {
-                IceLogging.Verbose($"{C.GambaAtAmount} >= {gambaAmount} && Gamba between runs {C.GambaBetweenRuns}");
+                IceLogging.Verbose($"{C.GambaAtAmount} >= {gambaAmount} && 任务间隙抽奖 {C.GambaBetweenRuns}");
                 GambaWheel = C.GambaAtAmount <= gambaAmount && C.GambaBetweenRuns;
             }
             if (C.BuyItems)
@@ -590,30 +590,30 @@ namespace ICE.Scheduler.Tasks
                 var relicInfo = relicProgress[jobId];
 
                 bool isUpgradable = relicInfo.Stage_Current < relicInfo.Stage_Next;
-                IceLogging.Verbose("Reporting Relic Info Progress", tag);
-                IceLogging.Verbose($"Job: [{CosmicHelper.GetJobName(jobId)} | {jobId}]", tag);
-                IceLogging.Verbose($"Current Stage: [{relicInfo.Stage_Current}] | Next Stage [{relicInfo.Stage_Next}]");
+                IceLogging.Verbose("正在汇报宇宙工具进度", tag);
+                IceLogging.Verbose($"职业：[{CosmicHelper.GetJobName(jobId)} | {jobId}]", tag);
+                IceLogging.Verbose($"当前阶段：[{relicInfo.Stage_Current}] | 下一阶段 [{relicInfo.Stage_Next}]");
 
                 if (isUpgradable)
                 {
                     var totalExpCount = relicInfo.CurrentExp.Count();
-                    IceLogging.Verbose($"Total Exp Types: {relicInfo.CurrentExp.Count()}");
+                    IceLogging.Verbose($"数据类型总数：{relicInfo.CurrentExp.Count()}");
                     if (totalExpCount != 0)
                     {
                         bool canTurnin = true;
                         foreach (var exp in relicInfo.CurrentExp)
                         {
-                            IceLogging.Verbose($"Kind [{exp.Key}] | Current: [{exp.Value.Current}] / Needed: [{exp.Value.Needed}] | Max: [{exp.Value.Max}]", tag);
+                            IceLogging.Verbose($"类型 [{exp.Key}] | 当前：[{exp.Value.Current}] / 所需：[{exp.Value.Needed}] | 上限：[{exp.Value.Max}]", tag);
                             canTurnin &= exp.Value.Current >= exp.Value.Needed;
                         }
                         TurninRelic = isUpgradable && canTurnin;
-                        IceLogging.Verbose($"Are we expecting to turnin the relic? | [{TurninRelic}]", tag);
+                        IceLogging.Verbose($"需要报告研究？ | [{TurninRelic}]", tag);
                     }
                     else
                     {
                         if (EzThrottler.Throttle("Force update exp"))
                         {
-                            IceLogging.Verbose("We seem... to be missing the exp? Which is odd. So going to force an update?", tag);
+                            IceLogging.Verbose("研究数据缺失，尝试强制刷新。", tag);
                         }
                         return false;
                     }
@@ -622,12 +622,12 @@ namespace ICE.Scheduler.Tasks
 
             if (BuyDrones || GambaWheel || BuyItems || RepairVendor || TurninRelic)
             {
-                IceLogging.Info("We have some reason to return back to the base so... we're doing so.\n" +
-                                  $"Can Buy Drones: {BuyDrones}\n" +
-                                  $"Gamba Wheel: {GambaWheel}\n" +
-                                  $"Buying Cosmocredit/Mount Items: {BuyItems}\n" +
-                                  $"Repair At Vendor: {RepairVendor}\n" +
-                                  $"Turnin Relic: {TurninRelic}", tag);
+                IceLogging.Info("需要返回基地，准备执行以下活动。\n" +
+                                  $"可购买能源包：{BuyDrones}\n" +
+                                  $"宇宙好运道：{GambaWheel}\n" +
+                                  $"兑换宇宙信用点物品/坐骑：{BuyItems}\n" +
+                                  $"找 NPC 修理：{RepairVendor}\n" +
+                                  $"报告研究：{TurninRelic}", tag);
                 Task_HubActivities.CanBuyDrones = BuyDrones;
                 Task_HubActivities.CanGamba = GambaWheel;
                 Task_HubActivities.CosmoBuy = BuyItems;
@@ -637,7 +637,7 @@ namespace ICE.Scheduler.Tasks
             }
             else
             {
-                IceLogging.Info("We have no reason to go to the hub. So going to just proceed to see about grabbing missions");
+                IceLogging.Info("无需返回基地，继续检查可接取的任务。");
                 SchedulerMain.State = IceState.GrabMission;
             }
 

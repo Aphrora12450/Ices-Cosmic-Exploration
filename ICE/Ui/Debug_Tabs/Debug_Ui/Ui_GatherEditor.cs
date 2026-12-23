@@ -33,17 +33,17 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                 .Where(x => x.Value.JobId.Contains(16) || x.Value.JobId.Contains(17))
                 .Count();
 
-            ImGui.Text($"Total: {count}");
+            ImGui.Text($"合计：{count}");
             ImGui.SameLine();
-            if (ImGui.Button("Set Save Location"))
+            if (ImGui.Button("设置保存位置"))
             {
-                fileDialogManager.OpenFolderDialog("Select Export Folder", (success, path) =>
+                fileDialogManager.OpenFolderDialog("选择导出文件夹", (success, path) =>
                 {
                     if (success && !string.IsNullOrEmpty(path))
                     {
                         C.CustomRoutePath = path;
                         C.Save();
-                        PluginLog.Information($"Export path set to: {path}");
+                        PluginLog.Information($"导出路径已设为：{path}");
                     }
                 });
             }
@@ -63,8 +63,8 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
             
             if (ImGui.BeginTable("Gather Route Editor Table", 2, ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.BordersOuter | ImGuiTableFlags.SizingFixedFit, ImGui.GetContentRegionAvail()))
             {
-                ImGui.TableSetupColumn("Route Selector", ImGuiTableColumnFlags.WidthFixed, 200);
-                ImGui.TableSetupColumn("Route Editor", ImGuiTableColumnFlags.WidthStretch);
+                ImGui.TableSetupColumn("选择路线", ImGuiTableColumnFlags.WidthFixed, 200);
+                ImGui.TableSetupColumn("路线编辑器", ImGuiTableColumnFlags.WidthStretch);
 
                 ImGui.TableNextRow();
                 ImGui.TableSetColumnIndex(0);
@@ -84,7 +84,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
             var planet = CosmicMoonRegistry.All[_selectedPlanetIndex];
 
             ImGui.SetNextItemWidth(-1);
-            ImGui.InputTextWithHint("##routeSearch", "Search...", ref _routeSearch, 64);
+            ImGui.InputTextWithHint("##routeSearch", "搜索...", ref _routeSearch, 64);
 
             var routes = GatheringUtil.GatherSpots
                 .Where(x => x.Value.TerritoryId == planet.TerritoryId)
@@ -134,18 +134,18 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
             if (ImGuiEx.IconButton(FontAwesomeIcon.Flag, $"{_selectedRoute}_{mapInfo.X}_{mapInfo.Y}"))
             {
-                Utils.SetGatheringRing(mapInfo.TerritoryId, mapInfo.X, mapInfo.Y, mapInfo.Radius, $"Route {_selectedRoute}");
+                Utils.SetGatheringRing(mapInfo.TerritoryId, mapInfo.X, mapInfo.Y, mapInfo.Radius, $"路线 {_selectedRoute}");
             }
             if (ImGui.IsItemHovered())
             {
                 ImGui.BeginTooltip();
-                ImGui.Text($"Territory: {mapInfo.TerritoryId}");
-                ImGui.Text($"Location: {mapInfo.X}, {mapInfo.Y}");
-                ImGui.Text($"Radius: {mapInfo.Radius}");
+                ImGui.Text($"区域：{mapInfo.TerritoryId}");
+                ImGui.Text($"位置：{mapInfo.X}, {mapInfo.Y}");
+                ImGui.Text($"半径：{mapInfo.Radius}");
                 ImGui.EndTooltip();
             }
             ImGui.SameLine();
-            if (ImGuiEx.IconButton(FontAwesomeIcon.Running, "Move To Navmesh"))
+            if (ImGuiEx.IconButton(FontAwesomeIcon.Running, "前往导航网格"))
             {
                 Svc.Commands.ProcessCommand("/vnav moveflag");
             }
@@ -172,7 +172,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
             if (GatheringRouteLoader.LoadedRoutes.TryGetValue(_selectedRoute, out var routeInfo))
             {
-                if (ImGui.Button("Save Route"))
+                if (ImGui.Button("保存路线"))
                 {
                     GatheringRouteLoader.SaveRoute(routeInfo);
                 }
@@ -186,7 +186,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                             var lastTarget = Svc.Objects.LocalPlayer.TargetObject;
                             if (lastTarget.ObjectKind == ObjectKind.GatheringPoint)
                             {
-                                if (ImGui.Button($"Add Node: {lastTarget.BaseId}"))
+                                if (ImGui.Button($"添加采集点：{lastTarget.BaseId}"))
                                 {
                                     AddNode(routeInfo, lastTarget);
                                 }
@@ -255,7 +255,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                                 }
                             }
                             ImGui.SameLine();
-                            if (ImGuiEx.IconButton(FontAwesomeIcon.Trash, $"Remove {node.NodeId}"))
+                            if (ImGuiEx.IconButton(FontAwesomeIcon.Trash, $"移除 {node.NodeId}"))
                             {
                                 removeNode = node;
                             }
@@ -271,22 +271,22 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                 var nodeInfo = routeInfo.Nodes?.FirstOrDefault(x => x == selectedNode);
                 if (nodeInfo is not null)
                 {
-                    ImGui.Text($"Node: {nodeInfo.NodeId}");
+                    ImGui.Text($"采集点：{nodeInfo.NodeId}");
                     ImGui.Text($"X: {nodeInfo.Position.X:N2} | Y: {nodeInfo.Position.Y:N2} | Z: {nodeInfo.Position.Z:N2}");
 
-                    if (ImGui.Button("Nav Move To"))
+                    if (ImGui.Button("导航前往"))
                     {
                         P.Navmesh.PathfindAndMoveTo(nodeInfo.LandZone, false);
                     }
                     ImGui.SameLine();
-                    if (ImGui.Button("Move To [Fan]"))
+                    if (ImGui.Button("移动到 [扇区]"))
                     {
                         Task_NavmeshMove.ResetGatherMove();
                         P.TaskManager.Enqueue(() => Task_NavmeshMove.Task_GatherMove(nodeInfo, stayMounted: true));
                     }
 
                     ImGui.SameLine();
-                    if (ImGui.Button("Move To [Smart]"))
+                    if (ImGui.Button("移动到 [智能]"))
                     {
                         Task_NavmeshMove.ResetGatherMove();
                         var randomPosition = Task_NavmeshMove.Gather_RandomFanPosition(nodeInfo);
@@ -294,7 +294,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                     }
 
                     ImGui.Dummy(new(0, 5));
-                    if (ImGui.Button($"Player Start: {nodeInfo.LandZone}"))
+                    if (ImGui.Button($"玩家起点：{nodeInfo.LandZone}"))
                     {
                         nodeInfo.LandZone = Player.Position;
                     }
@@ -307,7 +307,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
                     using (var disabled = ImRaii.Disabled(_isGeneratingFan || !ImGui.IsKeyDown(ImGuiKey.LeftShift)))
                     {
-                        if (ImGui.Button("Generate Fan from Navmesh"))
+                        if (ImGui.Button("根据导航网格生成扇区"))
                         {
                             _ = GenerateFanForNode(nodeInfo);
                         }
@@ -315,32 +315,32 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
 
                     ImGui.SetNextItemWidth(100);
-                    if (ImGui.DragFloat("Fan Start", ref fanStart, 1, 0, 360))
+                    if (ImGui.DragFloat("扇区起点", ref fanStart, 1, 0, 360))
                     {
                         nodeInfo.RadiusStart = fanStart;
                     }
                     ImGui.SameLine();
                     ImGui.SetNextItemWidth(100);
-                    if (ImGui.DragFloat("Fan End", ref fanEnd, 1, 0, 360))
+                    if (ImGui.DragFloat("扇区终点", ref fanEnd, 1, 0, 360))
                     {
                         nodeInfo.RadiusEnd = fanEnd;
                     }
 
                     ImGui.SetNextItemWidth(100);
-                    if (ImGui.DragFloat("Min Distance", ref fanMin, 1, 1, 4))
+                    if (ImGui.DragFloat("最短距离", ref fanMin, 1, 1, 4))
                     {
                         nodeInfo.MinDistance = fanMin;
                     }
 
                     ImGui.SameLine();
                     ImGui.SetNextItemWidth(100);
-                    if (ImGui.DragFloat("Max Distance", ref fanMax, 1, 1, 4))
+                    if (ImGui.DragFloat("最长距离", ref fanMax, 1, 1, 4))
                     {
                         nodeInfo.MaxDistance = fanMax;
                     }
 
                     ImGui.SetNextItemWidth(100);
-                    if (ImGui.DragFloat("Fan Height", ref height, 0.1f, 0, 3))
+                    if (ImGui.DragFloat("扇区高度", ref height, 0.1f, 0, 3))
                     {
                         nodeInfo.FanHeight = height;
                     }
@@ -348,13 +348,13 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
                 ImGui.Text($"{_fanGenStatus}");
                 var gatherFan = C.Picto_GatherFan;
-                if (ImGui.ColorEdit4("Gather Fan", ref gatherFan))
+                if (ImGui.ColorEdit4("采集扇区", ref gatherFan))
                 {
                     C.Picto_GatherFan = gatherFan;
                     C.SaveDebounced();
                 }
                 var selectedFan = C.Picto_SelectedFan;
-                if (ImGui.ColorEdit4("Selected Fan", ref selectedFan))
+                if (ImGui.ColorEdit4("所选扇区", ref selectedFan))
                 {
                     C.Picto_SelectedFan = selectedFan;
                     C.SaveDebounced();
@@ -371,8 +371,8 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
             }
             else
             {
-                ImGui.Text("No route file exist. Do you want to create one?");
-                if (ImGui.Button("Create files"))
+                ImGui.Text("没有路线文件，是否创建？");
+                if (ImGui.Button("创建文件"))
                 {
                     GatheringRouteLoader.CreateMissingStubs();
                 }
@@ -423,11 +423,11 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
             if (nearest.HasValue)
             {
                 node.LandZone = nearest.Value;
-                _fanGenStatus += $" | LandZone: {nearest.Value.X:F1}, {nearest.Value.Y:F1}, {nearest.Value.Z:F1}";
+                _fanGenStatus += $" | 落点：{nearest.Value.X:F1}, {nearest.Value.Y:F1}, {nearest.Value.Z:F1}";
             }
             else
             {
-                _fanGenStatus += " | LandZone pick failed, kept player pos";
+                _fanGenStatus += " | 选取落点失败，保留玩家位置";
             }
         }
         private static async Task GenerateFanForNode(NodeInfo route)
@@ -505,7 +505,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
                 if (validDistances.Count == 0)
                 {
-                    _fanGenStatus = "No reachable points found around this node.";
+                    _fanGenStatus = "采集点周围没有可到达的位置。";
                     return;
                 }
 
@@ -541,7 +541,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
                 if (bestLen == 0)
                 {
-                    _fanGenStatus = "Could not find a contiguous arc of reachable angles.";
+                    _fanGenStatus = "找不到连续可达的弧段。";
                     return;
                 }
 
@@ -581,13 +581,13 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                 route.MaxDistance = MathF.Round(allMax, 1);
                 route.FanHeight = fanHeight;
 
-                _fanGenStatus = $"Generated! Angles: {ffxivStart}→{ffxivEnd} (arc {bestLen}°), Distance: {allMin:F1}→{allMax:F1}, Height: {fanHeight:F2}";
-                IceLogging.Info($"[FanGen] Node {route.Position}: FFXIV {ffxivStart}→{ffxivEnd}, dist {allMin:F1}→{allMax:F1}, height {fanHeight:F2}");
+                _fanGenStatus = $"已生成！角度：{ffxivStart}→{ffxivEnd}（圆弧 {bestLen}°），距离：{allMin:F1}→{allMax:F1}，高度：{fanHeight:F2}";
+                IceLogging.Info($"[FanGen] 采集点 {route.Position}：FFXIV {ffxivStart}→{ffxivEnd}，距离 {allMin:F1}→{allMax:F1}，高度 {fanHeight:F2}");
             }
             catch (Exception ex)
             {
-                _fanGenStatus = $"Error: {ex.Message}";
-                IceLogging.Error($"[FanGen] Failed: {ex.Message}");
+                _fanGenStatus = $"错误：{ex.Message}";
+                IceLogging.Error($"[FanGen] 失败：{ex.Message}");
             }
             finally
             {

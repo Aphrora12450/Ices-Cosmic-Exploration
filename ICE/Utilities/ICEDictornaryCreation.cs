@@ -924,7 +924,7 @@ public sealed partial class ICE
             }
             else
             {
-                IceLogging.Error($"Coulnd't find ID: {fishPreset.Key}");
+                IceLogging.Error($"未找到 ID：{fishPreset.Key}");
             }
         }
     }
@@ -1034,7 +1034,7 @@ public sealed partial class ICE
                         }
                         else
                         {
-                            IceLogging.Verbose($"[{id}] has a preset. Name: {mission.Value.AutoHookPresetName}", "I.C.E. Dictionary Creation");
+                            IceLogging.Verbose($"[{id}] 已有预设。名称：{mission.Value.AutoHookPresetName}", "I.C.E. Dictionary Creation");
                         }
                     }
                     if (!mission.Value.Use_BuildinPreset && mission.Value.AutoHookPresetName == string.Empty)
@@ -1042,7 +1042,7 @@ public sealed partial class ICE
                 }
                 else
                 {
-                    IceLogging.Verbose($"[{id}] has no presets", "I.C.E. Dictionary Creation");
+                    IceLogging.Verbose($"[{id}] 没有预设", "I.C.E. Dictionary Creation");
                 }
             }
         }
@@ -1101,7 +1101,7 @@ public sealed partial class ICE
                         {
                             if (mission.Value.CraftSettings.TryGetValue(craft.Key, out var craftSettings))
                             {
-                                IceLogging.Info($"We found the settings for mission: {id}");
+                                IceLogging.Info($"已找到任务设置：{id}");
                                 if (craftSettings.UseGlobal)
                                     craftSettings.ArtisanSolverType = ArtisanCraftType.Default;
                                 else

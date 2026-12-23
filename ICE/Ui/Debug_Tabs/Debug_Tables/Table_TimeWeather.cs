@@ -10,10 +10,10 @@ namespace ICE.Ui.Debug_Tabs.Debug_Tables
 
             if (ImGui.BeginTable($"WKSMission Time Sheet", 4, ImGuiTableFlags.SizingFixedFit))
             {
-                ImGui.TableSetupColumn("Key");
-                ImGui.TableSetupColumn("Weather Required");
-                ImGui.TableSetupColumn("Start Hour");
-                ImGui.TableSetupColumn("End Hour");
+                ImGui.TableSetupColumn("键");
+                ImGui.TableSetupColumn("指定天气");
+                ImGui.TableSetupColumn("开始时间");
+                ImGui.TableSetupColumn("结束时间");
 
                 ImGui.TableHeadersRow();
 

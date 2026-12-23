@@ -49,7 +49,7 @@ namespace ICE.Scheduler.Handlers.PictoStuff
                             }
                             catch (Exception ex)
                             {
-                                IceLogging.Error($"Error executing draw command: {ex}");
+                                IceLogging.Error($"执行绘制指令时出错：{ex}");
                             }
                         }
 
@@ -60,7 +60,7 @@ namespace ICE.Scheduler.Handlers.PictoStuff
             }
             catch (Exception ex)
             {
-                IceLogging.Error($"Error in DrawPicto: {ex}");
+                IceLogging.Error($"DrawPicto 出错：{ex}");
             }
         }
 
@@ -117,7 +117,7 @@ namespace ICE.Scheduler.Handlers.PictoStuff
 
                 AddDrawCommand(pictoDraw =>
                 {
-                    pictoDraw.AddText(new Vector3(currentNode.position.X, currentNode.position.Y + 2, currentNode.position.Z), C.PictoColor_Dot, $"Node: {currentNode.nodeId}");
+                    pictoDraw.AddText(new Vector3(currentNode.position.X, currentNode.position.Y + 2, currentNode.position.Z), C.PictoColor_Dot, $"采集点：{currentNode.nodeId}");
                 });
 
                 AddDrawCommand(pictoDraw =>
@@ -176,7 +176,7 @@ namespace ICE.Scheduler.Handlers.PictoStuff
                     AddDrawCommand(pictoDraw =>
                     {
                         pictoDraw.AddText(new Vector3(currentNode.Position.X, currentNode.Position.Y + 2, currentNode.Position.Z),
-                            0xFFFFFFFF, $"Node: {currentNode.NodeId}");
+                            0xFFFFFFFF, $"采集点：{currentNode.NodeId}");
                     });
 
                     // Draw dot at landzone position
@@ -279,7 +279,7 @@ namespace ICE.Scheduler.Handlers.PictoStuff
                     AddDrawCommand(pictoDraw =>
                     {
                         pictoDraw.AddText(new Vector3(currentNode.Position.X, currentNode.Position.Y + 2, currentNode.Position.Z),
-                            0xFFFFFFFF, $"Node: {currentNode.NodeId}");
+                            0xFFFFFFFF, $"采集点：{currentNode.NodeId}");
                     });
 
                     // Draw dot at landzone position

@@ -1,6 +1,12 @@
 # Ices Cosmic Exploration (ICE)
 
-Repo: `https://puni.sh/api/repository/ice`
+> **本仓库是基于 [LeontopodiumNivale14/Ices-Cosmic-Exploration](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration) 修改的版本。**
+> 原作者：Ice（LeontopodiumNivale14）；修改者：极光。
+> 本 Fork 是 1.0.0.7 简体中文版的国服适配构建（插件名后缀 `CN-1223`）。国服构建与验证记录见 [CN-ADAPTATION.md](CN-ADAPTATION.md)。
+
+国服插件仓库（Dalamud → 设置 → 实验性功能 → 自定义插件仓库）：`https://raw.githubusercontent.com/Aphrora12450/Ices-Cosmic-Exploration/Main-Branch/pluginmaster.json`
+
+Repo: `https://raw.githubusercontent.com/Aphrora12450/Ices-Cosmic-Exploration/Main-Branch/pluginmaster.json`
 
 Welcome to the moon plugin that makes that dreadful grind of the moon into something that can be automated and made so much simplier.  
 The overall purpose of this is to help you re-roll and grind out certain Cosmic Exploration missinos. From anywhere on trying to get gold on every mission for that title, to grinding out relic experience so you get your crafter/gathering tools. Or even if you're grinding up to 500k points on each and every class.

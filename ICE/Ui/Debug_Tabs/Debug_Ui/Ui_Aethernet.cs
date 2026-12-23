@@ -35,9 +35,9 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                 foreach (var info in teleportAgent->TeleportList)
                 {
                     var row = sheet.GetRow(info.AetheryteId);
-                    var territory = row.Territory.Value.PlaceName.Value.Name.ToString() ?? "unknown";
-                    var name = row.PlaceName.Value.Name.ToString() ?? "unknown";
-                    IceLogging.Info($"ID: {info.AetheryteId}, Name: {name}, Territory: {territory}, IsAetheryte: {row.IsAetheryte}", "[Aethernet Debug]");
+                    var territory = row.Territory.Value.PlaceName.Value.Name.ToString() ?? "未知";
+                    var name = row.PlaceName.Value.Name.ToString() ?? "未知";
+                    IceLogging.Info($"ID：{info.AetheryteId}，名称：{name}，区域：{territory}，是否为以太之光：{row.IsAetheryte}", "[Aethernet Debug]");
                 }
             }
 
@@ -50,7 +50,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
                     if (row.IsAetheryte) continue; // skip main aetherytes
                     if (uiState->IsAetheryteUnlocked(row.RowId))
                     {
-                        IceLogging.Info($"ID: {row.RowId}, Name: {row.PlaceName.Value.Name}, Territory: {row.Territory.Value.PlaceName.Value.Name}", "[Aethernet Debug]");
+                        IceLogging.Info($"ID：{row.RowId}，名称：{row.PlaceName.Value.Name}，区域：{row.Territory.Value.PlaceName.Value.Name}", "[Aethernet Debug]");
                     }
                 }
             }
@@ -58,7 +58,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
         public static void Draw()
         {
-            if (ImGui.Button("Get Active List"))
+            if (ImGui.Button("获取可用列表"))
             {
                 TeleportList();
             }

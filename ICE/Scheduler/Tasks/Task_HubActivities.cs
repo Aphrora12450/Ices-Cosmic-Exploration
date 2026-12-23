@@ -25,7 +25,7 @@ namespace ICE.Scheduler
             {
                 P.TaskManager.EnqueueMulti
                 (
-                    new(() => IceLogging.Info("Starting repair task at the npc", "Task_HubActivities")),
+                    new(() => IceLogging.Info("正在前往 NPC 处修理。", "Task_HubActivities")),
                     new(Task_Repair.Repair_PathTo, "Pathing to the repair NPC"),
                     new(Task_Repair.RepairAtNpc, "Repairing at the NPC Vendor"),
                     new(Task_Repair.CloseRepair, "Closing the repair window")
@@ -55,7 +55,7 @@ namespace ICE.Scheduler
             P.TaskManager.EnqueueMulti
             (
                 new(() => ResetAll(), "Setting all task to false"),
-                new(() => IceLogging.Info("Checking to see if we need to path back to the spot")),
+                new(() => IceLogging.Info("正在检查是否需要返回原位置。")),
                 new(PathBackToCraftingSpot, "Pathing back to our crafting spot", Utils.TaskConfig),
                 new(() => SchedulerMain.State = IceState.Start, "Swapping back to start")
             );
@@ -85,14 +85,14 @@ namespace ICE.Scheduler
             }
             else
             {
-                IceLogging.Info($"We're not on a crafting job. (Allegedly) which means that we don't need to path back | Player Job: {(uint)Player.Job}");
+                IceLogging.Info($"当前非制作职业，无需返回原位置 | 当前职业：{(uint)Player.Job}");
                 return true;
             }
         }
 
         private static bool? ResetAll()
         {
-            IceLogging.Info("Resetting all hub task to false");
+            IceLogging.Info("重置所有基地活动状态。");
 
             RepairNpc = false;
             RelicTurnin = false;

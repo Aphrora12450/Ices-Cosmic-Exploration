@@ -8,49 +8,49 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
         {
             if (GenericHelpers.TryGetAddonMaster<WKSHud>("WKSHud", out var HudAddon))
             {
-                if (ImGui.Button("Mission"))
+                if (ImGui.Button("任务"))
                 {
                     HudAddon.Mission();
                 }
 
                 ImGui.SameLine();
 
-                if (ImGui.Button("Mech"))
+                if (ImGui.Button("机甲行动"))
                 {
                     HudAddon.Mech();
                 }
 
                 ImGui.SameLine();
 
-                if (ImGui.Button("Steller"))
+                if (ImGui.Button("探索成果"))
                 {
                     HudAddon.Steller();
                 }
 
                 ImGui.SameLine();
 
-                if (ImGui.Button("Infrastructor"))
+                if (ImGui.Button("基础设施"))
                 {
                     HudAddon.Infrastructor();
                 }
 
                 ImGui.SameLine();
 
-                if (ImGui.Button("Research"))
+                if (ImGui.Button("研究任务"))
                 {
                     HudAddon.Research();
                 }
 
                 ImGui.SameLine();
 
-                if (ImGui.Button("ClassTracker"))
+                if (ImGui.Button("宇宙探索职业进度"))
                 {
                     HudAddon.ClassTracker();
                 }
             }
             else
             {
-                ImGui.Text("Waiting for \"WKSHud\" to be visible");
+                ImGui.Text("正在等待\"WKSHud\"显示");
             }
         }
     }

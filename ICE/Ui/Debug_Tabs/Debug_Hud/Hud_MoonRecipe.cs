@@ -10,33 +10,33 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
             {
                 ImGui.Text(x.SelectedCraftingItem);
 
-                if (ImGui.Button("Fill NQ"))
+                if (ImGui.Button("填入 NQ"))
                 {
                     x.NQItemInput();
                 }
                 ImGui.SameLine();
 
-                if (ImGui.Button("Fill HQ"))
+                if (ImGui.Button("填入 HQ"))
                 {
                     x.HQItemInput();
                 }
                 ImGui.SameLine();
 
-                if (ImGui.Button("Fill Both"))
+                if (ImGui.Button("全部填入"))
                 {
                     x.NQItemInput();
                     x.HQItemInput();
                 }
                 ImGui.SameLine();
 
-                if (ImGui.Button("Synthesize"))
+                if (ImGui.Button("制作"))
                 {
                     x.Synthesize();
                 }
 
                 foreach (var m in x.CraftingItems)
                 {
-                    if (ImGui.Button($"Select ###Select + {m.Name}"))
+                    if (ImGui.Button($"选择 ###Select + {m.Name}"))
                     {
                         m.Select();
                     }
@@ -46,7 +46,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Hud
             }
             else
             {
-                ImGui.Text("Waiting for \"WKSRecipeNotebook\" to be visible");
+                ImGui.Text("正在等待\"WKSRecipeNotebook\"显示");
             }
         }
     }

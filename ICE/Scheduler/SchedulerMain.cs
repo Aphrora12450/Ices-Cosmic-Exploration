@@ -15,15 +15,15 @@ namespace ICE.Scheduler
             }
 
             State = Start;
-            IceLogging.Info($"Setting State to: {State} / Enabling Plugin");
+            IceLogging.Info($"设置状态为 {State} / 启用插件");
             Mission_Settings.SelectedJob = (uint)Player.Job;
-            IceLogging.Info($"Player starting job upon pressing the start: {Mission_Settings.SelectedJob}");
+            IceLogging.Info($"点击开始时的职业：{Mission_Settings.SelectedJob}");
             GenericManager.StorePandoraStates();
             return true;
         }
         internal static bool DisablePlugin()
         {
-            IceLogging.Debug("Stopping the plugin state", "[Schedular - Disable Plugin]");
+            IceLogging.Debug("正在停止插件", "[Schedular - Disable Plugin]");
             State = IceState.Idle;
             P.TaskManager.Abort();
             GenericManager.RestorePandoraStates();
