@@ -19,9 +19,9 @@
 - Author：`Ice, 极光`
 - `RepoUrl`：https://github.com/Aphrora12450/Ices-Cosmic-Exploration
 - 国服插件仓库：https://raw.githubusercontent.com/Aphrora12450/Ices-Cosmic-Exploration/Main-Branch/pluginmaster.json
-- 当前已发布的旧版 Release：https://github.com/Aphrora12450/Ices-Cosmic-Exploration/releases/tag/CN-1223
-- 旧版 Release 附件：`Ices-Cosmic-Exploration-1.0.0.7-zh-CN-CN-1223.zip`
-- 当前源码的 1.0.0.9 构建尚未发布到 Release / pluginmaster。
+- 当前 Release：https://github.com/Aphrora12450/Ices-Cosmic-Exploration/releases/tag/CN-1223-1.0.0.9
+- 当前 Release 附件：`Ices-Cosmic-Exploration-1.0.0.9-zh-CN-CN-1223.zip`
+- 旧版 Release（1.0.0.7）：https://github.com/Aphrora12450/Ices-Cosmic-Exploration/releases/tag/CN-1223
 
 ## 构建适配
 
