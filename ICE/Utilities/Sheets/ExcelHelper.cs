@@ -1,7 +1,7 @@
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
 
-namespace ICE.Utilities;
+namespace ICE.Utilities.Sheets;
 internal static class ExcelHelper
 {
     // Place to keep all the excel sheets that I'm currently grabbing from

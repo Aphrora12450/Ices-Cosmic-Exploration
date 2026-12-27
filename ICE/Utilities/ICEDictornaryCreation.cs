@@ -1,15 +1,16 @@
-﻿using ICE.ConfigFiles;
+using ICE.ConfigFiles;
 using ICE.Ui;
 using ICE.Ui.DebugWindowTabs;
 using ICE.Ui.MainUi.Settings;
 using ICE.Utilities.Cosmic_Helper;
 using ICE.Utilities.GatheringHelper;
 using ICE.Utilities.GatheringHelper.RouteLoader;
+using ICE.Utilities.Sheets;
 using Lumina.Excel.Sheets;
 using System.Collections.Generic;
 using static ICE.ConfigFiles.Config;
 using static ICE.Utilities.Cosmic_Helper.CosmicHelper;
-using static ICE.Utilities.ExcelHelper;
+using static ICE.Utilities.Sheets.ExcelHelper;
 
 namespace ICE;
 
@@ -635,7 +636,7 @@ public sealed partial class ICE
 
             if (!CosmicHelper.SheetMissionDict.ContainsKey(keyId))
             {
-                CosmicHelper.SheetMissionDict[keyId] = new CosmicInfo()
+                CosmicHelper.SheetMissionDict[keyId] = new CosmicHelper.CosmicInfo()
                 {
                     MissionId = keyId,
                     Name = missionName,

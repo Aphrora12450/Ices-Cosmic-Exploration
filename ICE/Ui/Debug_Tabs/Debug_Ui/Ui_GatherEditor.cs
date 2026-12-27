@@ -276,7 +276,7 @@ namespace ICE.Ui.Debug_Tabs.Debug_Ui
 
                     if (ImGui.Button("导航前往"))
                     {
-                        P.Navmesh.PathfindAndMoveTo(nodeInfo.LandZone, false);
+                        P.TaskManager.Enqueue(() => Movement.Start(nodeInfo.LandZone));
                     }
                     ImGui.SameLine();
                     if (ImGui.Button("移动到 [扇区]"))

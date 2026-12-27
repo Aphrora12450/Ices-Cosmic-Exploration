@@ -217,7 +217,8 @@ namespace ICE.Ui.MainUi.Settings.Settings_Table
             ImGuiEx.HelpMarker(
                 "寻路时卡住超过指定时长后：\n" +
                 "- 跳跃：尝试跳过障碍物。\n" +
-                "- 重新寻路：停止后重新规划路线（若已启用偏移，则重新随机）。");
+                "- 重新寻路：停止后重新规划路线（若已启用偏移，则重新随机）。\n" +
+                "仅在使用 vnavmesh 时生效；MappingTheRealm 会自动脱困。");
             if (!unstuckEnabled) ImGui.BeginDisabled();
             if (ImGui.RadioButton("跳跃", C.JumpIfStuck_V2 && !C.RetargetIfStuck))
             {

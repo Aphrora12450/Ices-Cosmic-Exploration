@@ -10,6 +10,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using ICE.Utilities.Cosmic_Helper;
+using ICE.Utilities.Sheets;
 using Pictomancy;
 using SharpDX.Direct3D11;
 using System;
@@ -189,6 +190,6 @@ public static unsafe class Utils
     public static void VnavBuildInfo()
     {
         if (EzThrottler.Throttle("Vnavmesh throttle message", 1000))
-            IceLogging.Debug($"vnavmesh 尚未就绪，构建进度 %：{P.Navmesh.BuildProgress}");
+            IceLogging.Debug($"暂时无法移动，正在等待 {Movement.ReadyStatus()}");
     }
 }

@@ -23,7 +23,7 @@ if (-not (Test-Path -LiteralPath $packagedZip)) {
 
 $artifactDir = Join-Path $root 'artifacts'
 New-Item -ItemType Directory -Path $artifactDir -Force | Out-Null
-$artifact = Join-Path $artifactDir 'Ices-Cosmic-Exploration-1.0.0.7-zh-CN-CN-1223.zip'
+$artifact = Join-Path $artifactDir 'Ices-Cosmic-Exploration-1.0.0.9-zh-CN-CN-1223.zip'
 Copy-Item -LiteralPath $packagedZip -Destination $artifact -Force
 
 Write-Host "CN package: $artifact"

@@ -1020,9 +1020,9 @@ namespace ICE.Scheduler.Tasks
                 IceLogging.Info("此任务处于手动模式或暂不支持，跳过自动寻路。", tag);
                 return true;
             }
-            else if (!P.Navmesh.Installed)
+            else if (!Movement.Installed)
             {
-                IceLogging.Error("缺少 vnavmesh，寻路可能无法正常工作。请查看插件要求。");
+                IceLogging.Error("缺少 MappingTheRealm 或 vnavmesh，寻路可能无法正常工作。请查看插件要求。");
                 return true;
             }
             else if (sheetInfo.IsGatherMission)

@@ -2,7 +2,7 @@
 
 > **本仓库是基于 [LeontopodiumNivale14/Ices-Cosmic-Exploration](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration) 修改的版本。**
 > 原作者：Ice（LeontopodiumNivale14）；修改者：极光。
-> 本 Fork 是 1.0.0.7 简体中文版的国服适配构建（插件名后缀 `CN-1223`）。国服构建与验证记录见 [CN-ADAPTATION.md](CN-ADAPTATION.md)。
+> 本 Fork 基于 1.0.0.7 简体中文版制作，已同步上游 EC_Prep 的 **1.0.0.9** 更新（保留原有汉化并补译新增文本），仍为 `CN-1223` 国服适配构建。国服构建与验证记录见 [CN-ADAPTATION.md](CN-ADAPTATION.md)。
 
 国服插件仓库（Dalamud → 设置 → 实验性功能 → 自定义插件仓库）：`https://raw.githubusercontent.com/Aphrora12450/Ices-Cosmic-Exploration/Main-Branch/pluginmaster.json`
 
@@ -28,7 +28,8 @@ Requirements:
 - How to auto-accept collectables: `https://github.com/PunishXIV/AutoHook/blob/main/AcceptCollectable.md`
 
 ### Gathering
-Just need navmesh
+Need at least one of these. MappingTheRealm is used when it's there, navmesh is the backup
+- MappingTheRealm | Repo: `https://puni.sh/api/repository/knightmore`
 - Vnavmesh | Repo: `https://github.com/awgil/ffxiv_navmesh`
 
 There is an in plugin window that goes over the specifics of each kind/will also show give you buttons to install plugins if you don't have them already. 

@@ -1,8 +1,17 @@
-# ICE 1.0.0.7 简体中文版 CN-1223 — 国服构建
+# ICE 1.0.0.9 简体中文版 CN-1223 — 国服构建（已同步上游 EC_Prep）
 
 基于 [LeontopodiumNivale14/Ices-Cosmic-Exploration](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration) 修改（原作者：Ice / LeontopodiumNivale14；修改者：极光）。
 
-底包为 `Ices-Cosmic-Exploration-1.0.0.7-zh-CN.zip`；**没有改动汉化文本或任何 C# 逻辑**。
+底包为 `Ices-Cosmic-Exploration-1.0.0.7-zh-CN.zip`。已同步上游 `EC_Prep` 的 1.0.0.9 更新，**保留原有汉化文本，并补译了新增文本**。除两处上游分支的编译修复外，没有额外改动功能逻辑。
+
+## 从上游同步的更新
+
+- 迁移 `ExcelHelper` 到 `ICE.Utilities.Sheets` 命名空间，新增空占位 `CosmicInfo`。
+- 新增 MappingTheRealm IPC 与 `Movement` 统一移动层；有 MappingTheRealm 时优先使用它，否则回退到 vnavmesh。
+- 新增对 Gather & Chill 的联动：ICE 运行时暂停其被动辅助（passive assist），停止后恢复。
+- 更新寻路、暂停、导航就绪状态、寻路失败回退、挂载与移动等逻辑。
+- 上游版本号：1.0.0.7 → 1.0.0.9。
+- 编译修复：将移动后的 `ExcelHelper` 命名空间改为 `ICE.Utilities.Sheets`，并消除新占位 `CosmicInfo` 与 `CosmicHelper.CosmicInfo` 的歧义。
 
 ## 发布信息
 
@@ -10,8 +19,9 @@
 - Author：`Ice, 极光`
 - `RepoUrl`：https://github.com/Aphrora12450/Ices-Cosmic-Exploration
 - 国服插件仓库：https://raw.githubusercontent.com/Aphrora12450/Ices-Cosmic-Exploration/Main-Branch/pluginmaster.json
-- Release：https://github.com/Aphrora12450/Ices-Cosmic-Exploration/releases/tag/CN-1223
-- Release 附件：`Ices-Cosmic-Exploration-1.0.0.7-zh-CN-CN-1223.zip`
+- 当前已发布的旧版 Release：https://github.com/Aphrora12450/Ices-Cosmic-Exploration/releases/tag/CN-1223
+- 旧版 Release 附件：`Ices-Cosmic-Exploration-1.0.0.7-zh-CN-CN-1223.zip`
+- 当前源码的 1.0.0.9 构建尚未发布到 Release / pluginmaster。
 
 ## 构建适配
 
@@ -28,11 +38,11 @@
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-cn.ps1
 ```
 
-输出：`artifacts\Ices-Cosmic-Exploration-1.0.0.7-zh-CN-CN-1223.zip`，内容即 Dalamud 可安装插件包（含 `ICE.dll`、`ICE.json` 和依赖）。
+输出：`artifacts\Ices-Cosmic-Exploration-1.0.0.9-zh-CN-CN-1223.zip`，内容即 Dalamud 可安装插件包（含 `ICE.dll`、`ICE.json` 和依赖）。
 
 ## 验证
 
 - 国服 SDK Release 构建：0 错误。
-- `ICE.dll` 引用 `Lumina 0.0.0.0`、`FFXIVClientStructs 7.58.1.9792`（与国服 Dalamud 15.0.4.3 一致）。
-- 使用国服 Dalamud 开发库做程序集加载烟雾测试：573 个类型加载成功，`ICE.ICE` 的 `IDalamudPlugin` 接口和构造函数可解析。
+- `ICE.dll` 引用 `Lumina 8.0.0.0`、`FFXIVClientStructs 7.58.1.9794`（与当前国服 Dalamud 15.0.4.3 开发库一致）。
+- 使用国服 Dalamud 开发库做程序集加载烟雾测试：588 个类型加载成功，`ICE.ICE` 的 `IDalamudPlugin` 接口和构造函数可解析。
 - 尚未在游戏内实测实际功能。

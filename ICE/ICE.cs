@@ -13,6 +13,7 @@ using ICE.Scheduler.Handlers.PictoStuff;
 using ICE.Utilities.GatheringHelper.RouteLoader;
 using System.Diagnostics;
 using System.Threading.Tasks;
+using ICE.Utilities.Sheets;
 
 namespace ICE;
 
@@ -44,10 +45,12 @@ public sealed partial class ICE : IDalamudPlugin
     // Internal IPC's that I use for... well plugins. 
     internal LifestreamIPC Lifestream;
     internal NavmeshIPC Navmesh;
+    internal MappingTheRealmIPC MappingTheRealm;
     internal PandoraIPC Pandora;
     internal ArtisanIPC Artisan;
     internal VislandIPC Visland;
     internal AutoHookIPC AutoHook;
+    internal GatherChillIPC GatherChill;
     internal IceCosmicExplorationIPC IceIpc;
     internal GlamourerIPC GlamourIpc;
     internal NotificationMasterIPC NotificationIPC;
@@ -76,10 +79,12 @@ public sealed partial class ICE : IDalamudPlugin
         //IPC's that are used (subscribers only, cheap to set up)
         Lifestream = new();
         Navmesh = new();
+        MappingTheRealm = new();
         Pandora = new();
         Artisan = new();
         Visland = new();
         AutoHook = new();
+        GatherChill = new();
         GlamourIpc = new(Svc.PluginInterface);
         NotificationIPC = new();
 
@@ -194,6 +199,7 @@ public sealed partial class ICE : IDalamudPlugin
         if (!IsReady)
             return;
             
+        GatherChillManager.Tick();
         IceCosmicExplorationIPC.CheckRelicRunEnded();
         if (Player.Available && PlayerHelper.IsInCosmicZone())
         {
@@ -270,6 +276,8 @@ public sealed partial class ICE : IDalamudPlugin
         GenericHelpers.Safe(() => Svc.ClientState.TerritoryChanged -= OnTerritoryChange);
         GenericHelpers.Safe(TextAdvancedManager.UnlockTA);
         GenericHelpers.Safe(YesAlreadyManager.Unlock);
+        GenericHelpers.Safe(GatherChillManager.Resume);
+        GenericHelpers.Safe(Movement.StopRoute);
         GenericHelpers.Safe(PictoService.Dispose);
         ECommonsMain.Dispose();
     }
